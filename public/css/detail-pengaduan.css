@@ -36,7 +36,20 @@ body {
     background-color: white;
     border-bottom: 2px solid #edf0f4;
 }
+/* LOGO SIFAK DI TOPBAR */
+.topbar-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding-right: 5px;
+}
 
+.topbar-logo img {
+    width: 115px;
+    height: 45px;
+    object-fit: contain;
+}
 
 /* =========================
    PROFIL MAHASISWA

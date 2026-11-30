@@ -11,15 +11,15 @@
 
         <div class="login-header">
 
-            <div class="logo">
-                <i class="bi bi-building"></i>
-            </div>
+      {{-- LOGO SIFAK --}}
+      <div class="login-logo">
+           <img src="{{ asset('images/logo2-sifak.png') }}"
+                alt="Logo SIFAK">
+    </div>
 
-            <h2>SIFAK</h2>
+    <p>Sistem Informasi Pengaduan Fasilitas Kampus</p>
 
-            <p>Sistem Informasi Pengaduan Fasilitas Kampus</p>
-
-        </div>
+</div>
 
         <div class="login-body">
 

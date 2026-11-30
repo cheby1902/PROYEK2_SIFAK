@@ -49,30 +49,33 @@ body {
     background: #ffffff;
 }
 
-.logo {
-    width: 60px;
-    height: 60px;
-    margin: 0 auto 15px;
-    background: #101d35;
-    color: white;
-    border-radius: 16px;
+/* HEADER LOGIN */
+.login-header {
+    text-align: center;
+    padding: 35px 25px 25px;
+    background: #ffffff;
+}
+
+/* LOGO SIFAK */
+.login-logo {
     display: flex;
-    align-items: center;
     justify-content: center;
-    font-size: 30px;
+    align-items: center;
+    margin: 0 auto 15px;
 }
 
-.login-header h2 {
-    color: #101d35;
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    margin-bottom: 5px;
+.login-logo img {
+    width: 230px;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
 }
 
+/* DESKRIPSI */
 .login-header p {
     color: #777777;
-    font-size: 10px;
+    font-size: 11px;
+    margin-top: 5px;
 }
 
 

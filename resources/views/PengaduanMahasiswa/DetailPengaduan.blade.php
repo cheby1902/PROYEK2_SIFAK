@@ -27,11 +27,16 @@
     {{-- AREA UTAMA --}}
     <div class="main-area">
 
-        {{-- HEADER --}}
         <header class="topbar">
 
-            {{-- PROFIL MAHASISWA --}}
-            <div class="user-info">
+    {{-- LOGO SIFAK --}}
+    <div class="topbar-logo">
+        <img src="{{ asset('images/logo2-sifak.png') }}"
+             alt="Logo SIFAK">
+    </div>
+
+    {{-- PROFIL MAHASISWA --}}
+    <div class="user-info">
 
                 <div class="user-icon">
                     <svg viewBox="0 0 24 24" fill="none"
