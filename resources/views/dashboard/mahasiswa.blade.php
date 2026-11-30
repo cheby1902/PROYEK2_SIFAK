@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -6,68 +7,73 @@
     <title>Dashboard Mahasiswa - SIFAK</title>
 
     <link rel="stylesheet" href="{{ asset('css/dashboard/mahasiswa.css') }}">
+
+    {{-- Bootstrap Icons --}}
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 </head>
 <body>
 
-<div class="sifak-layout">
+<div class="sifak-layout" id="sifakLayout">
 
     {{-- SIDEBAR --}}
     <aside class="sidebar" id="sidebar">
 
-        <div class="logo">
-            <svg class="logo-icon" viewBox="0 0 64 64" fill="#ffffff" aria-hidden="true">
-                <path d="M30 6 L44 16 V58 H16 V16 Z"/>
-                <path d="M2 36 L11 30 L20 36 V58 H2 Z"/>
-                <path d="M44 36 L53 30 L62 36 V58 H44 Z"/>
-                <g fill="#172b4d">
-                    <rect x="25" y="22" width="4" height="4"/>
-                    <rect x="32" y="22" width="4" height="4"/>
-                    <rect x="25" y="30" width="4" height="4"/>
-                    <rect x="32" y="30" width="4" height="4"/>
-                    <rect x="25" y="46" width="10" height="12"/>
-                    <rect x="6" y="42" width="4" height="4"/>
-                    <rect x="6" y="50" width="4" height="4"/>
-                    <rect x="52" y="42" width="4" height="4"/>
-                    <rect x="52" y="50" width="4" height="4"/>
-                </g>
-            </svg>
-
-            <span>SIFAK</span>
-        </div>
+        {{-- LOGO --}}
+<div class="logo">
+    <img src="{{ asset('images/logo-sifak.png') }}"
+         alt="Logo SIFAK"
+         class="logo-image">
+</div>
 
         {{-- MENU SIDEBAR --}}
         <nav class="sidebar-menu">
 
+            {{-- MENU DASHBOARD --}}
             <a href="{{ route('mahasiswa.dashboard') }}"
-               class="menu-item active"
-               aria-current="page">
-                Dashboard
+               class="menu-item {{ request()->routeIs('mahasiswa.dashboard') ? 'active' : '' }}"
+               aria-current="{{ request()->routeIs('mahasiswa.dashboard') ? 'page' : '' }}">
+
+                <i class="bi bi-grid-1x2-fill menu-icon"></i>
+                <span class="menu-text">Dashboard</span>
             </a>
 
+            {{-- MENU BUAT PENGADUAN --}}
             <a href="{{ route('mahasiswa.pengaduan.create') }}"
-               class="menu-item">
-                Buat Pengaduan
+               class="menu-item {{ request()->routeIs('mahasiswa.pengaduan.create') ? 'active' : '' }}"
+               aria-current="{{ request()->routeIs('mahasiswa.pengaduan.create') ? 'page' : '' }}">
+
+                <i class="bi bi-file-earmark-plus menu-icon"></i>
+                <span class="menu-text">Buat Pengaduan</span>
             </a>
 
         </nav>
 
     </aside>
 
+
     {{-- AREA UTAMA --}}
     <div class="main-area">
 
-        {{-- HEADER --}}
+        {{-- HEADER / TOPBAR --}}
         <header class="topbar">
 
-            <button type="button" class="sidebar-toggle" id="sidebarToggle">
-                ☰
+            {{-- TOGGLE SIDEBAR --}}
+            <button type="button"
+                    class="sidebar-toggle"
+                    id="sidebarToggle"
+                    aria-label="Buka atau tutup sidebar"
+                    aria-expanded="true"
+                    aria-controls="sidebar">
+                <i class="bi bi-list"></i>
             </button>
 
             {{-- PROFIL MAHASISWA --}}
             <div class="user-info">
 
                 <div class="user-icon">
-                    <svg viewBox="0 0 24 24" fill="none"
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
                          stroke="currentColor"
                          stroke-width="2"
                          stroke-linecap="round"
@@ -95,6 +101,7 @@
 
         </header>
 
+
         {{-- CONTENT --}}
         <main class="dashboard-content">
 
@@ -104,18 +111,22 @@
                 Selamat datang di SIFAK!
             </p>
 
+
             {{-- ALERT SUKSES --}}
             @if(session('success'))
                 <div class="alert-success" id="successAlert">
 
                     <span>{{ session('success') }}</span>
 
-                    <button type="button" class="alert-close" id="alertClose">
+                    <button type="button"
+                            class="alert-close"
+                            id="alertClose">
                         &times;
                     </button>
 
                 </div>
             @endif
+
 
             {{-- TOTAL PENGADUAN --}}
             <div class="total-card">
@@ -129,6 +140,7 @@
                 </div>
 
             </div>
+
 
             {{-- RIWAYAT PENGADUAN --}}
             <section class="history-section">
@@ -181,15 +193,12 @@
                                     {{-- FOTO --}}
                                     <td>
                                         @if($item->foto)
-
-                                            <button
-                                                type="button"
-                                                class="foto-btn"
-                                                data-foto="{{ asset('storage/' . $item->foto) }}"
-                                                data-alt="Foto pengaduan fasilitas">
+                                            <button type="button"
+                                                    class="foto-btn"
+                                                    data-foto="{{ asset('storage/' . $item->foto) }}"
+                                                    data-alt="Foto pengaduan fasilitas">
                                                 Foto
                                             </button>
-
                                         @else
                                             <span>-</span>
                                         @endif
@@ -205,18 +214,16 @@
                                     {{-- AKSI --}}
                                     <td class="aksi">
 
-                                        {{-- TOMBOL DETAIL MENUJU HALAMAN DETAIL --}}
+                                        {{-- DETAIL --}}
                                         <a href="{{ route('mahasiswa.pengaduan.show', $item->id_pengaduan) }}"
                                            class="detail-btn">
                                             Detail
                                         </a>
 
-                                        {{-- HAPUS PENGADUAN --}}
-                                        <form
-                                            action="{{ route('mahasiswa.pengaduan.destroy', $item->id_pengaduan) }}"
-                                            method="POST"
-                                            class="form-hapus"
-                                            onsubmit="return confirm('Apakah kamu yakin ingin menghapus pengaduan ini?')">
+                                        {{-- HAPUS --}}
+                                        <form action="{{ route('mahasiswa.pengaduan.destroy', $item->id_pengaduan) }}"
+                                              method="POST"
+                                              class="form-hapus">
 
                                             @csrf
                                             @method('DELETE')
@@ -256,20 +263,26 @@
 
 </div>
 
+
 {{-- MODAL PREVIEW FOTO --}}
 <div class="foto-modal" id="fotoModal">
 
     <div class="foto-modal-content">
 
-        <button type="button" class="foto-modal-close" id="fotoModalClose">
+        <button type="button"
+                class="foto-modal-close"
+                id="fotoModalClose">
             &times;
         </button>
 
-        <img src="" alt="Preview foto pengaduan" id="previewFoto">
+        <img src=""
+             alt="Preview foto pengaduan"
+             id="previewFoto">
 
     </div>
 
 </div>
+
 
 {{-- JAVASCRIPT --}}
 <script src="{{ asset('js/mahasiswa.js') }}"></script>

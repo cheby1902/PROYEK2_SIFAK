@@ -1,15 +1,82 @@
-
 document.addEventListener('DOMContentLoaded', function () {
 
     // =========================
-    // SIDEBAR MOBILE
+    // SIDEBAR TOGGLE
     // =========================
+    const layout = document.querySelector('.sifak-layout');
     const sidebarToggle = document.getElementById('sidebarToggle');
     const sidebar = document.getElementById('sidebar');
 
-    if (sidebarToggle && sidebar) {
-        sidebarToggle.addEventListener('click', function () {
+    function isMobile() {
+        return window.innerWidth <= 768;
+    }
+
+    function toggleSidebar() {
+        if (!layout || !sidebar) return;
+
+        if (isMobile()) {
+            // Toggle sidebar pada layar kecil
             sidebar.classList.toggle('sidebar-open');
+            layout.classList.toggle('mobile-sidebar-open');
+
+            sidebarToggle.setAttribute(
+                'aria-expanded',
+                sidebar.classList.contains('sidebar-open')
+            );
+        } else {
+            // Toggle sidebar pada layar desktop
+            layout.classList.toggle('sidebar-collapsed');
+
+            sidebarToggle.setAttribute(
+                'aria-expanded',
+                !layout.classList.contains('sidebar-collapsed')
+            );
+        }
+    }
+
+    function closeSidebarMobile() {
+        if (!layout || !sidebar) return;
+
+        sidebar.classList.remove('sidebar-open');
+        layout.classList.remove('mobile-sidebar-open');
+
+        if (sidebarToggle) {
+            sidebarToggle.setAttribute('aria-expanded', 'false');
+        }
+    }
+
+    if (sidebarToggle && sidebar && layout) {
+        sidebarToggle.addEventListener('click', toggleSidebar);
+
+        // Tutup sidebar saat menu dipilih di layar mobile
+        sidebar.querySelectorAll('.menu-item').forEach(function (menu) {
+            menu.addEventListener('click', function () {
+                if (isMobile()) {
+                    closeSidebarMobile();
+                }
+            });
+        });
+
+        // Sesuaikan kondisi saat ukuran layar berubah
+        window.addEventListener('resize', function () {
+            if (!isMobile()) {
+                sidebar.classList.remove('sidebar-open');
+                layout.classList.remove('mobile-sidebar-open');
+            } else {
+                layout.classList.remove('sidebar-collapsed');
+            }
+        });
+
+        // Tutup sidebar mobile ketika klik area luar
+        layout.addEventListener('click', function (event) {
+            if (
+                isMobile() &&
+                layout.classList.contains('mobile-sidebar-open') &&
+                !sidebar.contains(event.target) &&
+                !sidebarToggle.contains(event.target)
+            ) {
+                closeSidebarMobile();
+            }
         });
     }
 
@@ -67,7 +134,6 @@ document.addEventListener('DOMContentLoaded', function () {
         fotoModalClose.addEventListener('click', closeFotoModal);
     }
 
-    // Klik area luar gambar untuk menutup modal
     if (fotoModal) {
         fotoModal.addEventListener('click', function (event) {
             if (event.target === fotoModal) {
@@ -76,13 +142,15 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // Tombol Escape
+    // =========================
+    // ESCAPE KEY
+    // =========================
     document.addEventListener('keydown', function (event) {
         if (event.key === 'Escape') {
             closeFotoModal();
 
-            if (sidebar) {
-                sidebar.classList.remove('sidebar-open');
+            if (isMobile()) {
+                closeSidebarMobile();
             }
         }
     });

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -7,50 +6,48 @@
     <title>Buat Pengaduan - SIFAK</title>
 
     <link rel="stylesheet" href="{{ asset('css/buat-pengaduan.css') }}">
-</head>
-<body>
 
+    {{-- Bootstrap Icons --}}
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body>
 @php
     $user = auth()->user();
 @endphp
 
-<div class="sifak-layout">
+<div class="sifak-layout" id="sifakLayout">
 
     {{-- SIDEBAR --}}
     <aside class="sidebar" id="sidebar">
 
-        <div class="logo">
-            <svg class="logo-icon" viewBox="0 0 64 64" fill="#ffffff" aria-hidden="true">
-                <path d="M30 6 L44 16 V58 H16 V16 Z"/>
-                <path d="M2 36 L11 30 L20 36 V58 H2 Z"/>
-                <path d="M44 36 L53 30 L62 36 V58 H44 Z"/>
-                <g fill="#172b4d">
-                    <rect x="25" y="22" width="4" height="4"/>
-                    <rect x="32" y="22" width="4" height="4"/>
-                    <rect x="25" y="30" width="4" height="4"/>
-                    <rect x="32" y="30" width="4" height="4"/>
-                    <rect x="25" y="46" width="10" height="12"/>
-                    <rect x="6" y="42" width="4" height="4"/>
-                    <rect x="6" y="50" width="4" height="4"/>
-                    <rect x="52" y="42" width="4" height="4"/>
-                    <rect x="52" y="50" width="4" height="4"/>
-                </g>
-            </svg>
-
-            <span>SIFAK</span>
-        </div>
+        {{-- LOGO --}}
+<div class="logo">
+    <img src="{{ asset('images/logo-sifak.png') }}"
+         alt="Logo SIFAK"
+         class="logo-image">
+</div>
 
         {{-- MENU SIDEBAR --}}
         <nav class="sidebar-menu">
 
+            {{-- MENU DASHBOARD --}}
             <a href="{{ route('mahasiswa.dashboard') }}"
-               class="menu-item {{ request()->routeIs('mahasiswa.dashboard') ? 'active' : '' }}">
-                Dashboard
+               class="menu-item {{ request()->routeIs('mahasiswa.dashboard') ? 'active' : '' }}"
+               aria-current="{{ request()->routeIs('mahasiswa.dashboard') ? 'page' : '' }}">
+
+                <i class="bi bi-grid-1x2-fill menu-icon"></i>
+                <span class="menu-text">Dashboard</span>
             </a>
 
+            {{-- MENU BUAT PENGADUAN --}}
             <a href="{{ route('mahasiswa.pengaduan.create') }}"
-               class="menu-item {{ request()->routeIs('mahasiswa.pengaduan.create') ? 'active' : '' }}">
-                Buat Pengaduan
+               class="menu-item {{ request()->routeIs('mahasiswa.pengaduan.create') ? 'active' : '' }}"
+               aria-current="{{ request()->routeIs('mahasiswa.pengaduan.create') ? 'page' : '' }}">
+
+                <i class="bi bi-file-earmark-plus menu-icon"></i>
+                <span class="menu-text">Buat Pengaduan</span>
             </a>
 
         </nav>
@@ -63,9 +60,27 @@
         {{-- HEADER --}}
         <header class="topbar">
 
-            <button type="button" class="sidebar-toggle" id="sidebarToggle">
-                ☰
-            </button>
+        {{-- TOGGLE SIDEBAR --}}
+        <button type="button"
+        class="sidebar-toggle"
+        id="sidebarToggle"
+        aria-label="Buka atau tutup sidebar"
+        aria-expanded="true">
+
+    <svg viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="2"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         aria-hidden="true">
+
+        <line x1="4" y1="6" x2="20" y2="6"/>
+        <line x1="4" y1="12" x2="20" y2="12"/>
+        <line x1="4" y1="18" x2="20" y2="18"/>
+
+    </svg>
+</button>
 
             {{-- PROFIL MAHASISWA --}}
             <div class="user-info">
@@ -76,7 +91,6 @@
                          stroke-width="2"
                          stroke-linecap="round"
                          stroke-linejoin="round">
-
                         <circle cx="12" cy="8" r="4"/>
                         <path d="M5 21v-2a7 7 0 0 1 14 0v2"/>
                     </svg>
@@ -105,7 +119,7 @@
             <h1>Buat Pengaduan</h1>
 
             <p class="welcome-text">
-                Laporkan Kerusakan Fasilitas Kampus dengan Lengkap.
+                Laporkan kerusakan fasilitas kampus dengan lengkap.
             </p>
 
             {{-- ERROR VALIDASI --}}
@@ -138,7 +152,7 @@
                 <div class="form-group">
 
                     <label for="id_fasilitas">
-                        Nama Fasilitas 
+                        Nama Fasilitas
                     </label>
 
                     <select name="id_fasilitas"
@@ -170,7 +184,7 @@
                 <div class="form-group">
 
                     <label for="tanggal_pengaduan">
-                        Tanggal 
+                        Tanggal
                     </label>
 
                     <input type="date"
@@ -190,7 +204,7 @@
                 <div class="form-group">
 
                     <label for="lokasi">
-                        Lokasi 
+                        Lokasi
                     </label>
 
                     <input type="text"
@@ -211,7 +225,7 @@
                 <div class="form-group">
 
                     <label for="deskripsi">
-                        Deskripsi Kerusakan 
+                        Deskripsi Kerusakan
                     </label>
 
                     <textarea name="deskripsi"
@@ -231,7 +245,7 @@
                 <div class="form-group">
 
                     <label class="form-label" for="foto">
-                        Foto 
+                        Foto
                     </label>
 
                     <label for="foto" class="upload-box">

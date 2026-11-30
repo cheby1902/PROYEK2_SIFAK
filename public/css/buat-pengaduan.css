@@ -1,5 +1,7 @@
 
-/* RESET */
+/* =========================
+   RESET
+========================= */
 * {
     margin: 0;
     padding: 0;
@@ -8,43 +10,61 @@
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background-color: #ffffff;
+    background-color: #f3f5f9;
     color: #172b4d;
 }
 
-/* LAYOUT */
+/* =========================
+   LAYOUT
+========================= */
 .sifak-layout {
     display: flex;
     min-height: 100vh;
+    width: 100%;
 }
 
-/* SIDEBAR */
+/* =========================================
+   SIDEBAR
+========================================= */
 .sidebar {
-    width: 250px;
+    width: 230px;
+    min-width: 230px;
+    flex: 0 0 230px;
     min-height: 100vh;
     background-color: #172b4d;
-    padding: 20px 18px;
-    flex-shrink: 0;
+    color: #ffffff;
+    padding: 20px 15px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    white-space: nowrap;
+    transition:
+        width 0.3s ease,
+        min-width 0.3s ease,
+        flex-basis 0.3s ease,
+        padding 0.3s ease,
+        transform 0.3s ease;
 }
 
 .logo {
     display: flex;
     align-items: center;
-    gap: 8px;
-    color: white;
-    font-size: 28px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    margin-bottom: 24px;
-    padding-left: 6px;
+    justify-content: center;
+    margin-bottom: 10px;
+    padding-left: 0;
 }
 
-.logo-icon {
-    width: 42px;
-    height: 42px;
+.logo-image {
+    display: block;
+    width: 100%;
+    max-width: 200px;
+    height: 75px;
+    object-fit: contain;
 }
 
-/* MENU SIDEBAR */
+/* =========================================
+   MENU SIDEBAR
+========================================= */
 .sidebar-menu {
     display: flex;
     flex-direction: column;
@@ -52,61 +72,132 @@ body {
 }
 
 .menu-item {
-    display: block;
-    padding: 13px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 54px;
+    padding: 14px 15px;
+    color: #e8edf5;
     text-decoration: none;
-    color: white;
-    font-size: 15px;
-    font-weight: bold;
-    border-radius: 10px;
-    transition: 0.2s;
+    font-size: 16px;
+    font-weight: 500;
+    border-radius: 12px;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
 }
 
 .menu-item:hover {
-    background-color: #263e62;
-    color: white;
+    background-color: rgba(255, 255, 255, 0.10);
+    color: #ffffff;
+}
+
+/* IKON MENU */
+.menu-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 22px;
+    min-width: 22px;
+
+    font-size: 19px;
+}
+
+/* TEKS MENU */
+.menu-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 /* MENU AKTIF */
 .menu-item.active {
     background-color: #ff7a18;
     color: #172b4d;
+    font-weight: 600;
 }
 
-/* MAIN */
+.menu-item.active:hover {
+    background-color: #ff8a2b;
+    color: #172b4d;
+}
+
+/* =========================
+   SIDEBAR COLLAPSED
+========================= */
+.sifak-layout.sidebar-hidden .sidebar {
+    width: 0;
+    min-width: 0;
+    flex: 0 0 0;
+    padding-left: 0;
+    padding-right: 0;
+    margin: 0;
+    opacity: 0;
+    border: none;
+    pointer-events: none;
+}
+
+/* =========================
+   MAIN AREA
+========================= */
 .main-area {
     flex: 1;
     min-width: 0;
+    width: 0;
 }
 
-/* HEADER */
+/* =========================
+   HEADER
+========================= */
 .topbar {
-    height: 68px;
-    padding: 0 40px;
+    min-height: 68px;
+    padding: 0 30px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    gap: 18px;
     background-color: white;
     border-bottom: 2px solid #edf0f4;
 }
 
-/* TOGGLE SIDEBAR */
+/* =========================
+   TOGGLE SIDEBAR 
+========================= */
 .sidebar-toggle {
-    display: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
     border: none;
-    background: none;
-    font-size: 26px;
-    color: #172b4d;
+    border-radius: 10px;
+    background-color: #172b4d;
+    color: #ffffff;
     cursor: pointer;
-    margin-right: 15px;
+    margin-right: 18px;
+    font-size: 24px;
+    transition: background-color 0.2s ease;
 }
 
-/* PROFIL MAHASISWA */
+.sidebar-toggle:hover {
+    background-color: #263e62;
+}
+
+.sidebar-toggle svg {
+    width: 23px;
+    height: 23px;
+}
+
+/* =========================
+   PROFIL MAHASISWA
+========================= */
 .user-info {
     display: flex;
     align-items: center;
     gap: 12px;
     margin-right: auto;
+    min-width: 0;
 }
 
 .user-icon {
@@ -114,9 +205,11 @@ body {
     height: 38px;
     border-radius: 50%;
     background-color: #edf1f7;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     color: #172b4d;
     flex-shrink: 0;
 }
@@ -127,21 +220,29 @@ body {
 }
 
 .nama-user {
-    font-size: 17px;
+    font-size: 16px;
     font-weight: bold;
     color: #172b4d;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
-/* LOGOUT */
+/* =========================
+   LOGOUT
+========================= */
 .logout-btn {
     border: none;
     background-color: #172b4d;
     color: white;
+
     padding: 9px 22px;
     border-radius: 8px;
+
     font-size: 14px;
     font-weight: bold;
     cursor: pointer;
+
     transition: 0.2s;
 }
 
@@ -149,31 +250,38 @@ body {
     background-color: #263e62;
 }
 
-/* CONTENT */
+/* =========================
+   CONTENT
+========================= */
 .dashboard-content {
-    padding: 22px 40px 35px;
+    padding: 25px 35px 35px;
+    width: 100%;
 }
 
 .dashboard-content h1 {
-    font-size: 34px;
-    margin-bottom: 6px;
+    font-size: 32px;
+    margin-bottom: 7px;
     color: #172b4d;
 }
 
 .welcome-text {
-    font-size: 18px;
-    color: #475467;
-    margin-bottom: 23px;
+    font-size: 16px;
+    color: #777f8b;
+    margin-bottom: 25px;
 }
 
-/* ALERT ERROR */
+/* =========================
+   ALERT ERROR
+========================= */
 .alert-error {
     padding: 14px 18px;
     margin-bottom: 20px;
+
     color: #b42318;
     background-color: #fff1f0;
     border: 1px solid #fecdca;
     border-radius: 8px;
+
     font-size: 14px;
 }
 
@@ -181,45 +289,57 @@ body {
     margin-left: 18px;
 }
 
-/* ALERT SUKSES */
+/* =========================
+   ALERT SUKSES
+========================= */
 .alert-success {
     padding: 14px 18px;
     margin-bottom: 20px;
+
     color: #067647;
     background-color: #ecfdf3;
     border: 1px solid #abefc6;
     border-radius: 8px;
 }
 
-/* FORM */
+/* =========================================
+   CARD FORM PENGADUAN
+========================================= */
 .form-pengaduan {
     width: 100%;
+    max-width: 850px;
+
+    background-color: #ffffff;
+    padding: 32px;
+
+    border-radius: 14px;
+    border: 1px solid #e1e7ef;
+
+    box-shadow: 0 4px 15px rgba(23, 43, 77, 0.05);
 }
 
-.form-group {
-    margin-bottom: 16px;
+/* JARAK ANTAR INPUT */
+.form-pengaduan .form-group {
+    margin-bottom: 22px;
 }
 
-.form-group > label:not(.upload-box),
-.form-label {
-    display: block;
-    margin-bottom: 7px;
-    font-size: 15px;
-    font-weight: bold;
-    color: #172b4d;
-}
-
-/* INPUT */
+/* =========================
+   INPUT
+========================= */
 .form-control {
     display: block;
     width: 100%;
+
     padding: 12px 16px;
+
     font-family: inherit;
     font-size: 15px;
     color: #172b4d;
+
     background-color: #ffffff;
     border: 1px solid #e1e7ef;
     border-radius: 10px;
+
     box-shadow: 0 1px 3px rgba(16, 24, 40, 0.06);
     transition: 0.2s;
 }
@@ -238,6 +358,7 @@ body {
 select.form-control {
     appearance: none;
     -webkit-appearance: none;
+
     padding-right: 40px;
     cursor: pointer;
 
@@ -249,12 +370,14 @@ select.form-control {
 
 /* TEXTAREA */
 textarea.form-control {
-    min-height: 80px;
+    min-height: 90px;
     resize: vertical;
     line-height: 1.5;
 }
 
-/* VALIDASI */
+/* =========================
+   VALIDASI
+========================= */
 .is-invalid {
     border-color: #d92d20;
 }
@@ -265,10 +388,12 @@ textarea.form-control {
     color: #b42318;
 }
 
-/* UPLOAD FOTO */
+/* =========================
+   UPLOAD FOTO
+========================= */
 .upload-box {
     width: 100%;
-    min-height: 110px;
+    min-height: 120px;
     padding: 20px;
 
     display: flex;
@@ -316,7 +441,9 @@ textarea.form-control {
     object-fit: contain;
 }
 
-/* AREA BUTTON */
+/* =========================
+   AREA BUTTON
+========================= */
 .form-actions {
     display: flex;
     justify-content: flex-end;
@@ -348,38 +475,38 @@ textarea.form-control {
     background-color: #e86d10;
 }
 
-/* RESPONSIVE */
+/* =========================
+   RESPONSIVE TABLET & HP
+========================= */
 @media (max-width: 768px) {
-
-    .sifak-layout {
-        position: relative;
-    }
 
     .sidebar {
         width: 220px;
-        padding: 20px 15px;
+        min-width: 220px;
+        padding: 20px 14px;
     }
 
-    .sidebar.collapsed {
-        display: none;
-    }
-
+    .sifak-layout.sidebar-hidden .sidebar {
+    width: 0;
+    min-width: 0;
+    flex: 0 0 0;
+    padding-left: 0;
+    padding-right: 0;
+    margin: 0;
+}
     .logo {
         font-size: 24px;
         padding-left: 0;
     }
 
     .logo-icon {
-        width: 30px;
-        height: 30px;
-    }
-
-    .sidebar-toggle {
-        display: block;
+        width: 32px;
+        height: 32px;
     }
 
     .topbar {
-        padding: 0 18px;
+        padding: 0 16px;
+        gap: 10px;
     }
 
     .user-info {
@@ -397,7 +524,7 @@ textarea.form-control {
 
     .logout-btn {
         font-size: 12px;
-        padding: 8px 14px;
+        padding: 8px 13px;
     }
 
     .dashboard-content {
@@ -419,11 +546,19 @@ textarea.form-control {
     }
 }
 
-/* RESPONSIVE HP KECIL */
+/* =========================
+   HP KECIL
+========================= */
 @media (max-width: 400px) {
 
     .topbar {
-        padding: 0 12px;
+        padding: 0 10px;
+        gap: 7px;
+    }
+
+    .sidebar-toggle {
+        width: 35px;
+        height: 35px;
     }
 
     .nama-user {
@@ -432,10 +567,15 @@ textarea.form-control {
 
     .logout-btn {
         padding: 7px 10px;
+        font-size: 11px;
     }
 
     .dashboard-content {
         padding: 18px 14px;
+    }
+
+    .dashboard-content h1 {
+        font-size: 24px;
     }
 
     .btn-submit {

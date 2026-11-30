@@ -1,3 +1,7 @@
+
+/* =========================================
+   RESET
+========================================= */
 * {
     margin: 0;
     padding: 0;
@@ -6,56 +10,69 @@
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background-color: #f4f6f9;
-    color: #333;
+    background-color: #f3f5f9;
+    color: #172b4d;
 }
 
-a {
-    text-decoration: none;
+button,
+input {
+    font-family: inherit;
 }
 
-/* ========================================
+
+/* =========================================
    LAYOUT UTAMA
-======================================== */
-
+========================================= */
 .sifak-layout {
     display: flex;
-    min-height: 100vh;
     width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
 }
 
-/* ========================================
-   SIDEBAR
-======================================== */
 
+/* =========================================
+   SIDEBAR
+========================================= */
 .sidebar {
-    width: 250px;
-    min-width: 250px;
+    width: 230px;
+    min-width: 230px;
+    flex: 0 0 230px;
     min-height: 100vh;
     background-color: #172b4d;
-    color: white;
-    padding: 25px 18px;
-    transition: transform 0.3s ease;
+    color: #ffffff;
+    padding: 20px 15px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    white-space: nowrap;
+    transition:
+        width 0.3s ease,
+        min-width 0.3s ease,
+        flex-basis 0.3s ease,
+        padding 0.3s ease,
+        transform 0.3s ease;
 }
 
 .logo {
     display: flex;
     align-items: center;
-    gap: 8px;
-    color: white;
-    font-size: 28px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    margin-bottom: 24px;
-    padding-left: 6px;
+    justify-content: center;
+    margin-bottom: 10px;
+    padding-left: 0;
 }
 
-.logo-icon {
-    width: 42px;
-    height: 42px;
+.logo-image {
+    display: block;
+    width: 100%;
+    max-width: 200px;
+    height: 75px;
+    object-fit: contain;
 }
 
-/* MENU SIDEBAR */
+/* =========================================
+   MENU SIDEBAR
+========================================= */
 .sidebar-menu {
     display: flex;
     flex-direction: column;
@@ -63,53 +80,118 @@ a {
 }
 
 .menu-item {
-    display: block;
-    padding: 14px 18px;
-    color: #e5eaf2;
-    font-size: 15px;
-    border-radius: 8px;
-    transition: 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 54px;
+    padding: 14px 15px;
+    color: #e8edf5;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    border-radius: 12px;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
 }
 
-.menu-item:hover,
+.menu-item:hover {
+    background-color: rgba(255, 255, 255, 0.10);
+    color: #ffffff;
+}
+
+/* IKON MENU */
+.menu-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 22px;
+    min-width: 22px;
+
+    font-size: 19px;
+}
+
+/* TEKS MENU */
+.menu-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* MENU AKTIF */
 .menu-item.active {
     background-color: #ff7a18;
     color: #172b4d;
-    font-weight: bold;
+    font-weight: 600;
 }
 
-/* ========================================
-   AREA UTAMA
-======================================== */
+.menu-item.active:hover {
+    background-color: #ff8a2b;
+    color: #172b4d;
+}
 
+
+/* =========================================
+   MAIN AREA
+========================================= */
 .main-area {
     flex: 1;
+    width: 0;
     min-width: 0;
+
     display: flex;
     flex-direction: column;
+
+    transition: width 0.3s ease;
 }
 
-/* ========================================
-   TOPBAR
-======================================== */
 
+/* =========================================
+   TOPBAR
+========================================= */
 .topbar {
-    min-height: 75px;
-    background-color: white;
+    min-height: 68px;
+    padding: 0 30px;
     display: flex;
     align-items: center;
-    justify-content: flex-end;
-    gap: 20px;
-    padding: 15px 35px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    gap: 18px;
+    background-color: white;
+    border-bottom: 2px solid #edf0f4;
 }
 
-/* PROFIL MAHASISWA */
+
+/* HAMBURGER */
+.sidebar-toggle {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 10px;
+    background-color: #172b4d;
+    color: #ffffff;
+    font-size: 24px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.sidebar-toggle:hover {
+    background-color: #29476e;
+}
+
+
+/* =========================
+   PROFIL MAHASISWA
+========================= */
 .user-info {
     display: flex;
     align-items: center;
     gap: 12px;
     margin-right: auto;
+    min-width: 0;
 }
 
 .user-icon {
@@ -117,9 +199,11 @@ a {
     height: 38px;
     border-radius: 50%;
     background-color: #edf1f7;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     color: #172b4d;
     flex-shrink: 0;
 }
@@ -130,20 +214,30 @@ a {
 }
 
 .nama-user {
-    font-size: 17px;
+    font-size: 16px;
     font-weight: bold;
     color: #172b4d;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
+
+/* =========================
+   LOGOUT
+========================= */
 .logout-btn {
     border: none;
     background-color: #172b4d;
     color: white;
-    padding: 10px 20px;
-    border-radius: 6px;
+
+    padding: 9px 22px;
+    border-radius: 8px;
+
     font-size: 14px;
     font-weight: bold;
     cursor: pointer;
+
     transition: 0.2s;
 }
 
@@ -151,272 +245,340 @@ a {
     background-color: #263e62;
 }
 
-/* TOMBOL MENU MOBILE */
 
-.sidebar-toggle {
-    display: none;
-    border: none;
-    background-color: #172b4d;
-    color: white;
-    padding: 9px 13px;
-    border-radius: 6px;
-    font-size: 20px;
-    cursor: pointer;
-}
-
-/* ========================================
-   KONTEN DASHBOARD
-======================================== */
-
+/* =========================================
+   DASHBOARD CONTENT
+========================================= */
 .dashboard-content {
-    padding: 35px;
+    flex: 1;
     width: 100%;
+    min-width: 0;
+
+    padding: 35px 40px;
 }
 
 .dashboard-content h1 {
-    color: #172b4d;
-    font-size: 28px;
     margin-bottom: 10px;
+
+    font-size: 34px;
+    font-weight: 700;
+    color: #172b4d;
 }
 
 .welcome-text {
-    color: #777;
-    font-size: 15px;
-    margin-bottom: 25px;
+    margin-bottom: 30px;
+    color: #777f8b;
+    font-size: 18px;
 }
 
-/* ========================================
-   ALERT SUKSES
-======================================== */
 
+/* =========================================
+   ALERT SUKSES
+========================================= */
 .alert-success {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 15px;
-    background-color: #e8f7ed;
-    color: #237a42;
-    border: 1px solid #b7e4c7;
-    padding: 14px 18px;
-    border-radius: 7px;
-    margin-bottom: 22px;
+
+    padding: 15px 18px;
+    margin-bottom: 25px;
+
+    border-radius: 10px;
+
+    background-color: #e5f6eb;
+    color: #216c3a;
+
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.alert-hidden {
+    opacity: 0;
+    transform: translateY(-10px);
 }
 
 .alert-close {
     border: none;
-    background: transparent;
-    color: #237a42;
-    font-size: 23px;
+    background: none;
+
+    font-size: 24px;
+    color: #216c3a;
+
     cursor: pointer;
 }
 
-/* ========================================
-   TOTAL PENGADUAN
-======================================== */
 
+/* =========================================
+   TOTAL PENGADUAN
+========================================= */
 .total-card {
-    width: 250px;
-    background-color: white;
-    padding: 22px;
-    border-radius: 10px;
+    width: 320px;
+    max-width: 100%;
+    min-height: 135px;
+    background-color: #ffffff;
     border-left: 5px solid #172b4d;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
-    margin-bottom: 35px;
+    border-radius: 12px;
+    padding: 28px 30px;
+    margin-bottom: 45px;
+    box-shadow: 0 4px 15px rgba(23, 43, 77, 0.06);
 }
 
 .card-label {
-    color: #777;
-    font-size: 14px;
-    margin-bottom: 12px;
-}
+    color: #7b828c;
+    font-size: 17px;
 
-.card-number {
-    color: #172b4d;
-    font-size: 32px;
-    font-weight: bold;
-}
-
-/* ========================================
-   RIWAYAT PENGADUAN
-======================================== */
-
-.history-section {
-    width: 100%;
-}
-
-.history-section h2 {
-    color: #172b4d;
-    font-size: 21px;
     margin-bottom: 18px;
 }
 
+.card-number {
+    font-size: 38px;
+    font-weight: bold;
+    color: #172b4d;
+}
+
+
+/* =========================================
+   RIWAYAT PENGADUAN
+========================================= */
+.history-section {
+    width: 100%;
+    min-width: 0;
+}
+
+.history-section h2 {
+    font-size: 27px;
+    color: #172b4d;
+
+    margin-bottom: 20px;
+}
+
+
+/* WRAPPER TABLE */
 .table-container {
     width: 100%;
+    max-width: 100%;
+
     overflow-x: auto;
-    background-color: white;
-    border-radius: 10px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+
+    border-radius: 14px;
+    background-color: #ffffff;
+
+    box-shadow: 0 4px 15px rgba(23, 43, 77, 0.04);
 }
 
+
+/* TABLE */
 .history-table {
     width: 100%;
-    min-width: 1000px;
-    border-collapse: collapse;
-    background-color: white;
+    min-width: 1050px;
+
+    border-collapse: separate;
+    border-spacing: 0;
+
+    background-color: #ffffff;
 }
 
+
+/* HEADER TABLE */
 .history-table thead {
     background-color: #172b4d;
-    color: white;
+    color: #ffffff;
 }
 
-.history-table th {
-    padding: 15px 13px;
+.history-table thead th {
+    padding: 20px 18px;
+
+    font-size: 15px;
+    font-weight: 600;
+
     text-align: left;
-    font-size: 13px;
-    font-weight: bold;
     white-space: nowrap;
 }
 
-.history-table td {
-    padding: 14px 13px;
-    border-bottom: 1px solid #e8e8e8;
-    font-size: 13px;
-    vertical-align: middle;
+.history-table thead th:first-child {
+    border-top-left-radius: 14px;
 }
 
-.history-table tbody tr:hover {
-    background-color: #f8faff;
+.history-table thead th:last-child {
+    border-top-right-radius: 14px;
+}
+
+
+/* ISI TABLE */
+.history-table tbody td {
+    padding: 22px 18px;
+
+    font-size: 15px;
+    color: #424b57;
+
+    border-bottom: 1px solid #e9edf2;
+
+    vertical-align: middle;
 }
 
 .history-table tbody tr:last-child td {
     border-bottom: none;
 }
 
-.deskripsi {
-    min-width: 180px;
-    max-width: 250px;
-    line-height: 1.5;
-    overflow-wrap: anywhere;
+.history-table tbody tr:hover {
+    background-color: #fafbfd;
 }
 
-/* ========================================
-   TOMBOL FOTO
-======================================== */
 
+/* DESKRIPSI */
+.history-table .deskripsi {
+    min-width: 220px;
+    max-width: 300px;
+
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   FOTO BUTTON
+========================================= */
 .foto-btn {
     border: none;
-    background-color: #e8edf5;
+    border-radius: 8px;
+
+    padding: 10px 18px;
+
+    background-color: #e9edf3;
     color: #172b4d;
-    padding: 8px 14px;
-    border-radius: 5px;
-    font-size: 13px;
-    font-weight: bold;
+
+    font-weight: 600;
+
     cursor: pointer;
-    transition: 0.2s;
+
+    transition: background-color 0.2s ease;
 }
 
 .foto-btn:hover {
-    background-color: #d5deeb;
+    background-color: #d8e0ec;
 }
 
-/* ========================================
-   STATUS PENGADUAN
-======================================== */
 
+/* =========================================
+   STATUS
+========================================= */
 .status-badge {
     display: inline-block;
-    padding: 7px 11px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: bold;
+
+    padding: 9px 14px;
+
+    border-radius: 30px;
+
+    font-size: 13px;
+    font-weight: 600;
+
     white-space: nowrap;
 }
 
+/* MENUNGGU */
 .status-menunggu {
-    background-color: #fff3cd;
-    color: #856404;
+    background-color: #fff0d8;
+    color: #a56600;
 }
 
+/* VERIFIKASI */
+.status-verifikasi,
+.status-sedang-diverifikasi {
+    background-color: #fff0d8;
+    color: #a56600;
+}
+
+/* DIPROSES */
 .status-diproses {
-    background-color: #dbeafe;
-    color: #1d4ed8;
+    background-color: #e0edff;
+    color: #2563b9;
 }
 
-.status-selesai {
-    background-color: #d1fae5;
-    color: #047857;
-}
-
+/* DITOLAK */
 .status-ditolak {
-    background-color: #fee2e2;
-    color: #b91c1c;
+    background-color: #fde5e7;
+    color: #b42332;
 }
 
-/* ========================================
-   TOMBOL AKSI: DETAIL DAN HAPUS
-======================================== */
+/* SELESAI */
+.status-selesai {
+    background-color: #e1f5e8;
+    color: #237541;
+}
 
+
+/* =========================================
+   AKSI
+========================================= */
 .aksi {
+    min-width: 210px;
+    display: table-cell;
+    vertical-align: middle;
     white-space: nowrap;
-    min-width: 165px;
 }
 
+.aksi > * {
+    margin-bottom: 8px;
+}
+
+
+/* DETAIL */
 .detail-btn {
     display: inline-block;
     vertical-align: middle;
-    text-align: center;
-    text-decoration: none;
-    background-color: #172b4d;
-    color: white;
-    padding: 10px 16px;
+    padding: 11px 18px;
     border: none;
-    border-radius: 6px;
-    font-size: 13px;
-    font-weight: bold;
+    border-radius: 9px;
+    background-color: #172b4d;
+    color: #ffffff;
+    text-decoration: none;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
     cursor: pointer;
-    transition: 0.2s;
-    margin-right: 5px;
 }
 
 .detail-btn:hover {
-    background-color: #263e62;
-    color: white;
+    background-color: #29476e;
 }
 
-/* FORM HAPUS */
 
+/* FORM HAPUS */
 .form-hapus {
     display: inline-block;
-    vertical-align: middle;
-    margin: 0;
+    margin-left: 5px;
 }
 
 .hapus-btn {
-    background-color: white;
-    color: #b42318;
-    border: 1px solid #d92d20;
-    padding: 9px 14px;
-    border-radius: 6px;
-    font-size: 13px;
-    font-weight: bold;
+    padding: 10px 17px;
+
+    border: 1px solid #d9534f;
+    border-radius: 9px;
+
+    background-color: #ffffff;
+    color: #c43d3d;
+
+    font-size: 14px;
+    font-weight: 600;
+
     cursor: pointer;
-    transition: 0.2s;
+
+    transition: 0.2s ease;
 }
 
 .hapus-btn:hover {
-    background-color: #fff1f0;
-    border-color: #b42318;
+    background-color: #d9534f;
+    color: #ffffff;
 }
 
-/* ========================================
-   DATA KOSONG
-======================================== */
 
+/* =========================================
+   EMPTY DATA
+========================================= */
 .empty-data {
     text-align: center !important;
-    padding: 40px 20px !important;
-    color: #777;
+    padding: 45px !important;
 }
 
 .empty-icon {
@@ -424,185 +586,280 @@ a {
     margin-bottom: 10px;
 }
 
-.empty-data p {
-    font-size: 14px;
-}
 
-/* ========================================
-   MODAL PREVIEW FOTO
-======================================== */
-
+/* =========================================
+   MODAL FOTO
+========================================= */
 .foto-modal {
     display: none;
+
     position: fixed;
-    z-index: 9999;
     inset: 0;
-    width: 100%;
-    height: 100%;
+
+    z-index: 2000;
+
     background-color: rgba(0, 0, 0, 0.75);
+
     align-items: center;
     justify-content: center;
-    padding: 20px;
+
+    padding: 25px;
 }
 
-.foto-modal.active {
+.foto-modal.modal-active {
     display: flex;
 }
 
 .foto-modal-content {
     position: relative;
-    max-width: 800px;
+
+    max-width: 90%;
     max-height: 90vh;
-    background-color: white;
-    padding: 12px;
-    border-radius: 10px;
+
+    padding: 15px;
+
+    border-radius: 12px;
+
+    background-color: #ffffff;
 }
 
 .foto-modal-content img {
     display: block;
+
     max-width: 100%;
     max-height: 80vh;
+
     object-fit: contain;
-    border-radius: 5px;
+    border-radius: 8px;
 }
 
 .foto-modal-close {
     position: absolute;
-    top: -15px;
-    right: -15px;
-    width: 35px;
-    height: 35px;
+    top: -14px;
+    right: -14px;
+
+    width: 38px;
+    height: 38px;
+
     border: none;
     border-radius: 50%;
-    background-color: white;
-    color: #172b4d;
+
+    background-color: #172b4d;
+    color: #ffffff;
+
     font-size: 25px;
+
     cursor: pointer;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
-/* ========================================
-   RESPONSIVE TABLET
-======================================== */
 
-@media (max-width: 992px) {
+/* =========================================
+   DESKTOP SIDEBAR COLLAPSED
+========================================= */
+@media (min-width: 769px) {
+
+    .sifak-layout.sidebar-collapsed .sidebar {
+        width: 0;
+        min-width: 0;
+        flex-basis: 0;
+
+        padding-left: 0;
+        padding-right: 0;
+
+        border: none;
+    }
+
+    .sifak-layout.sidebar-collapsed .main-area {
+        width: 100%;
+    }
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+@media (max-width: 1024px) {
+
+    .sidebar {
+        width: 230px;
+        min-width: 230px;
+        flex-basis: 230px;
+    }
     .sidebar {
         width: 220px;
         min-width: 220px;
+        padding: 20px 14px;
     }
 
     .dashboard-content {
-        padding: 25px;
+        padding: 28px 24px;
     }
 
     .topbar {
-        padding: 15px 25px;
+        padding: 16px 22px;
     }
+
 }
 
-/* ========================================
-   RESPONSIVE MOBILE
-======================================== */
 
+/* =========================================
+   MOBILE SIDEBAR
+========================================= */
 @media (max-width: 768px) {
+
     .sifak-layout {
-        position: relative;
+        display: flex;
     }
 
-    .sidebar {
-        position: fixed;
-        z-index: 1000;
-        top: 0;
-        left: 0;
-        width: 250px;
-        height: 100vh;
-        transform: translateX(-100%);
-    }
+/* =========================
+   SIDEBAR
+========================= */
+.sidebar {
+    width: 230px;
+    min-width: 230px;
+    min-height: 100vh;
+    background-color: #172b4d;
+    padding: 20px 15px;
+    flex-shrink: 0;
 
-    .sidebar.active {
+    overflow: hidden;
+    white-space: nowrap;
+
+    transition:
+        width 0.3s ease,
+        min-width 0.3s ease,
+        padding 0.3s ease,
+        opacity 0.3s ease;
+}
+
+    /* SIDEBAR MOBILE DIBUKA */
+    .sidebar.sidebar-open {
         transform: translateX(0);
+    }
+
+    /* RESET COLLAPSED DESKTOP */
+    .sifak-layout.sidebar-collapsed .sidebar {
+        width: 230px;
+        min-width: 230px;
+        flex-basis: 230px;
+
+        padding: 25px 16px;
     }
 
     .main-area {
         width: 100%;
+        min-width: 0;
+        flex: 1;
     }
 
     .topbar {
-        min-height: 65px;
-        justify-content: space-between;
-        padding: 12px 16px;
+        min-height: 75px;
+        padding: 14px 18px;
         gap: 12px;
     }
 
     .sidebar-toggle {
-        display: block;
+        width: 40px;
+        min-width: 40px;
+        height: 40px;
     }
 
     .user-info {
-        margin-right: auto;
-        gap: 7px;
+        gap: 9px;
+    }
+
+    .user-icon {
+        width: 40px;
+        min-width: 40px;
+        height: 40px;
     }
 
     .nama-user {
-        font-size: 13px;
+        font-size: 14px;
     }
 
     .logout-btn {
-        padding: 9px 13px;
-        font-size: 12px;
+        padding: 11px 15px;
+        font-size: 13px;
     }
 
     .dashboard-content {
-        padding: 22px 16px;
+        padding: 25px 18px;
     }
 
     .dashboard-content h1 {
+        font-size: 27px;
+    }
+
+    .welcome-text {
+        font-size: 16px;
+    }
+
+    .history-section h2 {
         font-size: 23px;
+    }
+
+    /* OVERLAY MOBILE */
+    .sifak-layout.mobile-sidebar-open::after {
+        content: "";
+
+        position: fixed;
+        inset: 0;
+
+        z-index: 999;
+
+        background-color: rgba(0, 0, 0, 0.45);
+    }
+
+    /* Topbar berada di atas overlay untuk tombol toggle */
+    .topbar {
+        position: relative;
+        z-index: 1001;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE KECIL
+========================================= */
+@media (max-width: 480px) {
+
+    .sidebar {
+        width: 235px;
+        min-width: 235px;
+        flex-basis: 235px;
+    }
+
+    .dashboard-content {
+        padding: 22px 13px;
+    }
+
+    .dashboard-content h1 {
+        font-size: 24px;
+    }
+
+    .topbar {
+        padding: 12px;
+        gap: 9px;
+    }
+
+    .nama-user {
+        font-size: 12px;
+    }
+
+    .logout-btn {
+        padding: 9px 12px;
     }
 
     .total-card {
         width: 100%;
-        max-width: 300px;
+        min-height: 130px;
+        padding: 22px;
     }
 
-    .history-section h2 {
-        font-size: 19px;
+    .card-number {
+        font-size: 32px;
     }
 
-    .table-container {
-        border-radius: 8px;
-    }
-}
-
-/* ========================================
-   RESPONSIVE HP KECIL
-======================================== */
-
-@media (max-width: 400px) {
-    .topbar {
-        gap: 8px;
-        padding: 10px;
-    }
-
-    .user-icon {
-        width: 32px;
-        height: 32px;
-    }
-
-    .nama-user {
-        font-size: 12px;
-    }
-
-    .logout-btn {
-        padding: 8px 10px;
-        font-size: 11px;
-    }
-
-    .dashboard-content {
-        padding: 18px 12px;
-    }
-
-    .dashboard-content h1 {
-        font-size: 21px;
-    }
 }

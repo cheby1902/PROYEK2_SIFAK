@@ -8,7 +8,7 @@
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background-color: #ffffff;
+    background-color: #f3f5f9;
     color: #172b4d;
 }
 
@@ -18,93 +18,35 @@ body {
     min-height: 100vh;
 }
 
-/* SIDEBAR */
-.sidebar {
-    width: 250px;
-    min-height: 100vh;
-    background-color: #172b4d;
-    padding: 20px 18px;
-    flex-shrink: 0;
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: white;
-    font-size: 28px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    margin-bottom: 24px;
-    padding-left: 6px;
-}
-
-.logo-icon {
-    width: 36px;
-    height: 36px;
-    flex-shrink: 0;
-}
-
-.sidebar-menu {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.menu-item {
-    display: block;
-    padding: 13px 16px;
-    text-decoration: none;
-    color: white;
-    font-size: 15px;
-    font-weight: bold;
-    border-radius: 10px;
-    transition: 0.2s;
-}
-
-.menu-item:hover {
-    background-color: #263e62;
-}
-
-.menu-item.active {
-    background-color: #ff7a18;
-    color: #172b4d;
-}
-
 /* MAIN */
 .main-area {
     flex: 1;
     min-width: 0;
 }
 
-/* HEADER */
+/* =========================
+   HEADER
+========================= */
 .topbar {
-    height: 68px;
-    padding: 0 40px;
+    min-height: 68px;
+    padding: 0 30px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    gap: 18px;
     background-color: white;
     border-bottom: 2px solid #edf0f4;
 }
 
-/* TOMBOL SIDEBAR */
-.sidebar-toggle {
-    display: none;
-    border: none;
-    background: none;
-    font-size: 26px;
-    color: #172b4d;
-    cursor: pointer;
-    margin-right: 15px;
-}
 
-/* PROFIL MAHASISWA */
+/* =========================
+   PROFIL MAHASISWA
+========================= */
 .user-info {
     display: flex;
     align-items: center;
     gap: 12px;
     margin-right: auto;
+    min-width: 0;
 }
 
 .user-icon {
@@ -112,9 +54,11 @@ body {
     height: 38px;
     border-radius: 50%;
     background-color: #edf1f7;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     color: #172b4d;
     flex-shrink: 0;
 }
@@ -125,20 +69,29 @@ body {
 }
 
 .nama-user {
-    font-size: 17px;
+    font-size: 16px;
     font-weight: bold;
     color: #172b4d;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
+/* =========================
+   LOGOUT
+========================= */
 .logout-btn {
     border: none;
     background-color: #172b4d;
     color: white;
+
     padding: 9px 22px;
     border-radius: 8px;
+
     font-size: 14px;
     font-weight: bold;
     cursor: pointer;
+
     transition: 0.2s;
 }
 

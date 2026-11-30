@@ -7,10 +7,14 @@
     <title>Detail Pengaduan - SIFAK</title>
 
     <link rel="stylesheet" href="{{ asset('css/detail-pengaduan.css') }}">
+    {{-- Bootstrap Icons --}}
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 </head>
 <body>
-
 @php
+    use Illuminate\Support\Facades\Storage;
+
     $user = auth()->user();
 
     $status = $pengaduan->status ?? 'Menunggu';
@@ -20,53 +24,11 @@
 @endphp
 
 <div class="sifak-layout">
-
-    {{-- SIDEBAR --}}
-    <aside class="sidebar" id="sidebar">
-
-        <div class="logo">
-            <svg class="logo-icon" viewBox="0 0 64 64" fill="#ffffff" aria-hidden="true">
-                <path d="M30 6 L44 16 V58 H16 V16 Z"/>
-                <path d="M2 36 L11 30 L20 36 V58 H2 Z"/>
-                <path d="M44 36 L53 30 L62 36 V58 H44 Z"/>
-                <g fill="#172b4d">
-                    <rect x="25" y="22" width="4" height="4"/>
-                    <rect x="32" y="22" width="4" height="4"/>
-                    <rect x="25" y="30" width="4" height="4"/>
-                    <rect x="32" y="30" width="4" height="4"/>
-                    <rect x="25" y="46" width="10" height="12"/>
-                    <rect x="6" y="42" width="4" height="4"/>
-                    <rect x="6" y="50" width="4" height="4"/>
-                    <rect x="52" y="42" width="4" height="4"/>
-                    <rect x="52" y="50" width="4" height="4"/>
-                </g>
-            </svg>
-            <span>SIFAK</span>
-        </div>
-
-        <nav class="sidebar-menu">
-
-            <a href="{{ route('mahasiswa.dashboard') }}" class="menu-item active">
-                Dashboard
-            </a>
-
-            <a href="{{ route('mahasiswa.pengaduan.create') }}" class="menu-item">
-                Buat Pengaduan
-            </a>
-
-        </nav>
-
-    </aside>
-
     {{-- AREA UTAMA --}}
     <div class="main-area">
 
         {{-- HEADER --}}
         <header class="topbar">
-
-            <button type="button" class="sidebar-toggle" id="sidebarToggle">
-                ☰
-            </button>
 
             {{-- PROFIL MAHASISWA --}}
             <div class="user-info">
@@ -77,7 +39,6 @@
                          stroke-width="2"
                          stroke-linecap="round"
                          stroke-linejoin="round">
-
                         <circle cx="12" cy="8" r="4"/>
                         <path d="M5 21v-2a7 7 0 0 1 14 0v2"/>
                     </svg>
@@ -89,12 +50,17 @@
 
             </div>
 
+            {{-- LOGOUT --}}
             <form action="{{ route('logout') }}" method="POST">
                 @csrf
-                <button type="submit" class="logout-btn">Logout</button>
+
+                <button type="submit" class="logout-btn">
+                    Logout
+                </button>
             </form>
 
         </header>
+
 
         {{-- CONTENT --}}
         <main class="dashboard-content">
@@ -111,16 +77,16 @@
 
                 <div class="detail-foto">
                     @if($pengaduan->foto)
-                        <a href="{{ asset('storage/' . $pengaduan->foto) }}" target="_blank">
+                        <a href="{{ Storage::url($pengaduan->foto) }}" target="_blank">
                             <img
-                                src="{{ asset('storage/' . $pengaduan->foto) }}"
-                                alt="Foto pengaduan"
-                            >
-                        </a>
-                    @else
-                        <span>Foto tidak tersedia</span>
-                    @endif
-                </div>
+                            src="{{ Storage::url($pengaduan->foto) }}"
+                            alt="Foto pengaduan"
+            >
+        </a>
+    @else
+        <span>Foto tidak tersedia</span>
+    @endif
+</div>
 
                 <div class="detail-info">
 
