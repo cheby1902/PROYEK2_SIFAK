@@ -1,3 +1,69 @@
+// =========================
+// SIDEBAR BUKA-TUTUP
+// =========================
+document.addEventListener('DOMContentLoaded', function () {
+    const layout = document.querySelector('.sifak-layout');
+    const sidebar = document.getElementById('sidebar');
+    const toggle = document.getElementById('sidebarToggle');
+
+    if (!layout || !sidebar || !toggle) return;
+
+    const isMobile = () => window.innerWidth <= 768;
+
+    function closeSidebarMobile() {
+        sidebar.classList.remove('sidebar-open');
+        layout.classList.remove('mobile-sidebar-open');
+        toggle.setAttribute('aria-expanded', 'false');
+    }
+
+    toggle.addEventListener('click', function () {
+        if (isMobile()) {
+            sidebar.classList.toggle('sidebar-open');
+            layout.classList.toggle('mobile-sidebar-open');
+            toggle.setAttribute('aria-expanded', sidebar.classList.contains('sidebar-open'));
+        } else {
+            layout.classList.toggle('sidebar-collapsed');
+            toggle.setAttribute('aria-expanded', !layout.classList.contains('sidebar-collapsed'));
+        }
+    });
+
+    // Layar kecil: tutup sidebar saat menu dipilih
+    sidebar.querySelectorAll('.menu-item').forEach(function (menu) {
+        menu.addEventListener('click', function () {
+            if (isMobile()) closeSidebarMobile();
+        });
+    });
+
+    // Layar kecil: klik area gelap di luar sidebar menutupnya
+    layout.addEventListener('click', function (e) {
+        if (
+            isMobile() &&
+            layout.classList.contains('mobile-sidebar-open') &&
+            !sidebar.contains(e.target) &&
+            !toggle.contains(e.target)
+        ) {
+            closeSidebarMobile();
+        }
+    });
+
+    // Ukuran layar berubah: rapikan status sidebar
+    window.addEventListener('resize', function () {
+        if (isMobile()) {
+            layout.classList.remove('sidebar-collapsed');
+        } else {
+            closeSidebarMobile();
+        }
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && isMobile()) closeSidebarMobile();
+    });
+});
+
+
+// =========================
+// POPUP (modal)
+// =========================
 function openModal(id, btn = null) {
     const modal = document.getElementById(id);
 
