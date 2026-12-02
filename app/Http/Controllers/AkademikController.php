@@ -11,8 +11,30 @@ use Illuminate\Validation\Rule;
 
 class AkademikController extends Controller
 {
-    // Tambahkan jurusan lain di sini jika perlu.
-    public const JURUSAN = ['Teknik Informatika'];
+    
+public const JURUSAN = [
+    // Diploma 3 (D3)
+    'D3 - Administrasi Logistik',
+    'D3 - Manajemen Pemasaran',
+    'D3 - Teknik Informatika',
+
+    // Diploma 4 (D4)
+    'D4 - Akuntansi Keuangan',
+    'D4 - Logistik Bisnis',
+    'D4 - Manajemen Perusahaan',
+    'D4 - Teknik Informatika',
+
+    // Sarjana (S1)
+    'S1 - Bisnis Digital',
+    'S1 - Manajemen Logistik',
+    'S1 - Manajemen Rekayasa',
+    'S1 - Manajemen Transportasi',
+    'S1 - Sains Data',
+
+    // Magister (S2)
+    'S2 - Manajemen Logistik',
+];
+
 
     public function dashboard()
     {
