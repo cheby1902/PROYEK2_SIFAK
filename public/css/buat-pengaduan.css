@@ -258,16 +258,20 @@ body {
     width: 100%;
 }
 
+/* JUDUL */
 .dashboard-content h1 {
+    max-width: 850px;
+    margin: 0 auto 7px;
     font-size: 32px;
-    margin-bottom: 7px;
     color: #172b4d;
 }
 
+/* DESKRIPSI */
 .welcome-text {
+    max-width: 850px;
+    margin: 0 auto 25px;
     font-size: 16px;
     color: #777f8b;
-    margin-bottom: 25px;
 }
 
 /* =========================
@@ -308,14 +312,12 @@ body {
 .form-pengaduan {
     width: 100%;
     max-width: 850px;
-
     background-color: #ffffff;
     padding: 32px;
-
     border-radius: 14px;
     border: 1px solid #e1e7ef;
-
     box-shadow: 0 4px 15px rgba(23, 43, 77, 0.05);
+        margin: 0 auto; /* Membuat form berada di tengah */
 }
 
 /* JARAK ANTAR INPUT */
@@ -352,6 +354,45 @@ body {
     outline: none;
     border-color: #ff7a18;
     box-shadow: 0 0 0 3px rgba(255, 122, 24, 0.15);
+}
+
+
+/* Dropdown lokasi pengaduan */
+.form-pengaduan select.form-control {
+    width: 100%;
+    cursor: pointer;
+}
+
+.form-pengaduan select.form-control:disabled {
+    background-color: #f1f1f1;
+    color: #999;
+    cursor: not-allowed;
+}
+
+.form-pengaduan #detail_lokasi {
+    width: 100%;
+}
+
+/* =========================
+   GEDUNG DAN RUANGAN SEJAJAR
+========================= */
+
+.location-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.location-row .form-group {
+    min-width: 0;
+}
+
+/* RESPONSIVE HP */
+@media (max-width: 600px) {
+    .location-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
 }
 
 /* SELECT */

@@ -50,6 +50,14 @@
                 <span class="menu-text">Buat Pengaduan</span>
             </a>
 
+            <a href="{{ route('mahasiswa.arsip.index') }}"
+               class="menu-item {{ request()->routeIs('mahasiswa.arsip.*') ? 'active' : '' }}"
+               aria-current="{{ request()->routeIs('mahasiswa.arsip.*') ? 'page' : '' }}">
+               
+               <i class="bi bi-archive-fill menu-icon"></i>
+               <span class="menu-text">Arsip Pengaduan</span>
+            </a>
+
         </nav>
 
     </aside>
@@ -200,26 +208,66 @@
 
                 </div>
 
-                {{-- LOKASI --}}
-                <div class="form-group">
+{{-- LOKASI --}}
 
-                    <label for="lokasi">
-                        Lokasi
-                    </label>
+<div class="location-row">
 
-                    <input type="text"
-                           name="lokasi"
-                           id="lokasi"
-                           class="form-control @error('lokasi') is-invalid @enderror"
-                           placeholder="Contoh: Gedung A - R.101"
-                           value="{{ old('lokasi') }}"
-                           required>
+    {{-- GEDUNG --}}
+    <div class="form-group">
+        <label for="gedung">Gedung</label>
 
-                    @error('lokasi')
-                        <div class="error-text">{{ $message }}</div>
-                    @enderror
+        <select id="gedung" class="form-control" required>
+            <option value="">Pilih Gedung</option>
+            <option value="Gedung Pendidikan Vokasi">Gedung Pendidikan Vokasi</option>
+            <option value="Gedung Pendidikan FLTB">Gedung Pendidikan FLTB</option>
+            <option value="Gedung Rektorat">Gedung Rektorat</option>
+            <option value="Center of Technology (CoT)">Center of Technology (CoT)</option>
+            <option value="Auditorium Bhakti Pos Indonesia">Auditorium Bhakti Pos Indonesia</option>
+            <option value="Student Center">Student Center</option>
+            <option value="Perpustakaan">Perpustakaan</option>
+            <option value="Gedung Head Office YPBPI">Gedung Head Office YPBPI</option>
+            <option value="Gedung Olahraga (GOR)">Gedung Olahraga (GOR)</option>
+            <option value="Laboratorium Komputer">Laboratorium Komputer</option>
+            <option value="Laboratorium Bahasa">Laboratorium Bahasa</option>
+            <option value="Pendopo">Pendopo</option>
+            <option value="Kantin Orange">Kantin Orange</option>
+            <option value="Masjid Kampus">Masjid Kampus</option>
+            <option value="Lapangan Tenis">Lapangan Tenis</option>
+        </select>
+    </div>
 
-                </div>
+    {{-- RUANGAN --}}
+    <div class="form-group">
+        <label for="ruangan">Ruangan</label>
+
+        <select id="ruangan"
+                class="form-control"
+                required
+                disabled>
+            <option value="">Pilih Gedung Terlebih Dahulu</option>
+        </select>
+    </div>
+
+</div>
+
+{{-- DETAIL LOKASI --}}
+<div class="form-group">
+    <label for="detail_lokasi">Detail Lokasi (Opsional)</label>
+
+    <input type="text"
+           id="detail_lokasi"
+           class="form-control"
+           placeholder="Contoh: dekat tangga atau depan toilet">
+</div>
+
+<input type="hidden"
+       name="lokasi"
+       id="lokasi"
+       value="{{ old('lokasi') }}">
+
+@error('lokasi')
+    <div class="error-text">{{ $message }}</div>
+@enderror
 
                 {{-- DESKRIPSI --}}
                 <div class="form-group">

@@ -21,6 +21,17 @@
     $statusClass = 'status-' . strtolower(str_replace(' ', '-', $status));
 
     $riwayat = $pengaduan->riwayatStatus ?? collect();
+      // Menentukan asal halaman
+    $from = request()->query('from', 'dashboard');
+
+    // Menentukan tujuan tombol kembali
+    if ($from === 'arsip') {
+    $backUrl = route('mahasiswa.arsip.index');
+    $backText = 'Kembali ke Arsip Pengaduan';
+    } else {
+        $backUrl = route('mahasiswa.dashboard');
+        $backText = 'Kembali ke Dashboard';
+    }
 @endphp
 
 <div class="sifak-layout">
@@ -71,8 +82,8 @@
         <main class="dashboard-content">
 
             {{-- TOMBOL KEMBALI --}}
-            <a href="{{ route('mahasiswa.dashboard') }}" class="detail-btn">
-                ← Kembali ke Dashboard
+            <a href="{{ $backUrl }}" class="detail-btn">
+                ← {{ $backText }}
             </a>
 
             <h1>Detail Pengaduan</h1>

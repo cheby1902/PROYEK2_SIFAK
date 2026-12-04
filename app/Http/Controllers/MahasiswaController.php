@@ -11,18 +11,26 @@ use App\Models\RiwayatStatus;
 class MahasiswaController extends Controller
 {
      public function dashboard()
-    {
-        $user = Auth::user();
+{
+    $user = Auth::user();
 
-        $pengaduan = Pengaduan::with('fasilitas')
-            ->where('id_user', $user->id_user)
-            ->orderByDesc('id_pengaduan')
-            ->get();
+    // Mengambil pengaduan yang belum selesai dan belum ditolak
+    $pengaduan = Pengaduan::with('fasilitas')
+        ->where('id_user', $user->id_user)
+        ->whereNotIn('status', ['Selesai', 'Ditolak'])
+        ->orderByDesc('id_pengaduan')
+        ->get();
 
-        $totalPengaduan = $pengaduan->count();
+    // Menghitung seluruh pengaduan, termasuk yang sudah masuk arsip
+    $totalPengaduan = Pengaduan::where('id_user', $user->id_user)
+        ->count();
 
-        return view('dashboard.mahasiswa', compact('user', 'pengaduan', 'totalPengaduan'));
-    }
+    return view('dashboard.mahasiswa', compact(
+        'user',
+        'pengaduan',
+        'totalPengaduan'
+    ));
+}
     public function show($id)
 {
     $pengaduan = Pengaduan::with(['fasilitas', 'riwayatStatus'])
@@ -86,7 +94,24 @@ class MahasiswaController extends Controller
         'tanggal_perubahan' => now(),
     ]);
 
+
     return redirect()->route('mahasiswa.dashboard')
         ->with('success', 'Pengaduan berhasil dibuat.');
+}
+
+    public function arsip()
+{
+    $user = Auth::user();
+
+    $pengaduan = Pengaduan::with('fasilitas')
+        ->where('id_user', $user->id_user)
+        ->whereIn('status', ['Selesai', 'Ditolak'])
+        ->orderByDesc('id_pengaduan')
+        ->get();
+
+    return view('PengaduanMahasiswa.ArsipPengaduan', compact(
+        'user',
+        'pengaduan'
+    ));
 }
 }

@@ -123,7 +123,8 @@ Route::middleware(['auth', 'role:akademik'])
     });
 
 
-// ---------- MAHASISWA ----------
+
+ // ---------- MAHASISWA ----------
 Route::middleware(['auth', 'role:mahasiswa'])
     ->prefix('mahasiswa')
     ->name('mahasiswa.')
@@ -149,4 +150,8 @@ Route::middleware(['auth', 'role:mahasiswa'])
         Route::delete('/pengaduan/{id}', [MahasiswaController::class, 'destroy'])
             ->name('pengaduan.destroy');
 
-    });
+        // Halaman arsip pengaduan
+        Route::get('/arsip', [MahasiswaController::class, 'arsip'])
+            ->name('arsip.index');
+
+});

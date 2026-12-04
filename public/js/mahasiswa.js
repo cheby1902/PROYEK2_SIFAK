@@ -1,11 +1,12 @@
 document.addEventListener('DOMContentLoaded', function () {
 
-    // =========================
+    // =====================================
     // SIDEBAR TOGGLE
-    // =========================
+    // =====================================
+
     const layout = document.querySelector('.sifak-layout');
-    const sidebarToggle = document.getElementById('sidebarToggle');
     const sidebar = document.getElementById('sidebar');
+    const sidebarToggle = document.getElementById('sidebarToggle');
 
     function isMobile() {
         return window.innerWidth <= 768;
@@ -15,7 +16,6 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!layout || !sidebar) return;
 
         if (isMobile()) {
-            // Toggle sidebar pada layar kecil
             sidebar.classList.toggle('sidebar-open');
             layout.classList.toggle('mobile-sidebar-open');
 
@@ -24,7 +24,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 sidebar.classList.contains('sidebar-open')
             );
         } else {
-            // Toggle sidebar pada layar desktop
             layout.classList.toggle('sidebar-collapsed');
 
             sidebarToggle.setAttribute(
@@ -46,9 +45,9 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     if (sidebarToggle && sidebar && layout) {
+
         sidebarToggle.addEventListener('click', toggleSidebar);
 
-        // Tutup sidebar saat menu dipilih di layar mobile
         sidebar.querySelectorAll('.menu-item').forEach(function (menu) {
             menu.addEventListener('click', function () {
                 if (isMobile()) {
@@ -57,7 +56,6 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         });
 
-        // Sesuaikan kondisi saat ukuran layar berubah
         window.addEventListener('resize', function () {
             if (!isMobile()) {
                 sidebar.classList.remove('sidebar-open');
@@ -67,7 +65,6 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
 
-        // Tutup sidebar mobile ketika klik area luar
         layout.addEventListener('click', function (event) {
             if (
                 isMobile() &&
@@ -80,13 +77,207 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // =========================
+
+    // =====================================
+    // FILTER STATUS ARSIP
+    // =====================================
+
+    const filterWrapper = document.getElementById('filterWrapper');
+    const filterBtn = document.getElementById('filterBtn');
+    const filterDropdown = document.getElementById('filterDropdown');
+
+    const filterOptions = document.querySelectorAll('.filter-option');
+
+    const tableRows = document.querySelectorAll(
+        '#historyTableBody tr[data-status]'
+    );
+
+    const filterEmptyRow = document.getElementById('filterEmptyRow');
+    const filterEmptyMessage = document.getElementById(
+        'filterEmptyMessage'
+    );
+
+    const namaStatus = {
+    semua: 'Semua',
+    menunggu: 'Menunggu',
+    'melakukan pengecekan': 'Melakukan Pengecekan',
+    selesai: 'Selesai',
+    ditolak: 'Ditolak'
+};
+
+    // BUKA / TUTUP DROPDOWN
+    function toggleFilterDropdown() {
+        if (!filterDropdown || !filterBtn) return;
+
+        const isOpen = filterDropdown.classList.toggle('show');
+
+        filterBtn.classList.toggle('active', isOpen);
+        filterBtn.setAttribute('aria-expanded', isOpen);
+    }
+
+    // TUTUP DROPDOWN
+    function closeFilterDropdown() {
+        if (!filterDropdown || !filterBtn) return;
+
+        filterDropdown.classList.remove('show');
+        filterBtn.classList.remove('active');
+        filterBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    // TERAPKAN FILTER
+
+    function applyStatusFilter(status) {
+
+        let visibleCount = 0;
+
+        tableRows.forEach(function (row) {
+
+            const rowStatus = (row.dataset.status || '')
+                .trim()
+                .toLowerCase();
+
+            const shouldShow =
+                status === 'semua' || rowStatus === status;
+
+            row.classList.toggle('filter-hidden', !shouldShow);
+
+            if (shouldShow) {
+                visibleCount++;
+            }
+        });
+
+        // PESAN DATA KOSONG
+
+        if (filterEmptyRow) {
+
+            const showEmpty = visibleCount === 0;
+
+            filterEmptyRow.style.display = showEmpty
+                ? 'table-row'
+                : 'none';
+
+            if (filterEmptyMessage) {
+
+                if (status === 'semua') {
+                    filterEmptyMessage.textContent =
+                        'Belum ada riwayat pengaduan.';
+                } else {
+                    filterEmptyMessage.textContent =
+                        filterEmptyMessage.textContent =
+    'Belum ada pengaduan dengan status ' +
+    (namaStatus[status] || status || 'yang dipilih') + '.';
+                }
+            }
+        }
+
+        // UPDATE IKON CENTANG
+
+        filterOptions.forEach(function (option) {
+
+            const active =
+                option.dataset.filter === status;
+
+            option.classList.toggle('active', active);
+
+            option.setAttribute(
+                'aria-pressed',
+                active ? 'true' : 'false'
+            );
+        });
+    }
+
+    // EVENT FILTER
+
+    if (filterBtn && filterDropdown) {
+
+        filterBtn.addEventListener('click', function (event) {
+            event.stopPropagation();
+            toggleFilterDropdown();
+        });
+
+        filterOptions.forEach(function (option) {
+
+            option.addEventListener('click', function () {
+
+                const selectedStatus = option.dataset.filter;
+
+                applyStatusFilter(selectedStatus);
+
+                closeFilterDropdown();
+            });
+        });
+
+        // KLIK DI LUAR DROPDOWN
+
+        document.addEventListener('click', function (event) {
+
+            if (
+                filterWrapper &&
+                !filterWrapper.contains(event.target)
+            ) {
+                closeFilterDropdown();
+            }
+        });
+    }
+
+    // FILTER AWAL
+    applyStatusFilter('semua');
+
+
+    // =====================================
+    // PREVIEW FOTO
+    // =====================================
+
+    const fotoButtons = document.querySelectorAll('.foto-btn');
+    const fotoModal = document.getElementById('fotoModal');
+    const previewFoto = document.getElementById('previewFoto');
+    const fotoModalClose = document.getElementById('fotoModalClose');
+
+    fotoButtons.forEach(function (button) {
+
+        button.addEventListener('click', function () {
+
+            const foto = button.dataset.foto;
+
+            if (foto && fotoModal && previewFoto) {
+                previewFoto.src = foto;
+                fotoModal.classList.add('modal-active');
+            }
+        });
+    });
+
+    function closeFotoModal() {
+
+        if (fotoModal && previewFoto) {
+            fotoModal.classList.remove('modal-active');
+            previewFoto.src = '';
+        }
+    }
+
+    if (fotoModalClose) {
+        fotoModalClose.addEventListener('click', closeFotoModal);
+    }
+
+    if (fotoModal) {
+
+        fotoModal.addEventListener('click', function (event) {
+
+            if (event.target === fotoModal) {
+                closeFotoModal();
+            }
+        });
+    }
+
+
+    // =====================================
     // ALERT SUKSES
-    // =========================
+    // =====================================
+
     const successAlert = document.getElementById('successAlert');
     const alertClose = document.getElementById('alertClose');
 
     function closeAlert() {
+
         if (!successAlert) return;
 
         successAlert.classList.add('alert-hidden');
@@ -104,70 +295,43 @@ document.addEventListener('DOMContentLoaded', function () {
         alertClose.addEventListener('click', closeAlert);
     }
 
-    // =========================
-    // PREVIEW FOTO
-    // =========================
-    const fotoButtons = document.querySelectorAll('.foto-btn');
-    const fotoModal = document.getElementById('fotoModal');
-    const previewFoto = document.getElementById('previewFoto');
-    const fotoModalClose = document.getElementById('fotoModalClose');
 
-    fotoButtons.forEach(function (button) {
-        button.addEventListener('click', function () {
-            const foto = button.dataset.foto;
+    // =====================================
+    // KONFIRMASI HAPUS
+    // =====================================
 
-            if (foto && fotoModal && previewFoto) {
-                previewFoto.src = foto;
-                fotoModal.classList.add('modal-active');
+    const formHapus = document.querySelectorAll('.form-hapus');
+
+    formHapus.forEach(function (form) {
+
+        form.addEventListener('submit', function (event) {
+
+            const yakin = confirm(
+                'Yakin ingin menghapus pengaduan ini?'
+            );
+
+            if (!yakin) {
+                event.preventDefault();
             }
         });
     });
 
-    function closeFotoModal() {
-        if (fotoModal && previewFoto) {
-            fotoModal.classList.remove('modal-active');
-            previewFoto.src = '';
-        }
-    }
 
-    if (fotoModalClose) {
-        fotoModalClose.addEventListener('click', closeFotoModal);
-    }
-
-    if (fotoModal) {
-        fotoModal.addEventListener('click', function (event) {
-            if (event.target === fotoModal) {
-                closeFotoModal();
-            }
-        });
-    }
-
-    // =========================
+    // =====================================
     // ESCAPE KEY
-    // =========================
+    // =====================================
+
     document.addEventListener('keydown', function (event) {
+
         if (event.key === 'Escape') {
+
+            closeFilterDropdown();
             closeFotoModal();
 
             if (isMobile()) {
                 closeSidebarMobile();
             }
         }
-    });
-
-    // =========================
-    // KONFIRMASI HAPUS
-    // =========================
-    const formHapus = document.querySelectorAll('.form-hapus');
-
-    formHapus.forEach(function (form) {
-        form.addEventListener('submit', function (event) {
-            const yakin = confirm('Yakin ingin menghapus pengaduan ini?');
-
-            if (!yakin) {
-                event.preventDefault();
-            }
-        });
     });
 
 });

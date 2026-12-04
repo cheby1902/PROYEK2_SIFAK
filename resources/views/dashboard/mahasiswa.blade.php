@@ -8,7 +8,6 @@
 
     <link rel="stylesheet" href="{{ asset('css/dashboard/mahasiswa.css') }}">
 
-    {{-- Bootstrap Icons --}}
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 </head>
@@ -19,17 +18,14 @@
     {{-- SIDEBAR --}}
     <aside class="sidebar" id="sidebar">
 
-        {{-- LOGO --}}
-<div class="logo">
-    <img src="{{ asset('images/logo-sifak.png') }}"
-         alt="Logo SIFAK"
-         class="logo-image">
-</div>
+        <div class="logo">
+            <img src="{{ asset('images/logo-sifak.png') }}"
+                 alt="Logo SIFAK"
+                 class="logo-image">
+        </div>
 
-        {{-- MENU SIDEBAR --}}
         <nav class="sidebar-menu">
 
-            {{-- MENU DASHBOARD --}}
             <a href="{{ route('mahasiswa.dashboard') }}"
                class="menu-item {{ request()->routeIs('mahasiswa.dashboard') ? 'active' : '' }}"
                aria-current="{{ request()->routeIs('mahasiswa.dashboard') ? 'page' : '' }}">
@@ -38,7 +34,6 @@
                 <span class="menu-text">Dashboard</span>
             </a>
 
-            {{-- MENU BUAT PENGADUAN --}}
             <a href="{{ route('mahasiswa.pengaduan.create') }}"
                class="menu-item {{ request()->routeIs('mahasiswa.pengaduan.create') ? 'active' : '' }}"
                aria-current="{{ request()->routeIs('mahasiswa.pengaduan.create') ? 'page' : '' }}">
@@ -46,19 +41,24 @@
                 <i class="bi bi-file-earmark-plus menu-icon"></i>
                 <span class="menu-text">Buat Pengaduan</span>
             </a>
+            
+            <a href="{{ route('mahasiswa.arsip.index') }}"
+               class="menu-item {{ request()->routeIs('mahasiswa.arsip.*') ? 'active' : '' }}"
+               aria-current="{{ request()->routeIs('mahasiswa.arsip.*') ? 'page' : '' }}">
+               
+               <i class="bi bi-archive-fill menu-icon"></i>
+               <span class="menu-text">Arsip Pengaduan</span>
+            </a>
 
         </nav>
-
     </aside>
-
 
     {{-- AREA UTAMA --}}
     <div class="main-area">
 
-        {{-- HEADER / TOPBAR --}}
+        {{-- TOPBAR --}}
         <header class="topbar">
 
-            {{-- TOGGLE SIDEBAR --}}
             <button type="button"
                     class="sidebar-toggle"
                     id="sidebarToggle"
@@ -68,7 +68,6 @@
                 <i class="bi bi-list"></i>
             </button>
 
-            {{-- PROFIL MAHASISWA --}}
             <div class="user-info">
 
                 <div class="user-icon">
@@ -78,7 +77,6 @@
                          stroke-width="2"
                          stroke-linecap="round"
                          stroke-linejoin="round">
-
                         <circle cx="12" cy="8" r="4"/>
                         <path d="M5 21v-2a7 7 0 0 1 14 0v2"/>
                     </svg>
@@ -90,17 +88,14 @@
 
             </div>
 
-            {{-- LOGOUT --}}
             <form action="{{ route('logout') }}" method="POST">
                 @csrf
-
                 <button type="submit" class="logout-btn">
                     Logout
                 </button>
             </form>
 
         </header>
-
 
         {{-- CONTENT --}}
         <main class="dashboard-content">
@@ -110,7 +105,6 @@
             <p class="welcome-text">
                 Selamat datang di SIFAK!
             </p>
-
 
             {{-- ALERT SUKSES --}}
             @if(session('success'))
@@ -127,7 +121,6 @@
                 </div>
             @endif
 
-
             {{-- TOTAL PENGADUAN --}}
             <div class="total-card">
 
@@ -141,12 +134,73 @@
 
             </div>
 
-
             {{-- RIWAYAT PENGADUAN --}}
             <section class="history-section">
 
-                <h2>Riwayat Pengaduan</h2>
+                {{-- JUDUL DAN FILTER --}}
+                <div class="history-toolbar">
 
+                    <h2>Riwayat Pengaduan</h2>
+
+                    <div class="filter-wrapper" id="filterWrapper">
+
+                        <button type="button"
+                                class="filter-btn"
+                                id="filterBtn"
+                                aria-expanded="false"
+                                aria-controls="filterDropdown">
+
+                            <i class="bi bi-funnel"></i>
+                            <span>Filter</span>
+                            <i class="bi bi-chevron-down filter-arrow"></i>
+
+                        </button>
+
+                        {{-- DROPDOWN FILTER --}}
+                        <div class="filter-dropdown" id="filterDropdown">
+
+                            <div class="filter-heading">
+                                Filter Status
+                            </div>
+
+                            <button type="button"
+                                    class="filter-option active"
+                                    data-filter="semua">
+
+                                <span>Semua</span>
+                                <i class="bi bi-check2 filter-check"></i>
+                            </button>
+
+                            <button type="button"
+                                    class="filter-option"
+                                    data-filter="menunggu">
+
+                                <span>Menunggu</span>
+                                <i class="bi bi-check2 filter-check"></i>
+                            </button>
+
+                            <button type="button"
+                                    class="filter-option"
+                                    data-filter="Melakukan Pengecekan">
+
+                                <span>Melakukan Pengecekan</span>
+                                <i class="bi bi-check2 filter-check"></i>
+                            </button>
+
+                            <button type="button"
+                                    class="filter-option"
+                                    data-filter="diproses">
+
+                                <span>Diproses</span>
+                                <i class="bi bi-check2 filter-check"></i>
+                            </button>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                {{-- TABEL --}}
                 <div class="table-container">
 
                     <table class="history-table">
@@ -164,11 +218,11 @@
                             </tr>
                         </thead>
 
-                        <tbody>
+                        <tbody id="historyTableBody">
 
                             @forelse($pengaduan as $item)
 
-                                <tr>
+                                <tr data-status="{{ strtolower(trim($item->status ?? 'menunggu')) }}">
 
                                     <td>{{ $loop->iteration }}</td>
 
@@ -214,13 +268,11 @@
                                     {{-- AKSI --}}
                                     <td class="aksi">
 
-                                        {{-- DETAIL --}}
                                         <a href="{{ route('mahasiswa.pengaduan.show', $item->id_pengaduan) }}"
                                            class="detail-btn">
                                             Detail
                                         </a>
 
-                                        {{-- HAPUS --}}
                                         <form action="{{ route('mahasiswa.pengaduan.destroy', $item->id_pengaduan) }}"
                                               method="POST"
                                               class="form-hapus">
@@ -249,6 +301,16 @@
 
                             @endforelse
 
+                            {{-- PESAN KETIKA FILTER TIDAK MENEMUKAN DATA --}}
+                            <tr id="filterEmptyRow" style="display: none;">
+                                <td colspan="8" class="empty-data">
+                                    <div class="empty-icon">📋</div>
+                                    <p id="filterEmptyMessage">
+                                        Belum ada pengaduan dengan status tersebut.
+                                    </p>
+                                </td>
+                            </tr>
+
                         </tbody>
 
                     </table>
@@ -262,7 +324,6 @@
     </div>
 
 </div>
-
 
 {{-- MODAL PREVIEW FOTO --}}
 <div class="foto-modal" id="fotoModal">
@@ -283,8 +344,6 @@
 
 </div>
 
-
-{{-- JAVASCRIPT --}}
 <script src="{{ asset('js/mahasiswa.js') }}"></script>
 
 </body>
