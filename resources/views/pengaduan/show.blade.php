@@ -1,7 +1,11 @@
 @extends('layouts.app')
 @section('title', 'Detail Pengaduan - SIFAK')
 @section('content')
-<a href="{{ route('sarpras.pengaduan.index') }}" class="btn-back">&larr; Kembali ke Kelola Pengaduan</a>
+@if($dariArsip)
+    <a href="{{ route('sarpras.arsip.index') }}" class="btn-back">← Kembali ke Arsip Pengaduan</a>
+@else
+    <a href="{{ route('sarpras.pengaduan.index') }}" class="btn-back">← Kembali ke Kelola Pengaduan</a>
+@endif
 <h1>Detail Pengaduan</h1>
 
 {{-- 1. Data laporan --}}
@@ -33,7 +37,7 @@
     <select name="status" id="status" required>
         <option value="">Pilih status</option>
         @foreach($daftarStatus as $s)
-            <option value="{{ $s }}" @selected($pengaduan->status === $s)>{{ $s }}</option>
+           <option value="{{ $s }}" @selected($pengaduan->status === $s)>{{ \App\Models\Pengaduan::labelStatus($s) }}</option>
         @endforeach
     </select>
 

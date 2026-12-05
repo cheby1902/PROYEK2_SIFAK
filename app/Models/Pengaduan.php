@@ -46,4 +46,10 @@ class Pengaduan extends Model
     {
         return $this->hasMany(RiwayatStatus::class, 'id_pengaduan', 'id_pengaduan');
     }
+
+public static function labelStatus(string $status): string
+{
+    return $status;
+}
+
 }

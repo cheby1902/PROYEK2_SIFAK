@@ -15,9 +15,9 @@
             <th>Aksi</th>
         </tr>
     </thead>
-    <tbody>
+    <tbody id="historyTableBody">
     @forelse($pengaduan as $p)
-        <tr>
+        <tr data-status="{{ \Illuminate\Support\Str::slug($p->status) }}">
             <td>{{ $loop->iteration }}</td>
             <td>{{ $p->user?->mahasiswa?->nama_mahasiswa ?? '-' }}</td>
             <td>{{ $p->user?->mahasiswa?->npm ?? '-' }}</td>
@@ -26,7 +26,7 @@
             <td class="col-lokasi">{{ $p->lokasi }}</td>
             <td>{{ $p->tanggal_pengaduan->translatedFormat('d M Y') }}</td>
             <td class="col-deskripsi">
-            <div class="deskripsi-clamp" title="{{ $p->deskripsi }}">{{ $p->deskripsi }}</div>
+                <div class="deskripsi-clamp" title="{{ $p->deskripsi }}">{{ $p->deskripsi }}</div>
             </td>
             <td>
                 @if($p->foto)
@@ -49,8 +49,21 @@
             </td>
         </tr>
     @empty
-        <tr><td colspan="11" class="empty">Belum ada pengaduan.</td></tr>
+        <tr>
+            <td colspan="11" class="empty">
+                <div class="empty-icon">📋</div>
+                <p>{{ $emptyText ?? 'Belum ada pengaduan.' }}</p>
+            </td>
+        </tr>
     @endforelse
+
+        {{-- Muncul kalau filter tidak menemukan data --}}
+        <tr id="filterEmptyRow" style="display: none;">
+            <td colspan="11" class="empty">
+                <div class="empty-icon">📋</div>
+                <p id="filterEmptyMessage">Belum ada pengaduan dengan status tersebut.</p>
+            </td>
+        </tr>
     </tbody>
 </table>
 </div>
@@ -58,9 +71,10 @@
 {{-- Popup foto --}}
 <div class="modal" id="modalFoto">
     <div class="modal-box modal-foto">
+        <button type="button"
+                class="modal-foto-close"
+                data-close-modal="modalFoto"
+                aria-label="Tutup foto">&times;</button>
         <img src="" alt="Foto pengaduan">
-        <div class="modal-actions">
-            <button type="button" class="btn btn-light" data-close-modal="modalFoto">Tutup</button>
-        </div>
     </div>
 </div>

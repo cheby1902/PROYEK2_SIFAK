@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\Pengaduan;
 use App\Models\Fasilitas;
 use App\Models\RiwayatStatus;
+use App\Models\Lokasi;
 
 class MahasiswaController extends Controller
 {
@@ -56,11 +57,19 @@ class MahasiswaController extends Controller
             ->with('success', 'Pengaduan berhasil dihapus.');
     }
 
-    public function create()
+public function create()
 {
     $fasilitas = Fasilitas::all();
 
-    return view('PengaduanMahasiswa.BuatPengaduan', compact('fasilitas'));
+    // Semua gedung beserta ruangannya, dari tabel lokasi
+    $gedung = Lokasi::gedung()->with('ruangan')->get();
+
+    // Bentuk: { "Gedung Rektorat": ["Lantai 1", "Lantai 2", ...], ... }
+    $daftarRuangan = $gedung->mapWithKeys(fn ($g) => [
+        $g->nama_lokasi => $g->ruangan->pluck('nama_lokasi')->values(),
+    ]);
+
+    return view('PengaduanMahasiswa.BuatPengaduan', compact('fasilitas', 'gedung', 'daftarRuangan'));
 }
 
     public function store(Request $request)

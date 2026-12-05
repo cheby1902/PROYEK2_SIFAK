@@ -69,6 +69,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 // =====================================
 // DROPDOWN GEDUNG DAN RUANGAN
+// (data diambil dari tabel lokasi lewat window.DAFTAR_RUANGAN)
 // =====================================
 
 const gedungSelect = document.getElementById('gedung');
@@ -79,38 +80,7 @@ const formPengaduan = document.querySelector('.form-pengaduan');
 
 if (gedungSelect && ruanganSelect && lokasiInput) {
 
-    // Ruangan Gedung Pendidikan
-    const ruanganGedungPendidikan = [
-        ...Array.from({ length: 15 }, (_, i) => `Ruang ${101 + i}`),
-        ...Array.from({ length: 16 }, (_, i) => `Ruang ${201 + i}`),
-        ...Array.from({ length: 18 }, (_, i) => `Ruang ${301 + i}`)
-    ];
-
-    // Ruangan Student Center
-    const ruanganStudentCenter = [
-        'Sekre BEM',
-        'Sekre MPM',
-        'Sekre HIMALOGBIS',
-        'Sekre HIMAGIS',
-        'Sekre HIMATIF',
-        'Sekre HIMABIG',
-        'Sekre HIMAMERA',
-        'Sekre HIMANBIS',
-        'Sekre HMA',
-        'Sekre HIMASTA',
-        'Sekre HIPMI',
-        'Sekre K-Radio',
-        'Sekre Gempar',
-        'Sekre PMK'
-    ];
-
-    // Pilihan lokasi untuk gedung lainnya
-    const ruanganGedungLain = [
-        'Lantai 1',
-        'Lantai 2',
-        'Lantai 3',
-        'Area umum/tidak ada nomor ruangan'
-    ];
+    const ruanganPerGedung = window.DAFTAR_RUANGAN || {};
 
     // Fungsi mengubah pilihan ruangan
     function updateRuangan() {
@@ -118,7 +88,6 @@ if (gedungSelect && ruanganSelect && lokasiInput) {
         const gedung = gedungSelect.value;
 
         ruanganSelect.innerHTML = '';
-        ruanganSelect.disabled = false;
 
         const placeholder = document.createElement('option');
         placeholder.value = '';
@@ -128,24 +97,19 @@ if (gedungSelect && ruanganSelect && lokasiInput) {
 
         ruanganSelect.appendChild(placeholder);
 
-        let daftarRuangan = [];
-
-        if (
-            gedung === 'Gedung Pendidikan Vokasi' ||
-            gedung === 'Gedung Pendidikan FLTB'
-        ) {
-            daftarRuangan = ruanganGedungPendidikan;
-        } 
-        else if (gedung === 'Student Center') {
-            daftarRuangan = ruanganStudentCenter;
-        } 
-        else if (gedung) {
-            daftarRuangan = ruanganGedungLain;
-        } 
-        else {
+        if (!gedung) {
             ruanganSelect.disabled = true;
             placeholder.textContent = 'Pilih Gedung Terlebih Dahulu';
             return;
+        }
+
+        ruanganSelect.disabled = false;
+
+        let daftarRuangan = ruanganPerGedung[gedung] || [];
+
+        // Gedung baru yang belum punya ruangan tetap bisa dipilih
+        if (daftarRuangan.length === 0) {
+            daftarRuangan = ['Area umum/tidak ada nomor ruangan'];
         }
 
         daftarRuangan.forEach(function (ruangan) {

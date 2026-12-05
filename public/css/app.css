@@ -29,6 +29,8 @@ h1 {
 ========================================= */
 .sifak-layout {
     display: flex;
+    flex-direction: row;
+    align-items: stretch;
     width: 100%;
     min-height: 100vh;
     overflow-x: hidden;
@@ -288,6 +290,29 @@ h1 {
     text-align: right;
 }
 
+/* FILTER STATUS */
+.filter-form {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    margin: 0;
+}
+
+.filter-form label {
+    margin: 0;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.filter-form select {
+    width: auto;
+    min-width: 170px;
+    padding: 8px 10px;
+    background-color: #ffffff;
+    cursor: pointer;
+}
+
 .table-wrap {
     width: 100%;
     overflow-x: auto;
@@ -345,6 +370,7 @@ td.col-deskripsi {
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;
+    line-clamp: 3;
     overflow: hidden;
     overflow-wrap: anywhere;
 }
@@ -355,6 +381,16 @@ td.col-deskripsi {
     text-align: center;
     white-space: normal;
 }
+
+.empty-icon {
+    margin-bottom: 10px;
+    font-size: 35px;
+}
+
+.empty p {
+    margin: 0;
+}
+
 
 
 /* =========================================
@@ -454,7 +490,8 @@ td.col-deskripsi {
     color: #374151;
 }
 
-.badge-verifikasi {
+.badge-melakukan-pengecekan,
+.badge-melakukan_pengecekan {
     background-color: #fef3c7;
     color: #92400e;
 }
@@ -580,16 +617,47 @@ input[readonly] {
     margin-top: 18px;
 }
 
-/* POPUP FOTO */
+/* POPUP FOTO (disamakan dengan mahasiswa) */
+#modalFoto {
+    background-color: rgba(0, 0, 0, 0.75);
+}
+
 .modal-foto {
-    width: min(640px, 92vw);
+    position: relative;
+    width: auto;
+    max-width: 90vw;
+    padding: 15px;
+    overflow: visible;      /* supaya tombol X di pojok tidak terpotong */
     text-align: center;
 }
 
 .modal-foto img {
+    display: block;
     max-width: 100%;
-    max-height: 70vh;
+    max-height: 80vh;
+    object-fit: contain;
     border-radius: 8px;
+}
+
+.modal-foto-close {
+    position: absolute;
+    top: -14px;
+    right: -14px;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: #172b4d;
+    color: #ffffff;
+    font-size: 25px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.modal-foto-close:hover {
+    background-color: #ff7a18;
 }
 
 
@@ -752,4 +820,95 @@ input[readonly] {
     .detail {
         flex-direction: column;
     }
+}
+
+/* =========================================
+   FILTER DROPDOWN (sama dengan mahasiswa)
+========================================= */
+.filter-wrapper { position: relative; flex-shrink: 0; }
+
+.filter-btn {
+    display: flex; align-items: center; justify-content: center; gap: 9px;
+    min-width: 112px; padding: 11px 16px;
+    background-color: #172b4d; color: #ffffff;
+    border: 1px solid #172b4d; border-radius: 9px;
+    font-family: inherit; font-size: 14px; font-weight: 600;
+    cursor: pointer; transition: 0.2s ease;
+}
+.filter-btn:hover,
+.filter-btn.active { background-color: #ff7a18; border-color: #ff7a18; color: #172b4d; }
+.filter-btn > i:first-child { font-size: 17px; }
+.filter-arrow { font-size: 12px; transition: transform 0.2s ease; }
+.filter-btn.active .filter-arrow { transform: rotate(180deg); }
+
+.filter-dropdown {
+    display: none; position: absolute; top: calc(100% + 9px); right: 0;
+    width: 220px; background-color: #ffffff;
+    border: 1px solid #e9edf2; border-radius: 11px;
+    box-shadow: 0 8px 25px rgba(23, 43, 77, 0.15);
+    z-index: 100; overflow: hidden;
+}
+.filter-dropdown.show { display: block; animation: filterAppear 0.2s ease; }
+@keyframes filterAppear {
+    from { opacity: 0; transform: translateY(-7px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.filter-heading {
+    padding: 15px 17px; font-size: 14px; font-weight: 700; color: #172b4d;
+    background-color: #f8f9fb; border-bottom: 1px solid #edf0f4;
+}
+
+.filter-option {
+    display: flex; align-items: center; justify-content: space-between;
+    width: 100%; padding: 14px 17px;
+    background-color: #ffffff; color: #424b57;
+    border: none; border-bottom: 1px solid #edf0f4; border-radius: 0;
+    font-family: inherit; font-size: 14px; text-align: left; cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+.filter-option:last-child { border-bottom: none; }
+.filter-option:hover { background-color: #fff5eb; color: #172b4d; }
+.filter-option.active { color: #172b4d; font-weight: 700; background-color: #fffaf5; }
+
+.filter-check { color: #ff7a18; font-size: 18px; opacity: 0; visibility: hidden; }
+.filter-option.active .filter-check { opacity: 1; visibility: visible; }
+
+tbody tr.filter-hidden { display: none; }
+
+
+/* =========================================
+   TOMBOL LIHAT SEMUA (dashboard)
+========================================= */
+.lihat-semua {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 16px;
+}
+
+.lihat-semua a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border-radius: 9px;
+    background-color: #172b4d;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.lihat-semua a:hover {
+    background-color: #ff7a18;
+    color: #172b4d;
+}
+
+.lihat-semua a i {
+    transition: transform 0.2s ease;
+}
+
+.lihat-semua a:hover i {
+    transform: translateX(3px);
 }

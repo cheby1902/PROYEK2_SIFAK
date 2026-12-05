@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Lokasi extends Model
+{
+    protected $table = 'lokasi';
+    protected $primaryKey = 'id_lokasi';
+    public $timestamps = false;
+
+    protected $fillable = ['nama_lokasi', 'parent_id', 'tipe'];
+
+    // Ruangan -> gedung induknya
+    public function induk()
+    {
+        return $this->belongsTo(Lokasi::class, 'parent_id', 'id_lokasi');
+    }
+
+    // Gedung -> daftar ruangannya (urut sesuai data awal)
+    public function ruangan()
+    {
+        return $this->hasMany(Lokasi::class, 'parent_id', 'id_lokasi')
+            ->orderBy('id_lokasi');
+    }
+
+    // Lokasi::gedung()->get() = semua gedung (urut sesuai data awal)
+    public function scopeGedung($query)
+    {
+        return $query->where('tipe', 'induk')->orderBy('id_lokasi');
+    }
+}

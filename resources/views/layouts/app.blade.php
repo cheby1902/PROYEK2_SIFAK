@@ -27,6 +27,11 @@
         {{-- MENU SIDEBAR --}}
         <nav class="menu">
             @if($role === 'sarpras')
+                @php
+                    // Menu Arsip menyala di halaman arsip ATAU detail pengaduan Selesai/Ditolak
+                    $menuArsip = request()->routeIs('sarpras.arsip.*') || ($dariArsip ?? false);
+                @endphp
+
                 <a href="{{ route('sarpras.dashboard') }}"
                    class="menu-item {{ request()->routeIs('sarpras.dashboard') ? 'active' : '' }}">
                     <i class="bi bi-grid-1x2-fill menu-icon"></i>
@@ -34,9 +39,15 @@
                 </a>
 
                 <a href="{{ route('sarpras.pengaduan.index') }}"
-                   class="menu-item {{ request()->routeIs('sarpras.pengaduan.*') ? 'active' : '' }}">
+                   class="menu-item {{ request()->routeIs('sarpras.pengaduan.*') && ! $menuArsip ? 'active' : '' }}">
                     <i class="bi bi-clipboard-check menu-icon"></i>
                     <span class="menu-text">Kelola Pengaduan</span>
+                </a>
+
+                <a href="{{ route('sarpras.arsip.index') }}"
+                   class="menu-item {{ $menuArsip ? 'active' : '' }}">
+                    <i class="bi bi-archive-fill menu-icon"></i>
+                    <span class="menu-text">Arsip Pengaduan</span>
                 </a>
 
                 <a href="{{ route('sarpras.fasilitas.index') }}"
@@ -44,6 +55,13 @@
                     <i class="bi bi-building menu-icon"></i>
                     <span class="menu-text">Kelola Fasilitas</span>
                 </a>
+
+                <a href="{{ route('sarpras.lokasi.index') }}"
+                   class="menu-item {{ request()->routeIs('sarpras.lokasi.*') ? 'active' : '' }}">
+                    <i class="bi bi-geo-alt-fill menu-icon"></i>
+                    <span class="menu-text">Kelola Lokasi</span>
+                </a>
+
             @elseif($role === 'akademik')
                 <a href="{{ route('akademik.dashboard') }}"
                    class="menu-item {{ request()->routeIs('akademik.dashboard') ? 'active' : '' }}">

@@ -157,3 +157,70 @@ document.addEventListener('submit', function (e) {
         }
     }
 });
+
+// =====================================
+// FILTER STATUS (dashboard sarpras & akademik)
+// =====================================
+document.addEventListener('DOMContentLoaded', function () {
+    const wrapper  = document.getElementById('filterWrapper');
+    const btn      = document.getElementById('filterBtn');
+    const dropdown = document.getElementById('filterDropdown');
+    const tbody    = document.getElementById('historyTableBody');
+    if (!wrapper || !btn || !dropdown || !tbody) return;
+
+    const options  = dropdown.querySelectorAll('.filter-option');
+    const rows     = tbody.querySelectorAll('tr[data-status]');
+    const emptyRow = document.getElementById('filterEmptyRow');
+    const emptyMsg = document.getElementById('filterEmptyMessage');
+
+    function setOpen(open) {
+        dropdown.classList.toggle('show', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    function applyFilter(status) {
+        let visible = 0;
+        let label = 'Semua';
+
+        rows.forEach(function (row) {
+            const show = status === 'semua' || row.dataset.status === status;
+            row.classList.toggle('filter-hidden', !show);
+            if (show) visible++;
+        });
+
+        options.forEach(function (opt) {
+            const active = opt.dataset.filter === status;
+            opt.classList.toggle('active', active);
+            opt.setAttribute('aria-pressed', active ? 'true' : 'false');
+            if (active) label = opt.textContent.trim();
+        });
+
+        if (emptyRow) {
+            emptyRow.style.display = (rows.length > 0 && visible === 0) ? 'table-row' : 'none';
+            if (emptyMsg) emptyMsg.textContent = 'Belum ada pengaduan dengan status ' + label + '.';
+        }
+    }
+
+    btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setOpen(!dropdown.classList.contains('show'));
+    });
+
+    options.forEach(function (opt) {
+        opt.addEventListener('click', function () {
+            applyFilter(opt.dataset.filter);
+            setOpen(false);
+        });
+    });
+
+    document.addEventListener('click', function (e) {
+        if (!wrapper.contains(e.target)) setOpen(false);
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') setOpen(false);
+    });
+
+    applyFilter('semua');
+});

@@ -84,6 +84,9 @@ Route::middleware(['auth', 'role:sarpras'])
         Route::delete('/pengaduan/{pengaduan}', [SarprasController::class, 'pengaduanDestroy'])
             ->name('pengaduan.destroy');
 
+        Route::get('/arsip', [SarprasController::class, 'arsipIndex'])
+            ->name('arsip.index');    
+
         Route::get('/fasilitas', [SarprasController::class, 'fasilitasIndex'])
             ->name('fasilitas.index');
 
@@ -92,7 +95,29 @@ Route::middleware(['auth', 'role:sarpras'])
 
         Route::put('/fasilitas/{fasilitas}', [SarprasController::class, 'fasilitasUpdate'])
             ->name('fasilitas.update');
+
+
+            // Kelola Lokasi (gedung & ruangan)
+        Route::get('/lokasi', [SarprasController::class, 'lokasiIndex'])
+            ->name('lokasi.index');
+
+        Route::post('/lokasi', [SarprasController::class, 'gedungStore'])
+            ->name('lokasi.store');
+
+        Route::get('/lokasi/{lokasi}', [SarprasController::class, 'lokasiShow'])
+            ->name('lokasi.show');
+
+        Route::post('/lokasi/{lokasi}/ruangan', [SarprasController::class, 'ruanganStore'])
+            ->name('lokasi.ruangan.store');
+
+        Route::put('/lokasi/{lokasi}', [SarprasController::class, 'lokasiUpdate'])
+            ->name('lokasi.update');
+
+        Route::delete('/lokasi/{lokasi}', [SarprasController::class, 'lokasiDestroy'])
+            ->name('lokasi.destroy');
     });
+
+        
 
 // ---------- AKADEMIK ----------
 Route::middleware(['auth', 'role:akademik'])
