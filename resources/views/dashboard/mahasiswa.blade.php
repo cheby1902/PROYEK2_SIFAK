@@ -263,28 +263,30 @@
                                         <span class="status-badge status-{{ strtolower(str_replace(' ', '-', $item->status ?? 'menunggu')) }}">
                                             {{ ucfirst($item->status ?? 'Menunggu') }}
                                         </span>
-                                    </td>
-
                                     {{-- AKSI --}}
-                                    <td class="aksi">
+<td>
+    <div class="aksi">
 
-                                        <a href="{{ route('mahasiswa.pengaduan.show', $item->id_pengaduan) }}"
-                                           class="detail-btn">
-                                            Detail
-                                        </a>
+        <a href="{{ route('mahasiswa.pengaduan.show', $item->id_pengaduan) }}"
+           class="detail-btn">
+            Detail
+        </a>
 
-                                        <form action="{{ route('mahasiswa.pengaduan.destroy', $item->id_pengaduan) }}"
-                                              method="POST"
-                                              class="form-hapus">
+        <form action="{{ route('mahasiswa.pengaduan.destroy', $item->id_pengaduan) }}"
+              method="POST"
+              class="form-hapus">
 
-                                            @csrf
-                                            @method('DELETE')
+            @csrf
+            @method('DELETE')
 
-                                            <button type="submit" class="hapus-btn">
-                                                Hapus
-                                            </button>
+            <button type="submit" class="hapus-btn">
+                Hapus
+            </button>
 
-                                        </form>
+        </form>
+
+    </div>
+</td>
 
                                     </td>
 
