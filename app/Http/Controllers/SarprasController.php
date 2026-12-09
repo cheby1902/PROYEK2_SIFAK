@@ -204,23 +204,31 @@ class SarprasController extends Controller
     // =========================================
     // LOKASI (GEDUNG & RUANGAN)
     // =========================================
-    public function lokasiIndex()
-    {
-        $gedung = Lokasi::gedung()->withCount('ruangan')->get();
+  public function lokasiIndex()
+{
+    $gedung = Lokasi::gedung()
+        ->withCount(['ruangan', 'pengaduan'])                        // pengaduan yang langsung memilih gedung
+        ->with(['ruangan' => fn ($q) => $q->withCount('pengaduan')]) // pengaduan per ruangan
+        ->get();
 
-        return view('lokasi.index', compact('gedung'));
-    }
+    // Total pengaduan gedung = pengaduan di gedung itu + pengaduan di semua ruangannya
+    $gedung->each(function ($g) {
+        $g->total_pengaduan = $g->pengaduan_count + $g->ruangan->sum('pengaduan_count');
+    });
 
-    public function lokasiShow(Lokasi $lokasi)
-    {
-        // Halaman ini hanya untuk gedung
-        abort_unless($lokasi->tipe === 'induk', 404);
+    return view('lokasi.index', compact('gedung'));
+}
 
-        return view('lokasi.show', [
-            'gedung'  => $lokasi,
-            'ruangan' => $lokasi->ruangan()->get(),
-        ]);
-    }
+public function lokasiShow(Lokasi $lokasi)
+{
+    // Halaman ini hanya untuk gedung
+    abort_unless($lokasi->tipe === 'induk', 404);
+
+    return view('lokasi.show', [
+        'gedung'  => $lokasi,
+        'ruangan' => $lokasi->ruangan()->withCount('pengaduan')->get(),
+    ]);
+}
 
     public function gedungStore(Request $request)
     {
@@ -282,18 +290,33 @@ class SarprasController extends Controller
     }
 
     public function lokasiDestroy(Lokasi $lokasi)
-    {
-        if ($lokasi->tipe === 'induk' && $lokasi->ruangan()->exists()) {
-            return back()->withErrors([
-                'nama_lokasi' => "Gedung \"{$lokasi->nama_lokasi}\" masih memiliki ruangan. Hapus dulu semua ruangannya.",
-            ]);
-        }
-
-        $label = $lokasi->tipe === 'induk' ? 'Gedung' : 'Ruangan';
-        $lokasi->delete();
-
-        return back()->with('success', "{$label} berhasil dihapus.");
+{
+    if ($lokasi->tipe === 'induk' && $lokasi->ruangan()->exists()) {
+        return back()->withErrors([
+            'nama_lokasi' => "Gedung \"{$lokasi->nama_lokasi}\" masih memiliki ruangan. Hapus dulu semua ruangannya.",
+        ]);
     }
+
+    // Masih ada pengaduan yang sedang berjalan (Menunggu, Melakukan Pengecekan, Diproses) -> tidak boleh dihapus
+    if ($lokasi->pengaduan()->whereIn('status', self::STATUS_AKTIF)->exists()) {
+        return back()->withErrors([
+            'nama_lokasi' => "\"{$lokasi->nama_lokasi}\" tidak dapat dihapus karena masih memiliki pengaduan yang belum selesai.",
+        ]);
+    }
+
+    $label = $lokasi->tipe === 'induk' ? 'Gedung' : 'Ruangan';
+
+    DB::transaction(function () use ($lokasi) {
+        // Sisa pengaduan di lokasi ini pasti sudah final (Selesai/Ditolak).
+        // Lepaskan hubungannya dulu agar tidak ditolak foreign key (ON DELETE RESTRICT).
+        // Nama lokasi tetap tersimpan di kolom `lokasi`, jadi arsip tetap terbaca.
+        $lokasi->pengaduan()->update(['id_lokasi' => null]);
+
+        $lokasi->delete();
+    });
+
+    return back()->with('success', "{$label} berhasil dihapus.");
+}
 
 
     // =========================================

@@ -25,6 +25,12 @@ class Lokasi extends Model
             ->orderBy('id_lokasi');
     }
 
+    // Lokasi -> daftar pengaduan yang memilih lokasi ini
+public function pengaduan()
+{
+    return $this->hasMany(Pengaduan::class, 'id_lokasi', 'id_lokasi');
+}
+
     // Lokasi::gedung()->get() = semua gedung (urut sesuai data awal)
     public function scopeGedung($query)
     {

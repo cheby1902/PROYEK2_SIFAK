@@ -12,12 +12,13 @@
 
 <div class="table-wrap">
 <table>
-    <thead><tr><th>No</th><th>Nama Ruangan</th><th>Aksi</th></tr></thead>
+    <<thead><tr><th>No</th><th>Nama Ruangan</th><th>Jumlah Pengaduan</th><th>Aksi</th></tr></thead>
     <tbody>
     @forelse($ruangan as $r)
         <tr>
             <td>{{ $loop->iteration }}</td>
             <td>{{ $r->nama_lokasi }}</td>
+            <td>{{ $r->pengaduan_count }}</td>
             <td>
                 <div class="actions">
                     <button type="button" class="btn btn-light"
@@ -35,7 +36,7 @@
         </tr>
     @empty
         <tr>
-            <td colspan="3" class="empty">
+            <td colspan="4" class="empty">
                 Belum ada ruangan. Mahasiswa akan melihat pilihan "Area umum/tidak ada nomor ruangan".
             </td>
         </tr>

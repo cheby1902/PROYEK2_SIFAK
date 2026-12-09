@@ -10,13 +10,14 @@
 
 <div class="table-wrap">
 <table>
-    <thead><tr><th>No</th><th>Nama Gedung</th><th>Jumlah Ruangan</th><th>Aksi</th></tr></thead>
+    <thead><tr><th>No</th><th>Nama Gedung</th><th>Jumlah Ruangan</th><th>Jumlah Pengaduan</th><th>Aksi</th></tr></thead>
     <tbody>
     @forelse($gedung as $g)
         <tr>
             <td>{{ $loop->iteration }}</td>
             <td>{{ $g->nama_lokasi }}</td>
             <td>{{ $g->ruangan_count }}</td>
+            <td>{{ $g->total_pengaduan }}</td>
             <td>
                 <div class="actions">
                     <a href="{{ route('sarpras.lokasi.show', $g) }}" class="btn btn-navy">Ruangan</a>
@@ -35,7 +36,7 @@
             </td>
         </tr>
     @empty
-        <tr><td colspan="4" class="empty">Belum ada gedung.</td></tr>
+        <tr><td colspan="5" class="empty">Belum ada gedung.</td></tr>
     @endforelse
     </tbody>
 </table>
