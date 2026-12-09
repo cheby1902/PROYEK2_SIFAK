@@ -98,6 +98,66 @@
                 </div>
 
             </div>
+            {{-- NOTIFIKASI --}}
+<div class="notification-wrapper"
+     id="notificationWrapper"
+     data-user-id="{{ $user->id_user }}">
+
+    <button type="button"
+            class="notification-btn"
+            id="notificationBtn"
+            aria-label="Notifikasi"
+            aria-expanded="false"
+            aria-controls="notificationDropdown">
+
+        <i class="bi bi-bell"></i>
+
+        <span class="notification-count"
+              id="notificationCount"
+              style="{{ ($notifikasi ?? collect())->isEmpty() ? 'display:none;' : '' }}">
+            {{ ($notifikasi ?? collect())->count() }}
+        </span>
+
+    </button>
+
+    <div class="notification-dropdown" id="notificationDropdown">
+
+        <div class="notification-heading">
+            Notifikasi
+        </div>
+
+        @forelse($notifikasi ?? [] as $notif)
+
+            <a href="{{ route('mahasiswa.pengaduan.show', $notif->id_pengaduan) }}"
+               class="notification-item"
+               data-notification-id="{{ $notif->id_riwayat }}">
+
+                <strong>Status pengaduan: {{ $notif->status }}</strong>
+
+                <span>
+                    {{ $notif->pengaduan?->fasilitas?->nama_fasilitas ?? 'Pengaduan' }}
+                </span>
+
+                @if($notif->keterangan)
+                    <small>{{ $notif->keterangan }}</small>
+                @endif
+
+                <time>
+                    {{ $notif->tanggal_perubahan?->format('d M Y, H:i') }}
+                </time>
+
+            </a>
+
+        @empty
+
+            <div class="notification-empty">
+                Belum ada notifikasi.
+            </div>
+
+        @endforelse
+
+    </div>
+</div>
 
 
             {{-- LOGOUT --}}

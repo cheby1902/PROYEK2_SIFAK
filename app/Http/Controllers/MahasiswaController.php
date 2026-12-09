@@ -11,25 +11,35 @@ use App\Models\Lokasi;
 
 class MahasiswaController extends Controller
 {
-     public function dashboard()
+    public function dashboard()
 {
     $user = Auth::user();
 
-    // Mengambil pengaduan yang belum selesai dan belum ditolak
+    // Pengaduan yang belum selesai dan belum ditolak
     $pengaduan = Pengaduan::with('fasilitas')
         ->where('id_user', $user->id_user)
         ->whereNotIn('status', ['Selesai', 'Ditolak'])
         ->orderByDesc('id_pengaduan')
         ->get();
 
-    // Menghitung seluruh pengaduan, termasuk yang sudah masuk arsip
+    // Menghitung seluruh pengaduan
     $totalPengaduan = Pengaduan::where('id_user', $user->id_user)
         ->count();
+
+    // Mengambil perubahan status dari admin
+    $notifikasi = RiwayatStatus::with(['pengaduan', 'user'])
+        ->whereHas('pengaduan', function ($query) use ($user) {
+            $query->where('id_user', $user->id_user);
+        })
+        ->where('id_user', '!=', $user->id_user)
+        ->orderByDesc('tanggal_perubahan')
+        ->get();
 
     return view('dashboard.mahasiswa', compact(
         'user',
         'pengaduan',
-        'totalPengaduan'
+        'totalPengaduan',
+        'notifikasi'
     ));
 }
     public function show($id)

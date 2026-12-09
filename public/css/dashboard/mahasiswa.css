@@ -225,6 +225,139 @@ input {
     background-color: #263e62;
 }
 
+
+/* =====================================
+   NOTIFIKASI MAHASISWA
+===================================== */
+
+.notification-wrapper {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.notification-btn {
+    position: relative;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e5e9ef;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #172b4d;
+    font-size: 21px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.notification-btn:hover,
+.notification-btn.active {
+    background: #fff3e8;
+    color: #f58216;
+}
+
+.notification-count {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    background: #e53935;
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.notification-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 330px;
+    max-height: 380px;
+    overflow-y: auto;
+    background: #ffffff;
+    border: 1px solid #e9edf2;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(23, 43, 77, 0.15);
+    z-index: 1100;
+}
+
+.notification-dropdown.show {
+    display: block;
+    animation: filterAppear 0.2s ease;
+}
+
+.notification-heading {
+    padding: 15px 17px;
+    font-size: 15px;
+    font-weight: bold;
+    color: #172b4d;
+    background: #f8f9fb;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.notification-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 17px;
+    color: #424b57;
+    text-decoration: none;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.notification-item:hover {
+    background: #fff8f1;
+}
+
+.notification-item strong {
+    color: #172b4d;
+    font-size: 13px;
+}
+
+.notification-item span,
+.notification-item small {
+    font-size: 13px;
+}
+
+.notification-item time {
+    color: #89919c;
+    font-size: 11px;
+}
+
+.notification-empty {
+    padding: 25px 17px;
+    text-align: center;
+    color: #89919c;
+    font-size: 13px;
+}
+
+/* Sembunyikan notifikasi yang sudah diklik */
+.notification-item[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 480px) {
+    .notification-btn {
+        width: 37px;
+        height: 37px;
+        font-size: 19px;
+    }
+
+    .notification-dropdown {
+        width: min(320px, calc(100vw - 24px));
+        right: -55px;
+    }
+}
+
+
 /* =========================================
    DASHBOARD CONTENT
 ========================================= */
