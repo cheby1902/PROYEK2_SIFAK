@@ -152,29 +152,41 @@ body {
     white-space: nowrap;
 }
 
+/* =========================================
+   STATUS
+========================================= */
+.status-badge {
+    display: inline-block;
+    padding: 9px 14px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
 .status-menunggu {
-    background-color: #e5ebf3;
-    color: #475467;
+    background-color: #fff0d8;
+    color: #a56600;
 }
 
-.status-verifikasi {
-    background-color: #fdecc0;
-    color: #9a4a0a;
-}
-
-.status-ditolak {
-    background-color: #fee4e2;
-    color: #b42318;
+.status-melakukan-pengecekan {
+    background-color: #fff3cd;
+    color: #c5304d;
 }
 
 .status-diproses {
-    background-color: #dbeafe;
-    color: #1d4ed8;
+    background-color: #e0edff;
+    color: #2563b9;
+}
+
+.status-ditolak {
+    background-color: #fde5e7;
+    color: #b42332;
 }
 
 .status-selesai {
-    background-color: #d1fadf;
-    color: #027a48;
+    background-color: #e1f5e8;
+    color: #237541;
 }
 
 /* KARTU DETAIL */

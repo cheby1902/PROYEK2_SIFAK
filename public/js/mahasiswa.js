@@ -146,29 +146,41 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
 
-        // PESAN DATA KOSONG
+// PESAN DATA KOSONG
 
-        if (filterEmptyRow) {
+if (filterEmptyRow) {
 
-            const showEmpty = visibleCount === 0;
+    // Jika memang belum ada data sama sekali,
+    // gunakan pesan kosong dari Blade saja.
+    if (tableRows.length === 0) {
 
-            filterEmptyRow.style.display = showEmpty
-                ? 'table-row'
-                : 'none';
+        filterEmptyRow.style.display = 'none';
 
-            if (filterEmptyMessage) {
+    } else {
 
-                if (status === 'semua') {
-                    filterEmptyMessage.textContent =
-                        'Belum ada riwayat pengaduan.';
-                } else {
-                    filterEmptyMessage.textContent =
-                        filterEmptyMessage.textContent =
-    'Belum ada pengaduan dengan status ' +
-    (namaStatus[status] || status || 'yang dipilih') + '.';
-                }
+        const showEmpty = visibleCount === 0;
+
+        filterEmptyRow.style.display = showEmpty
+            ? 'table-row'
+            : 'none';
+
+        if (filterEmptyMessage) {
+
+            if (status === 'semua') {
+                filterEmptyMessage.textContent =
+                    'Belum ada riwayat pengaduan.';
+            } else {
+                const statusText =
+                    namaStatus[status] || status;
+
+                filterEmptyMessage.textContent =
+                    'Belum ada pengaduan dengan status ' +
+                    statusText + '.';
             }
         }
+    }
+}
+
 
         // UPDATE IKON CENTANG
 

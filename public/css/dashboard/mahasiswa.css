@@ -420,10 +420,9 @@ input {
     color: #a56600;
 }
 
-.status-verifikasi,
-.status-sedang-diverifikasi {
-    background-color: #fff0d8;
-    color: #a56600;
+.status-melakukan-pengecekan {
+    background-color: #fff3cd;
+    color: #c5304d;
 }
 
 .status-diproses {
