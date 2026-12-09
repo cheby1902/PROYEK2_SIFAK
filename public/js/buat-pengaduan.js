@@ -67,27 +67,30 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 
+
 // =====================================
 // DROPDOWN GEDUNG DAN RUANGAN
-// (data diambil dari tabel lokasi lewat window.DAFTAR_RUANGAN)
+// Data dari tabel lokasi
 // =====================================
 
 const gedungSelect = document.getElementById('gedung');
 const ruanganSelect = document.getElementById('ruangan');
 const detailLokasi = document.getElementById('detail_lokasi');
 const lokasiInput = document.getElementById('lokasi');
+const idLokasiInput = document.getElementById('id_lokasi');
 const formPengaduan = document.querySelector('.form-pengaduan');
 
-if (gedungSelect && ruanganSelect && lokasiInput) {
+if (gedungSelect && ruanganSelect && lokasiInput && idLokasiInput) {
 
     const ruanganPerGedung = window.DAFTAR_RUANGAN || {};
 
-    // Fungsi mengubah pilihan ruangan
     function updateRuangan() {
 
         const gedung = gedungSelect.value;
 
         ruanganSelect.innerHTML = '';
+        idLokasiInput.value = '';
+        lokasiInput.value = '';
 
         const placeholder = document.createElement('option');
         placeholder.value = '';
@@ -103,40 +106,53 @@ if (gedungSelect && ruanganSelect && lokasiInput) {
             return;
         }
 
-        ruanganSelect.disabled = false;
+        const daftarRuangan = ruanganPerGedung[gedung] || [];
 
-        let daftarRuangan = ruanganPerGedung[gedung] || [];
-
-        // Gedung baru yang belum punya ruangan tetap bisa dipilih
         if (daftarRuangan.length === 0) {
-            daftarRuangan = ['Area umum/tidak ada nomor ruangan'];
+            ruanganSelect.disabled = true;
+            placeholder.textContent = 'Belum ada ruangan';
+            return;
         }
+
+        ruanganSelect.disabled = false;
 
         daftarRuangan.forEach(function (ruangan) {
             const option = document.createElement('option');
-            option.value = ruangan;
-            option.textContent = ruangan;
+
+            option.value = ruangan.id;
+            option.textContent = ruangan.nama;
+
             ruanganSelect.appendChild(option);
         });
     }
 
     gedungSelect.addEventListener('change', updateRuangan);
 
-    // Gabungkan gedung, ruangan, dan detail lokasi
+    ruanganSelect.addEventListener('change', function () {
+        idLokasiInput.value = ruanganSelect.value;
+    });
+
     if (formPengaduan) {
         formPengaduan.addEventListener('submit', function (event) {
 
             const gedung = gedungSelect.value;
-            const ruangan = ruanganSelect.value;
-            const detail = detailLokasi ? detailLokasi.value.trim() : '';
+            const ruanganId = ruanganSelect.value;
+            const ruanganNama =
+                ruanganSelect.options[ruanganSelect.selectedIndex]?.textContent || '';
 
-            if (!gedung || !ruangan) {
+            const detail = detailLokasi
+                ? detailLokasi.value.trim()
+                : '';
+
+            if (!gedung || !ruanganId) {
                 event.preventDefault();
                 alert('Silakan pilih gedung dan ruangan terlebih dahulu.');
                 return;
             }
 
-            let lokasi = `${gedung} - ${ruangan}`;
+            idLokasiInput.value = ruanganId;
+
+            let lokasi = `${gedung} - ${ruanganNama}`;
 
             if (detail) {
                 lokasi += ` - ${detail}`;

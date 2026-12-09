@@ -61,23 +61,40 @@ public function create()
 {
     $fasilitas = Fasilitas::all();
 
-    // Semua gedung beserta ruangannya, dari tabel lokasi
-    $gedung = Lokasi::gedung()->with('ruangan')->get();
+    $gedung = Lokasi::gedung()
+        ->with('ruangan')
+        ->get();
 
-    // Bentuk: { "Gedung Rektorat": ["Lantai 1", "Lantai 2", ...], ... }
-    $daftarRuangan = $gedung->mapWithKeys(fn ($g) => [
-        $g->nama_lokasi => $g->ruangan->pluck('nama_lokasi')->values(),
+    $daftarRuangan = $gedung->mapWithKeys(fn($g) => [
+        $g->nama_lokasi => $g->ruangan->map(fn($r) => [
+            'id' => $r->id_lokasi,
+            'nama' => $r->nama_lokasi,
+        ])->values(),
     ]);
 
-    return view('PengaduanMahasiswa.BuatPengaduan', compact('fasilitas', 'gedung', 'daftarRuangan'));
+    return view(
+        'PengaduanMahasiswa.BuatPengaduan',
+        compact('fasilitas', 'gedung', 'daftarRuangan')
+    );
 }
-
-    public function store(Request $request)
+    
+public function store(Request $request)
 {
-    $request->validate([
+    $data = $request->validate([
         'id_fasilitas' => 'required|exists:fasilitas,id_fasilitas',
-        'tanggal_pengaduan' => 'required|date',
+        'id_lokasi' => [
+            'required',
+            'exists:lokasi,id_lokasi',
+            function ($attribute, $value, $fail) {
+                $lokasi = Lokasi::find($value);
+
+                if (!$lokasi || $lokasi->tipe !== 'ruangan') {
+                    $fail('Silakan pilih ruangan yang valid.');
+                }
+            },
+        ],
         'lokasi' => 'required|string|max:150',
+        'tanggal_pengaduan' => 'required|date',
         'deskripsi' => 'required|string',
         'foto' => 'required|image|mimes:jpg,jpeg,png|max:2048',
     ]);
@@ -86,10 +103,11 @@ public function create()
 
     $pengaduan = Pengaduan::create([
         'id_user' => Auth::user()->id_user,
-        'id_fasilitas' => $request->id_fasilitas,
-        'lokasi' => $request->lokasi,
-        'tanggal_pengaduan' => $request->tanggal_pengaduan,
-        'deskripsi' => $request->deskripsi,
+        'id_fasilitas' => $data['id_fasilitas'],
+        'id_lokasi' => $data['id_lokasi'],
+        'lokasi' => $data['lokasi'],
+        'tanggal_pengaduan' => $data['tanggal_pengaduan'],
+        'deskripsi' => $data['deskripsi'],
         'foto' => $foto,
         'status' => 'Menunggu',
         'alasan_penolakan' => null,
@@ -103,10 +121,10 @@ public function create()
         'tanggal_perubahan' => now(),
     ]);
 
-
     return redirect()->route('mahasiswa.dashboard')
         ->with('success', 'Pengaduan berhasil dibuat.');
 }
+
 
     public function arsip()
 {

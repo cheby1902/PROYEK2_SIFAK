@@ -17,6 +17,7 @@ class Pengaduan extends Model
     protected $fillable = [
         'id_user',
         'id_fasilitas',
+        'id_lokasi',
         'lokasi',
         'tanggal_pengaduan',
         'deskripsi',
@@ -42,14 +43,22 @@ class Pengaduan extends Model
         return $this->belongsTo(Fasilitas::class, 'id_fasilitas', 'id_fasilitas');
     }
 
+   public function lokasi(): BelongsTo
+{
+    return $this->belongsTo(
+        Lokasi::class,
+        'id_lokasi',
+        'id_lokasi'
+    );
+}
+
     public function riwayatStatus(): HasMany
     {
         return $this->hasMany(RiwayatStatus::class, 'id_pengaduan', 'id_pengaduan');
     }
 
-public static function labelStatus(string $status): string
-{
-    return $status;
-}
-
+    public static function labelStatus(string $status): string
+    {
+        return $status;
+    }
 }

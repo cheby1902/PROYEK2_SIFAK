@@ -250,11 +250,20 @@
 </div>
 
 <input type="hidden"
+       name="id_lokasi"
+       id="id_lokasi"
+       value="{{ old('id_lokasi') }}">
+
+<input type="hidden"
        name="lokasi"
        id="lokasi"
        value="{{ old('lokasi') }}">
 
 @error('lokasi')
+    <div class="error-text">{{ $message }}</div>
+@enderror
+
+@error('id_lokasi')
     <div class="error-text">{{ $message }}</div>
 @enderror
 
