@@ -10,30 +10,46 @@ class Lokasi extends Model
     protected $primaryKey = 'id_lokasi';
     public $timestamps = false;
 
-    protected $fillable = ['nama_lokasi', 'parent_id', 'tipe'];
+    protected $fillable = [
+        'nama_lokasi',
+        'parent_id',
+        'tipe'
+    ];
 
     // Ruangan -> gedung induknya
     public function induk()
     {
-        return $this->belongsTo(Lokasi::class, 'parent_id', 'id_lokasi');
+        return $this->belongsTo(
+            Lokasi::class,
+            'parent_id',
+            'id_lokasi'
+        );
     }
 
-    // Gedung -> daftar ruangannya (urut sesuai data awal)
+    // Gedung -> daftar ruangannya
     public function ruangan()
     {
-        return $this->hasMany(Lokasi::class, 'parent_id', 'id_lokasi')
-            ->orderBy('id_lokasi');
+        return $this->hasMany(
+            Lokasi::class,
+            'parent_id',
+            'id_lokasi'
+        )->orderBy('id_lokasi');
     }
 
-    // Lokasi -> daftar pengaduan yang memilih lokasi ini
-public function pengaduan()
-{
-    return $this->hasMany(Pengaduan::class, 'id_lokasi', 'id_lokasi');
-}
+    // Lokasi -> daftar pengaduan
+    public function pengaduan()
+    {
+        return $this->hasMany(
+            Pengaduan::class,
+            'id_lokasi',
+            'id_lokasi'
+        );
+    }
 
-    // Lokasi::gedung()->get() = semua gedung (urut sesuai data awal)
+    // Mengambil semua gedung
     public function scopeGedung($query)
     {
-        return $query->where('tipe', 'induk')->orderBy('id_lokasi');
+        return $query->where('tipe', 'induk')
+            ->orderBy('id_lokasi');
     }
 }

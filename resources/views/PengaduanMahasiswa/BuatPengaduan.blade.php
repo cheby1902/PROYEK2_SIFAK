@@ -299,16 +299,6 @@
 
 </div>
 
-{{-- DETAIL LOKASI --}}
-<div class="form-group">
-    <label for="detail_lokasi">Detail Lokasi (Opsional)</label>
-
-    <input type="text"
-           id="detail_lokasi"
-           class="form-control"
-           placeholder="Contoh: dekat tangga atau depan toilet">
-</div>
-
 <input type="hidden"
        name="id_lokasi"
        id="id_lokasi"

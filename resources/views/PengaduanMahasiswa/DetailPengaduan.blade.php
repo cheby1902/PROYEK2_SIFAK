@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -7,27 +6,33 @@
     <title>Detail Pengaduan - SIFAK</title>
 
     <link rel="stylesheet" href="{{ asset('css/detail-pengaduan.css') }}">
-    {{-- Bootstrap Icons --}}
+
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 </head>
+
 <body>
 @php
     use Illuminate\Support\Facades\Storage;
 
     $user = auth()->user();
 
+    // Mengambil data ruangan beserta gedung induknya
+    $lokasiData = \App\Models\Lokasi::with('induk')
+        ->find($pengaduan->id_lokasi);
+
+    $gedung = $lokasiData?->induk?->nama_lokasi ?? '-';
+    $ruangan = $lokasiData?->nama_lokasi ?? '-';
+
     $status = $pengaduan->status ?? 'Menunggu';
     $statusClass = 'status-' . strtolower(str_replace(' ', '-', $status));
 
-    $riwayat = $pengaduan->riwayatStatus ?? collect();
-      // Menentukan asal halaman
     $from = request()->query('from', 'dashboard');
+    $from = in_array($from, ['dashboard', 'arsip']) ? $from : 'dashboard';
 
-    // Menentukan tujuan tombol kembali
     if ($from === 'arsip') {
-    $backUrl = route('mahasiswa.arsip.index');
-    $backText = 'Kembali ke Arsip Pengaduan';
+        $backUrl = route('mahasiswa.arsip.index');
+        $backText = 'Kembali ke Arsip Pengaduan';
     } else {
         $backUrl = route('mahasiswa.dashboard');
         $backText = 'Kembali ke Dashboard';
@@ -35,22 +40,24 @@
 @endphp
 
 <div class="sifak-layout">
-    {{-- AREA UTAMA --}}
+
     <div class="main-area">
 
+        {{-- NAVBAR --}}
         <header class="topbar">
 
-    {{-- LOGO SIFAK --}}
-    <div class="topbar-logo">
-        <img src="{{ asset('images/logo2-sifak.png') }}"
-             alt="Logo SIFAK">
-    </div>
+            {{-- LOGO --}}
+            <div class="topbar-logo">
+                <img src="{{ asset('images/logo2-sifak.png') }}"
+                     alt="Logo SIFAK">
+            </div>
 
-    {{-- PROFIL MAHASISWA --}}
-    <div class="user-info">
+            {{-- PROFIL --}}
+            <div class="user-info">
 
                 <div class="user-icon">
-                    <svg viewBox="0 0 24 24" fill="none"
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
                          stroke="currentColor"
                          stroke-width="2"
                          stroke-linecap="round"
@@ -67,65 +74,68 @@
             </div>
 
             {{-- NOTIFIKASI --}}
-<div class="notification-wrapper"
-     id="notificationWrapper"
-     data-user-id="{{ $user->id_user }}">
+            <div class="notification-wrapper"
+                 id="notificationWrapper"
+                 data-user-id="{{ $user->id_user }}">
 
-    <button type="button"
-            class="notification-btn"
-            id="notificationBtn"
-            aria-label="Notifikasi"
-            aria-expanded="false"
-            aria-controls="notificationDropdown">
+                <button type="button"
+                        class="notification-btn"
+                        id="notificationBtn"
+                        aria-label="Notifikasi"
+                        aria-expanded="false"
+                        aria-controls="notificationDropdown">
 
-        <i class="bi bi-bell"></i>
+                    <i class="bi bi-bell"></i>
 
-        <span class="notification-count"
-              id="notificationCount"
-              style="{{ ($notifikasi ?? collect())->isEmpty() ? 'display:none;' : '' }}">
-            {{ ($notifikasi ?? collect())->count() }}
-        </span>
+                    <span class="notification-count"
+                          id="notificationCount"
+                          style="{{ ($notifikasi ?? collect())->isEmpty() ? 'display:none;' : '' }}">
+                        {{ ($notifikasi ?? collect())->count() }}
+                    </span>
 
-    </button>
+                </button>
 
-    <div class="notification-dropdown" id="notificationDropdown">
+                <div class="notification-dropdown"
+                     id="notificationDropdown">
 
-        <div class="notification-heading">
-            Notifikasi
-        </div>
+                    <div class="notification-heading">
+                        Notifikasi
+                    </div>
 
-        @forelse($notifikasi ?? [] as $notif)
+                    @forelse($notifikasi ?? [] as $notif)
 
-            <a href="{{ route('mahasiswa.pengaduan.show', $notif->id_pengaduan) }}"
-               class="notification-item"
-               data-notification-id="{{ $notif->id_riwayat }}">
+                        <a href="{{ route('mahasiswa.pengaduan.show', $notif->id_pengaduan) }}?from={{ $from }}"
+                           class="notification-item"
+                           data-notification-id="{{ $notif->id_riwayat }}">
 
-                <strong>Status pengaduan: {{ $notif->status }}</strong>
+                            <strong>
+                                Status pengaduan: {{ $notif->status }}
+                            </strong>
 
-                <span>
-                    {{ $notif->pengaduan?->fasilitas?->nama_fasilitas ?? 'Pengaduan' }}
-                </span>
+                            <span>
+                                {{ $notif->pengaduan?->fasilitas?->nama_fasilitas ?? 'Pengaduan' }}
+                            </span>
 
-                @if($notif->keterangan)
-                    <small>{{ $notif->keterangan }}</small>
-                @endif
+                            @if($notif->keterangan)
+                                <small>{{ $notif->keterangan }}</small>
+                            @endif
 
-                <time>
-                    {{ $notif->tanggal_perubahan?->format('d M Y, H:i') }}
-                </time>
+                            <time>
+                                {{ $notif->tanggal_perubahan?->format('d M Y, H:i') }}
+                            </time>
 
-            </a>
+                        </a>
 
-        @empty
+                    @empty
 
-            <div class="notification-empty">
-                Belum ada notifikasi.
+                        <div class="notification-empty">
+                            Belum ada notifikasi.
+                        </div>
+
+                    @endforelse
+
+                </div>
             </div>
-
-        @endforelse
-
-    </div>
-</div>
 
             {{-- LOGOUT --}}
             <form action="{{ route('logout') }}" method="POST">
@@ -149,25 +159,34 @@
 
             <h1>Detail Pengaduan</h1>
 
+
             {{-- KARTU DETAIL --}}
             <section class="detail-card">
 
                 <div class="detail-foto">
+
                     @if($pengaduan->foto)
-                        <a href="{{ Storage::url($pengaduan->foto) }}" target="_blank">
-                            <img
-                            src="{{ Storage::url($pengaduan->foto) }}"
-                            alt="Foto pengaduan"
-            >
-        </a>
-    @else
-        <span>Foto tidak tersedia</span>
-    @endif
-</div>
+
+                        <a href="{{ Storage::url($pengaduan->foto) }}"
+                           target="_blank">
+
+                            <img src="{{ Storage::url($pengaduan->foto) }}"
+                                 alt="Foto pengaduan">
+                        </a>
+
+                    @else
+
+                        <span>Foto tidak tersedia</span>
+
+                    @endif
+
+                </div>
+
 
                 <div class="detail-info">
 
                     <div class="detail-title">
+
                         <h2>
                             {{ $pengaduan->fasilitas->nama_fasilitas ?? '-' }}
                         </h2>
@@ -175,11 +194,17 @@
                         <span class="status-badge {{ $statusClass }}">
                             {{ $status }}
                         </span>
+
                     </div>
 
                     <p>
-                        <strong>Lokasi:</strong>
-                        {{ $pengaduan->lokasi ?? '-' }}
+                        <strong>Gedung:</strong>
+                        {{ $gedung }}
+                    </p>
+
+                    <p>
+                        <strong>Ruangan:</strong>
+                        {{ $ruangan }}
                     </p>
 
                     <p>
@@ -205,60 +230,68 @@
 
             </section>
 
+
             {{-- RIWAYAT STATUS --}}
             <section class="riwayat-section">
-                 <h3>Riwayat Status</h3>
-                 <ul class="timeline">
 
-        @forelse($pengaduan->riwayatStatus as $r)
-            <li class="timeline-item">
+                <h3>Riwayat Status</h3>
 
-                <span class="status-badge status-{{ strtolower(str_replace(' ', '-', $r->status ?? 'menunggu')) }}">
-                    {{ $r->status ?? '-' }}
-                </span>
+                <ul class="timeline">
 
-                <div class="timeline-date">
-                    {{ $r->tanggal_perubahan
-                        ? \Carbon\Carbon::parse($r->tanggal_perubahan)->translatedFormat('d F Y, H:i')
-                        : '-' }}
-                </div>
+                    @forelse($pengaduan->riwayatStatus as $r)
 
-                {{-- KETERANGAN BERDASARKAN STATUS --}}
-                <div class="timeline-note">
+                        <li class="timeline-item">
 
-                    @if($r->status == 'Menunggu')
-                        Pengaduan berhasil dibuat dan menunggu proses.
+                            <span class="status-badge status-{{ strtolower(str_replace(' ', '-', $r->status ?? 'menunggu')) }}">
+                                {{ $r->status ?? '-' }}
+                            </span>
 
-                    @elseif($r->status == 'Diproses')
-                        Pengaduan sedang ditindaklanjuti.
+                            <div class="timeline-date">
+                                {{ $r->tanggal_perubahan
+                                    ? \Carbon\Carbon::parse($r->tanggal_perubahan)->translatedFormat('d F Y, H:i')
+                                    : '-' }}
+                            </div>
 
-                    @elseif($r->status == 'Selesai')
-                        Pengaduan telah selesai ditangani.
+                            <div class="timeline-note">
 
-                    @elseif($r->status == 'Ditolak')
-                        Maaf, pengaduan anda ditolak.
-                    @endif
+                                @if($r->status == 'Menunggu')
+                                    Pengaduan berhasil dibuat dan menunggu proses.
 
-                </div>
+                                @elseif($r->status == 'Melakukan Pengecekan')
+                                    Pengaduan sedang diperiksa oleh petugas.
 
-                {{-- ALASAN PENOLAKAN DARI SARPRAS --}}
-                @if($r->status == 'Ditolak' && $pengaduan->alasan_penolakan)
-                    <div class="alasan-box">
-                        <strong>Alasan Penolakan:</strong>
-                        <p>{{ $pengaduan->alasan_penolakan }}</p>
-                    </div>
-                @endif
+                                @elseif($r->status == 'Diproses')
+                                    Pengaduan sedang ditindaklanjuti.
 
-            </li>
-        @empty
-            <li class="timeline-empty">
-                Belum ada riwayat status.
-            </li>
-        @endforelse
+                                @elseif($r->status == 'Selesai')
+                                    Pengaduan telah selesai ditangani.
 
-    </ul>
+                                @elseif($r->status == 'Ditolak')
+                                    Maaf, pengaduan Anda ditolak.
+                                @endif
 
-</section>
+                            </div>
+
+                            @if($r->status == 'Ditolak' && $pengaduan->alasan_penolakan)
+                                <div class="alasan-box">
+                                    <strong>Alasan Penolakan:</strong>
+                                    <p>{{ $pengaduan->alasan_penolakan }}</p>
+                                </div>
+                            @endif
+
+                        </li>
+
+                    @empty
+
+                        <li class="timeline-empty">
+                            Belum ada riwayat status.
+                        </li>
+
+                    @endforelse
+
+                </ul>
+
+            </section>
 
         </main>
 

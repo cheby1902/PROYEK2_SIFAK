@@ -1,10 +1,11 @@
+
 document.addEventListener('DOMContentLoaded', function () {
 
     // =====================================
     // SIDEBAR TOGGLE
     // =====================================
 
-    const layout = document.querySelector('.sifak-layout');
+    const layout = document.getElementById('sifakLayout');
     const sidebar = document.getElementById('sidebar');
     const sidebarToggle = document.getElementById('sidebarToggle');
 
@@ -13,7 +14,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function toggleSidebar() {
-        if (!layout || !sidebar) return;
+        if (!layout || !sidebar || !sidebarToggle) return;
 
         if (isMobile()) {
             sidebar.classList.toggle('sidebar-open');
@@ -21,14 +22,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
             sidebarToggle.setAttribute(
                 'aria-expanded',
-                sidebar.classList.contains('sidebar-open')
+                sidebar.classList.contains('sidebar-open') ? 'true' : 'false'
             );
+
         } else {
             layout.classList.toggle('sidebar-collapsed');
 
             sidebarToggle.setAttribute(
                 'aria-expanded',
-                !layout.classList.contains('sidebar-collapsed')
+                layout.classList.contains('sidebar-collapsed') ? 'false' : 'true'
             );
         }
     }
@@ -57,15 +59,19 @@ document.addEventListener('DOMContentLoaded', function () {
         });
 
         window.addEventListener('resize', function () {
-            if (!isMobile()) {
+
+            if (isMobile()) {
+                layout.classList.remove('sidebar-collapsed');
+            } else {
                 sidebar.classList.remove('sidebar-open');
                 layout.classList.remove('mobile-sidebar-open');
-            } else {
-                layout.classList.remove('sidebar-collapsed');
+
+                sidebarToggle.setAttribute('aria-expanded', 'true');
             }
         });
 
         layout.addEventListener('click', function (event) {
+
             if (
                 isMobile() &&
                 layout.classList.contains('mobile-sidebar-open') &&
@@ -79,7 +85,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
     // =====================================
-    // FILTER STATUS ARSIP
+    // FILTER STATUS DASHBOARD
     // =====================================
 
     const filterWrapper = document.getElementById('filterWrapper');
@@ -88,44 +94,84 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const filterOptions = document.querySelectorAll('.filter-option');
 
-    const tableRows = document.querySelectorAll(
-        '#historyTableBody tr[data-status]'
-    );
+    const tableBody = document.querySelector('.history-table tbody');
 
-    const filterEmptyRow = document.getElementById('filterEmptyRow');
-    const filterEmptyMessage = document.getElementById(
-        'filterEmptyMessage'
+    const tableRows = document.querySelectorAll(
+        '.history-table tbody tr[data-status]'
     );
 
     const namaStatus = {
-    semua: 'Semua',
-    menunggu: 'Menunggu',
-    'melakukan pengecekan': 'Melakukan Pengecekan',
-    selesai: 'Selesai',
-    ditolak: 'Ditolak'
-};
+        semua: 'Semua',
+        menunggu: 'Menunggu',
+        'melakukan pengecekan': 'Melakukan Pengecekan',
+        diproses: 'Diproses'
+    };
 
-    // BUKA / TUTUP DROPDOWN
+    let filterEmptyRow = document.getElementById('filterEmptyRow');
+
+    // DROPDOWN FILTER
     function toggleFilterDropdown() {
         if (!filterDropdown || !filterBtn) return;
 
         const isOpen = filterDropdown.classList.toggle('show');
 
         filterBtn.classList.toggle('active', isOpen);
-        filterBtn.setAttribute('aria-expanded', isOpen);
+        filterBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        filterDropdown.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
     }
 
-    // TUTUP DROPDOWN
     function closeFilterDropdown() {
         if (!filterDropdown || !filterBtn) return;
 
         filterDropdown.classList.remove('show');
         filterBtn.classList.remove('active');
         filterBtn.setAttribute('aria-expanded', 'false');
+        filterDropdown.setAttribute('aria-hidden', 'true');
     }
 
-    // TERAPKAN FILTER
+    // PESAN KETIKA HASIL FILTER KOSONG
+    function showFilterEmptyMessage(status) {
 
+        if (!tableBody || tableRows.length === 0) return;
+
+        if (!filterEmptyRow) {
+
+            filterEmptyRow = document.createElement('tr');
+            filterEmptyRow.id = 'filterEmptyRow';
+
+            const cell = document.createElement('td');
+            cell.colSpan = 9;
+            cell.className = 'empty-data';
+
+            const icon = document.createElement('div');
+            icon.className = 'empty-icon';
+            icon.textContent = '📋';
+
+            const message = document.createElement('p');
+            message.id = 'filterEmptyMessage';
+
+            cell.appendChild(icon);
+            cell.appendChild(message);
+            filterEmptyRow.appendChild(cell);
+
+            tableBody.appendChild(filterEmptyRow);
+        }
+
+        const message = document.getElementById('filterEmptyMessage');
+
+        if (message) {
+
+            if (status === 'semua') {
+                message.textContent = 'Belum ada pengaduan.';
+            } else {
+                message.textContent =
+                    'Belum ada pengaduan dengan status ' +
+                    (namaStatus[status] || status) + '.';
+            }
+        }
+    }
+
+    // TERAPKAN FILTER STATUS
     function applyStatusFilter(status) {
 
         let visibleCount = 0;
@@ -146,48 +192,18 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
 
-// PESAN DATA KOSONG
-
-if (filterEmptyRow) {
-
-    // Jika memang belum ada data sama sekali,
-    // gunakan pesan kosong dari Blade saja.
-    if (tableRows.length === 0) {
-
-        filterEmptyRow.style.display = 'none';
-
-    } else {
-
-        const showEmpty = visibleCount === 0;
-
-        filterEmptyRow.style.display = showEmpty
-            ? 'table-row'
-            : 'none';
-
-        if (filterEmptyMessage) {
-
-            if (status === 'semua') {
-                filterEmptyMessage.textContent =
-                    'Belum ada riwayat pengaduan.';
-            } else {
-                const statusText =
-                    namaStatus[status] || status;
-
-                filterEmptyMessage.textContent =
-                    'Belum ada pengaduan dengan status ' +
-                    statusText + '.';
-            }
+        // Tampilkan pesan jika tidak ada hasil
+        if (visibleCount === 0 && tableRows.length > 0) {
+            showFilterEmptyMessage(status);
+        } else if (filterEmptyRow) {
+            filterEmptyRow.remove();
+            filterEmptyRow = null;
         }
-    }
-}
 
-
-        // UPDATE IKON CENTANG
-
+        // Update pilihan aktif
         filterOptions.forEach(function (option) {
 
-            const active =
-                option.dataset.filter === status;
+            const active = option.dataset.filter === status;
 
             option.classList.toggle('active', active);
 
@@ -199,7 +215,6 @@ if (filterEmptyRow) {
     }
 
     // EVENT FILTER
-
     if (filterBtn && filterDropdown) {
 
         filterBtn.addEventListener('click', function (event) {
@@ -211,15 +226,15 @@ if (filterEmptyRow) {
 
             option.addEventListener('click', function () {
 
-                const selectedStatus = option.dataset.filter;
+                const selectedStatus = (
+                    option.dataset.filter || 'semua'
+                ).trim().toLowerCase();
 
                 applyStatusFilter(selectedStatus);
 
                 closeFilterDropdown();
             });
         });
-
-        // KLIK DI LUAR DROPDOWN
 
         document.addEventListener('click', function (event) {
 
@@ -237,13 +252,22 @@ if (filterEmptyRow) {
 
 
     // =====================================
-    // PREVIEW FOTO
+    // PREVIEW FOTO PENGADUAN
     // =====================================
 
     const fotoButtons = document.querySelectorAll('.foto-btn');
     const fotoModal = document.getElementById('fotoModal');
     const previewFoto = document.getElementById('previewFoto');
     const fotoModalClose = document.getElementById('fotoModalClose');
+
+    function closeFotoModal() {
+
+        if (!fotoModal || !previewFoto) return;
+
+        fotoModal.classList.remove('modal-active');
+        fotoModal.setAttribute('aria-hidden', 'true');
+        previewFoto.src = '';
+    }
 
     fotoButtons.forEach(function (button) {
 
@@ -252,19 +276,14 @@ if (filterEmptyRow) {
             const foto = button.dataset.foto;
 
             if (foto && fotoModal && previewFoto) {
+
                 previewFoto.src = foto;
+
                 fotoModal.classList.add('modal-active');
+                fotoModal.setAttribute('aria-hidden', 'false');
             }
         });
     });
-
-    function closeFotoModal() {
-
-        if (fotoModal && previewFoto) {
-            fotoModal.classList.remove('modal-active');
-            previewFoto.src = '';
-        }
-    }
 
     if (fotoModalClose) {
         fotoModalClose.addEventListener('click', closeFotoModal);
@@ -329,138 +348,173 @@ if (filterEmptyRow) {
     });
 
 
-// =====================================
-// NOTIFIKASI MAHASISWA
-// =====================================
+    // =====================================
+    // NOTIFIKASI MAHASISWA
+    // =====================================
 
-const notificationWrapper = document.getElementById('notificationWrapper');
-const notificationBtn = document.getElementById('notificationBtn');
-const notificationDropdown = document.getElementById('notificationDropdown');
-const notificationCount = document.getElementById('notificationCount');
+    const notificationWrapper = document.getElementById('notificationWrapper');
+    const notificationBtn = document.getElementById('notificationBtn');
+    const notificationDropdown = document.getElementById('notificationDropdown');
+    const notificationCount = document.getElementById('notificationCount');
 
-if (notificationWrapper && notificationBtn && notificationDropdown) {
-
-    // Penyimpanan dibedakan berdasarkan akun mahasiswa
-    const userId = notificationWrapper.dataset.userId;
-    const storageKey = 'sifak_notifikasi_dibaca_' + userId;
-
-    const notificationItems = notificationDropdown.querySelectorAll(
-        '.notification-item'
-    );
-
-    // Ambil daftar notifikasi yang sudah dibaca
-    function getReadNotifications() {
-        try {
-            return JSON.parse(localStorage.getItem(storageKey)) || [];
-        } catch (error) {
-            return [];
-        }
-    }
-
-    // Simpan notifikasi yang sudah dibaca
-    function saveReadNotifications(readIds) {
-        localStorage.setItem(storageKey, JSON.stringify(readIds));
-    }
-
-    // Perbarui jumlah notifikasi
-    function updateNotificationCount() {
-        const remaining = notificationDropdown.querySelectorAll(
-            '.notification-item:not([hidden])'
-        ).length;
-
-        if (notificationCount) {
-            notificationCount.textContent = remaining;
-            notificationCount.style.display =
-                remaining > 0 ? 'flex' : 'none';
-        }
-
-        // Tampilkan pesan jika semua notifikasi sudah dibaca
-        let emptyMessage = notificationDropdown.querySelector(
-            '.notification-empty'
-        );
-
-        if (remaining === 0) {
-            if (!emptyMessage) {
-                emptyMessage = document.createElement('div');
-                emptyMessage.className = 'notification-empty';
-                emptyMessage.textContent = 'Tidak ada notifikasi baru.';
-                notificationDropdown.appendChild(emptyMessage);
-            }
-        } else if (emptyMessage) {
-            emptyMessage.remove();
-        }
-    }
-
-    // Sembunyikan notifikasi yang sudah pernah dibaca
-    const readIds = getReadNotifications();
-
-    notificationItems.forEach(function (item) {
-        const notificationId = item.dataset.notificationId;
-
-        if (readIds.includes(notificationId)) {
-            item.hidden = true;
-        }
-
-        // Ketika notifikasi diklik
-        item.addEventListener('click', function () {
-            const currentReadIds = getReadNotifications();
-
-            if (!currentReadIds.includes(notificationId)) {
-                currentReadIds.push(notificationId);
-                saveReadNotifications(currentReadIds);
-            }
-
-            item.hidden = true;
-            updateNotificationCount();
-        });
-    });
-
-    // Hitung jumlah awal
-    updateNotificationCount();
-
-    // Buka / tutup dropdown
-    function toggleNotification() {
-        const isOpen = notificationDropdown.classList.toggle('show');
-
-        notificationBtn.classList.toggle('active', isOpen);
-        notificationBtn.setAttribute('aria-expanded', isOpen);
-    }
-
+    // Fungsi dibuat di luar blok agar bisa dipanggil tombol Escape
     function closeNotification() {
+
+        if (!notificationDropdown || !notificationBtn) return;
+
         notificationDropdown.classList.remove('show');
         notificationBtn.classList.remove('active');
+
         notificationBtn.setAttribute('aria-expanded', 'false');
+        notificationDropdown.setAttribute('aria-hidden', 'true');
     }
 
-    notificationBtn.addEventListener('click', function (event) {
-        event.stopPropagation();
-        toggleNotification();
-    });
+    if (notificationWrapper && notificationBtn && notificationDropdown) {
 
-    // Tutup ketika klik di luar dropdown
-    document.addEventListener('click', function (event) {
-        if (!notificationWrapper.contains(event.target)) {
-            closeNotification();
+        const userId = notificationWrapper.dataset.userId;
+        const storageKey = 'sifak_notifikasi_dibaca_' + userId;
+
+        const notificationItems = notificationDropdown.querySelectorAll(
+            '.notification-item'
+        );
+
+        // AMBIL NOTIFIKASI YANG SUDAH DIBACA
+        function getReadNotifications() {
+
+            try {
+                return JSON.parse(localStorage.getItem(storageKey)) || [];
+            } catch (error) {
+                return [];
+            }
         }
-    });
-}
+
+        // SIMPAN NOTIFIKASI YANG SUDAH DIBACA
+        function saveReadNotifications(readIds) {
+
+            try {
+                localStorage.setItem(
+                    storageKey,
+                    JSON.stringify(readIds)
+                );
+            } catch (error) {
+                console.warn('Gagal menyimpan status notifikasi:', error);
+            }
+        }
+
+        // UPDATE JUMLAH NOTIFIKASI
+        function updateNotificationCount() {
+
+            const remaining = notificationDropdown.querySelectorAll(
+                '.notification-item:not([hidden])'
+            ).length;
+
+            if (notificationCount) {
+
+                notificationCount.textContent = remaining;
+
+                notificationCount.style.display =
+                    remaining > 0 ? 'flex' : 'none';
+            }
+
+            let emptyMessage = notificationDropdown.querySelector(
+                '.notification-empty'
+            );
+
+            if (remaining === 0) {
+
+                if (!emptyMessage) {
+
+                    emptyMessage = document.createElement('div');
+                    emptyMessage.className = 'notification-empty';
+                    emptyMessage.textContent = 'Tidak ada notifikasi baru.';
+
+                    notificationDropdown.appendChild(emptyMessage);
+                }
+
+            } else if (emptyMessage) {
+                emptyMessage.remove();
+            }
+        }
+
+        // SEMBUNYIKAN NOTIFIKASI YANG SUDAH DIBACA
+        const readIds = getReadNotifications();
+
+        notificationItems.forEach(function (item) {
+
+            const notificationId = item.dataset.notificationId;
+
+            if (readIds.includes(notificationId)) {
+                item.hidden = true;
+            }
+
+            item.addEventListener('click', function () {
+
+                const currentReadIds = getReadNotifications();
+
+                if (!currentReadIds.includes(notificationId)) {
+
+                    currentReadIds.push(notificationId);
+
+                    saveReadNotifications(currentReadIds);
+                }
+
+                item.hidden = true;
+
+                updateNotificationCount();
+            });
+        });
+
+        updateNotificationCount();
+
+        // BUKA / TUTUP NOTIFIKASI
+        function toggleNotification() {
+
+            const isOpen = notificationDropdown.classList.toggle('show');
+
+            notificationBtn.classList.toggle('active', isOpen);
+
+            notificationBtn.setAttribute(
+                'aria-expanded',
+                isOpen ? 'true' : 'false'
+            );
+
+            notificationDropdown.setAttribute(
+                'aria-hidden',
+                isOpen ? 'false' : 'true'
+            );
+        }
+
+        notificationBtn.addEventListener('click', function (event) {
+            event.stopPropagation();
+            toggleNotification();
+        });
+
+        // TUTUP JIKA KLIK DI LUAR
+        document.addEventListener('click', function (event) {
+
+            if (!notificationWrapper.contains(event.target)) {
+                closeNotification();
+            }
+        });
+    }
+
 
     // =====================================
     // ESCAPE KEY
     // =====================================
 
-   document.addEventListener('keydown', function (event) {
+    document.addEventListener('keydown', function (event) {
 
-    if (event.key === 'Escape') {
+        if (event.key === 'Escape') {
 
-        closeFilterDropdown();
-        closeFotoModal();
-        closeNotification();
+            closeFilterDropdown();
+            closeFotoModal();
+            closeNotification();
 
-        if (isMobile()) {
-            closeSidebarMobile();
+            if (isMobile()) {
+                closeSidebarMobile();
+            }
         }
-    }
-});
+    });
 
 });

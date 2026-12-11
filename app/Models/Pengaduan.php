@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use App\Models\Lokasi;
 
 class Pengaduan extends Model
 {
@@ -43,18 +44,19 @@ class Pengaduan extends Model
         return $this->belongsTo(Fasilitas::class, 'id_fasilitas', 'id_fasilitas');
     }
 
-   public function lokasi(): BelongsTo
-{
-    return $this->belongsTo(
-        Lokasi::class,
-        'id_lokasi',
-        'id_lokasi'
-    );
-}
+    // Relasi ke ruangan yang dipilih pada pengaduan
+    public function lokasi(): BelongsTo
+    {
+        return $this->belongsTo(Lokasi::class, 'id_lokasi', 'id_lokasi');
+    }
 
     public function riwayatStatus(): HasMany
     {
-        return $this->hasMany(RiwayatStatus::class, 'id_pengaduan', 'id_pengaduan');
+        return $this->hasMany(
+            RiwayatStatus::class,
+            'id_pengaduan',
+            'id_pengaduan'
+        );
     }
 
     public static function labelStatus(string $status): string

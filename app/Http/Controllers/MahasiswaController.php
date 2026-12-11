@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use App\Models\Pengaduan;
 use App\Models\Fasilitas;
 use App\Models\RiwayatStatus;
@@ -11,144 +13,264 @@ use App\Models\Lokasi;
 
 class MahasiswaController extends Controller
 {
+    /**
+     * Mengambil notifikasi perubahan status
+     * khusus pengaduan milik mahasiswa yang login.
+     */
+    private function getNotifikasi($user)
+    {
+        return RiwayatStatus::with([
+            'pengaduan.fasilitas',
+            'pengaduan.lokasi.induk',
+            'user'
+        ])
+            ->whereHas('pengaduan', function ($query) use ($user) {
+                $query->where('id_user', $user->id_user);
+            })
+            // Riwayat yang dibuat oleh pengguna selain mahasiswa
+            ->where('id_user', '!=', $user->id_user)
+            ->orderByDesc('tanggal_perubahan')
+            ->orderByDesc('id_riwayat')
+            ->take(10)
+            ->get();
+    }
+
+    /**
+     * DASHBOARD MAHASISWA
+     */
     public function dashboard()
-{
-    $user = Auth::user();
+    {
+        $user = Auth::user();
 
-    // Pengaduan yang belum selesai dan belum ditolak
-    $pengaduan = Pengaduan::with('fasilitas')
-        ->where('id_user', $user->id_user)
-        ->whereNotIn('status', ['Selesai', 'Ditolak'])
-        ->orderByDesc('id_pengaduan')
-        ->get();
+        // Mengambil semua pengaduan milik mahasiswa
+        $pengaduan = Pengaduan::with([
+            'fasilitas',
+            'lokasi.induk'
+        ])
+            ->where('id_user', $user->id_user)
+            ->orderByDesc('id_pengaduan')
+            ->get();
 
-    // Menghitung seluruh pengaduan
-    $totalPengaduan = Pengaduan::where('id_user', $user->id_user)
-        ->count();
+        // Total seluruh pengaduan
+        $totalPengaduan = Pengaduan::where(
+            'id_user',
+            $user->id_user
+        )->count();
 
-    // Mengambil perubahan status dari admin
-    $notifikasi = RiwayatStatus::with(['pengaduan', 'user'])
-        ->whereHas('pengaduan', function ($query) use ($user) {
-            $query->where('id_user', $user->id_user);
-        })
-        ->where('id_user', '!=', $user->id_user)
-        ->orderByDesc('tanggal_perubahan')
-        ->get();
+        // Jumlah pengaduan berdasarkan status
+        $dataStatus = Pengaduan::where('id_user', $user->id_user)
+            ->selectRaw('status, COUNT(*) as total')
+            ->groupBy('status')
+            ->pluck('total', 'status');
 
-    return view('dashboard.mahasiswa', compact(
-        'user',
-        'pengaduan',
-        'totalPengaduan',
-        'notifikasi'
-    ));
-}
+        // Nilai default untuk menghindari Undefined array key
+        $jumlahStatus = [
+            'Menunggu' => $dataStatus->get('Menunggu', 0),
+            'Melakukan Pengecekan' => $dataStatus->get('Melakukan Pengecekan', 0),
+            'Diproses' => $dataStatus->get('Diproses', 0),
+            'Selesai' => $dataStatus->get('Selesai', 0),
+            'Ditolak' => $dataStatus->get('Ditolak', 0),
+        ];
+
+        // Notifikasi perubahan status
+        $notifikasi = $this->getNotifikasi($user);
+
+        return view('dashboard.mahasiswa', compact(
+            'user',
+            'pengaduan',
+            'totalPengaduan',
+            'jumlahStatus',
+            'notifikasi'
+        ));
+    }
+
+    /**
+     * DETAIL PENGADUAN
+     */
     public function show($id)
-{
-    $pengaduan = Pengaduan::with(['fasilitas', 'riwayatStatus'])
-        ->where('id_pengaduan', $id)
-        ->where('id_user', Auth::user()->id_user)
-        ->firstOrFail();
+    {
+        $user = Auth::user();
 
-    $pengaduan->riwayatStatus = $pengaduan->riwayatStatus
-        ->sortBy('tanggal_perubahan');
+        $pengaduan = Pengaduan::with([
+            'fasilitas',
+            'lokasi.induk',
+            'riwayatStatus'
+        ])
+            ->where('id_pengaduan', $id)
+            ->where('id_user', $user->id_user)
+            ->firstOrFail();
 
-    return view('PengaduanMahasiswa.DetailPengaduan', compact('pengaduan'));
-}
+        // Urutkan riwayat dari yang paling lama
+        $pengaduan->riwayatStatus = $pengaduan->riwayatStatus
+            ->sortBy('tanggal_perubahan');
 
-        public function destroy($id)
+        $notifikasi = $this->getNotifikasi($user);
+
+        return view(
+            'PengaduanMahasiswa.DetailPengaduan',
+            compact(
+                'pengaduan',
+                'notifikasi'
+            )
+        );
+    }
+
+    /**
+     * HAPUS PENGADUAN
+     */
+    public function destroy($id)
     {
         $data = Pengaduan::where('id_pengaduan', $id)
             ->where('id_user', Auth::user()->id_user)
             ->firstOrFail();
 
-        $data->delete();
+        DB::transaction(function () use ($data) {
+            // Hapus riwayat status terlebih dahulu
+            $data->riwayatStatus()->delete();
 
-        return redirect()->route('mahasiswa.dashboard')
+            // Hapus data pengaduan
+            $data->delete();
+        });
+
+        // Hapus foto jika ada
+        if ($data->foto) {
+            Storage::disk('public')->delete($data->foto);
+        }
+
+        return redirect()
+            ->route('mahasiswa.dashboard')
             ->with('success', 'Pengaduan berhasil dihapus.');
     }
 
-public function create()
-{
-    $fasilitas = Fasilitas::all();
+    /**
+     * HALAMAN BUAT PENGADUAN
+     */
+    public function create()
+    {
+        $user = Auth::user();
 
-    $gedung = Lokasi::gedung()
-        ->with('ruangan')
-        ->get();
+        // Mengambil seluruh fasilitas
+        $fasilitas = Fasilitas::all();
 
-    $daftarRuangan = $gedung->mapWithKeys(fn($g) => [
-        $g->nama_lokasi => $g->ruangan->map(fn($r) => [
-            'id' => $r->id_lokasi,
-            'nama' => $r->nama_lokasi,
-        ])->values(),
-    ]);
+        // Mengambil gedung beserta ruangannya
+        $gedung = Lokasi::gedung()
+            ->with('ruangan')
+            ->get();
 
-    return view(
-        'PengaduanMahasiswa.BuatPengaduan',
-        compact('fasilitas', 'gedung', 'daftarRuangan')
-    );
-}
-    
-public function store(Request $request)
-{
-    $data = $request->validate([
-        'id_fasilitas' => 'required|exists:fasilitas,id_fasilitas',
-        'id_lokasi' => [
-            'required',
-            'exists:lokasi,id_lokasi',
-            function ($attribute, $value, $fail) {
-                $lokasi = Lokasi::find($value);
+        // Menyusun daftar ruangan berdasarkan gedung
+        $daftarRuangan = $gedung->mapWithKeys(function ($g) {
+            return [
+                $g->nama_lokasi => $g->ruangan->map(function ($r) {
+                    return [
+                        'id' => $r->id_lokasi,
+                        'nama' => $r->nama_lokasi,
+                    ];
+                })->values(),
+            ];
+        });
 
-                if (!$lokasi || $lokasi->tipe !== 'ruangan') {
-                    $fail('Silakan pilih ruangan yang valid.');
-                }
-            },
-        ],
-        'lokasi' => 'required|string|max:150',
-        'tanggal_pengaduan' => 'required|date',
-        'deskripsi' => 'required|string',
-        'foto' => 'required|image|mimes:jpg,jpeg,png|max:2048',
-    ]);
+        $notifikasi = $this->getNotifikasi($user);
 
-    $foto = $request->file('foto')->store('pengaduan', 'public');
+        return view(
+            'PengaduanMahasiswa.BuatPengaduan',
+            compact(
+                'fasilitas',
+                'gedung',
+                'daftarRuangan',
+                'user',
+                'notifikasi'
+            )
+        );
+    }
 
-    $pengaduan = Pengaduan::create([
-        'id_user' => Auth::user()->id_user,
-        'id_fasilitas' => $data['id_fasilitas'],
-        'id_lokasi' => $data['id_lokasi'],
-        'lokasi' => $data['lokasi'],
-        'tanggal_pengaduan' => $data['tanggal_pengaduan'],
-        'deskripsi' => $data['deskripsi'],
-        'foto' => $foto,
-        'status' => 'Menunggu',
-        'alasan_penolakan' => null,
-    ]);
+    /**
+     * SIMPAN PENGADUAN
+     */
+    public function store(Request $request)
+    {
+        $data = $request->validate([
+            'id_fasilitas' => [
+                'required',
+                'exists:fasilitas,id_fasilitas'
+            ],
 
-    RiwayatStatus::create([
-        'id_pengaduan' => $pengaduan->id_pengaduan,
-        'id_user' => Auth::user()->id_user,
-        'status' => 'Menunggu',
-        'keterangan' => 'Pengaduan berhasil dibuat dan menunggu proses.',
-        'tanggal_perubahan' => now(),
-    ]);
+            'id_lokasi' => [
+                'required',
+                'exists:lokasi,id_lokasi',
 
-    return redirect()->route('mahasiswa.dashboard')
-        ->with('success', 'Pengaduan berhasil dibuat.');
-}
+                function ($attribute, $value, $fail) {
+                    $lokasi = Lokasi::find($value);
 
+                    if (!$lokasi || $lokasi->tipe !== 'ruangan') {
+                        $fail('Silakan pilih ruangan yang valid.');
+                    }
+                },
+            ],
 
+            'lokasi' => 'required|string|max:150',
+            'tanggal_pengaduan' => 'required|date',
+            'deskripsi' => 'required|string',
+            'foto' => 'required|image|mimes:jpg,jpeg,png|max:2048',
+        ]);
+
+        // Simpan foto pengaduan
+        $foto = $request->file('foto')
+            ->store('pengaduan', 'public');
+
+        DB::transaction(function () use ($data, $foto) {
+            // Simpan pengaduan
+            $pengaduan = Pengaduan::create([
+                'id_user' => Auth::user()->id_user,
+                'id_fasilitas' => $data['id_fasilitas'],
+                'id_lokasi' => $data['id_lokasi'],
+                'lokasi' => $data['lokasi'],
+                'tanggal_pengaduan' => $data['tanggal_pengaduan'],
+                'deskripsi' => $data['deskripsi'],
+                'foto' => $foto,
+                'status' => 'Menunggu',
+                'alasan_penolakan' => null,
+            ]);
+
+            // Simpan riwayat status awal
+            RiwayatStatus::create([
+                'id_pengaduan' => $pengaduan->id_pengaduan,
+                'id_user' => Auth::user()->id_user,
+                'status' => 'Menunggu',
+                'keterangan' => 'Pengaduan berhasil dibuat dan menunggu proses.',
+                'tanggal_perubahan' => now(),
+            ]);
+        });
+
+        return redirect()
+            ->route('mahasiswa.dashboard')
+            ->with('success', 'Pengaduan berhasil dibuat.');
+    }
+
+    /**
+     * ARSIP PENGADUAN
+     */
     public function arsip()
-{
-    $user = Auth::user();
+    {
+        $user = Auth::user();
 
-    $pengaduan = Pengaduan::with('fasilitas')
-        ->where('id_user', $user->id_user)
-        ->whereIn('status', ['Selesai', 'Ditolak'])
-        ->orderByDesc('id_pengaduan')
-        ->get();
+        $pengaduan = Pengaduan::with([
+            'fasilitas',
+            'lokasi.induk'
+        ])
+            ->where('id_user', $user->id_user)
+            ->whereIn('status', ['Selesai', 'Ditolak'])
+            ->orderByDesc('id_pengaduan')
+            ->get();
 
-    return view('PengaduanMahasiswa.ArsipPengaduan', compact(
-        'user',
-        'pengaduan'
-    ));
-}
+        $notifikasi = $this->getNotifikasi($user);
+
+        return view(
+            'PengaduanMahasiswa.ArsipPengaduan',
+            compact(
+                'user',
+                'pengaduan',
+                'notifikasi'
+            )
+        );
+    }
 }

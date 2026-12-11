@@ -477,4 +477,121 @@ applyStatusFilter('semua');
 
     });
 
+
+    // =====================================
+    // NOTIFIKASI MAHASISWA
+    // =====================================
+
+    const notificationWrapper = document.getElementById('notificationWrapper');
+    const notificationBtn = document.getElementById('notificationBtn');
+    const notificationDropdown = document.getElementById('notificationDropdown');
+    const notificationCount = document.getElementById('notificationCount');
+
+    if (notificationWrapper && notificationBtn && notificationDropdown) {
+
+        const userId = notificationWrapper.dataset.userId;
+        const storageKey = 'sifak_notifikasi_dibaca_' + userId;
+
+        function getReadNotifications() {
+            try {
+                return JSON.parse(localStorage.getItem(storageKey)) || [];
+            } catch (error) {
+                return [];
+            }
+        }
+
+        function updateNotificationCount() {
+            const items = notificationDropdown.querySelectorAll(
+                '.notification-item:not([hidden])'
+            );
+
+            const remaining = items.length;
+
+            if (notificationCount) {
+                notificationCount.textContent = remaining;
+                notificationCount.style.display =
+                    remaining > 0 ? 'flex' : 'none';
+            }
+
+            let emptyMessage = notificationDropdown.querySelector(
+                '.notification-empty'
+            );
+
+            if (remaining === 0 && !emptyMessage) {
+                emptyMessage = document.createElement('div');
+                emptyMessage.className = 'notification-empty';
+                emptyMessage.textContent = 'Tidak ada notifikasi baru.';
+                notificationDropdown.appendChild(emptyMessage);
+            } else if (remaining > 0 && emptyMessage) {
+                emptyMessage.remove();
+            }
+        }
+
+        // Sembunyikan notifikasi yang sudah dibaca
+        const readIds = getReadNotifications();
+
+        const notificationItems = notificationDropdown.querySelectorAll(
+            '.notification-item'
+        );
+
+        notificationItems.forEach(function (item) {
+            const id = item.dataset.notificationId;
+
+            if (readIds.includes(id)) {
+                item.hidden = true;
+            }
+
+            item.addEventListener('click', function () {
+                const currentReadIds = getReadNotifications();
+
+                if (!currentReadIds.includes(id)) {
+                    currentReadIds.push(id);
+
+                    localStorage.setItem(
+                        storageKey,
+                        JSON.stringify(currentReadIds)
+                    );
+                }
+
+                item.hidden = true;
+                updateNotificationCount();
+            });
+        });
+
+        updateNotificationCount();
+
+        // Buka dan tutup dropdown
+        function toggleNotification() {
+            const isOpen = notificationDropdown.classList.toggle('show');
+
+            notificationBtn.classList.toggle('active', isOpen);
+            notificationBtn.setAttribute('aria-expanded', isOpen);
+        }
+
+        function closeNotification() {
+            notificationDropdown.classList.remove('show');
+            notificationBtn.classList.remove('active');
+            notificationBtn.setAttribute('aria-expanded', 'false');
+        }
+
+        notificationBtn.addEventListener('click', function (event) {
+            event.stopPropagation();
+            toggleNotification();
+        });
+
+        document.addEventListener('click', function (event) {
+            if (!notificationWrapper.contains(event.target)) {
+                closeNotification();
+            }
+        });
+
+        // Tutup dengan tombol Escape
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                closeNotification();
+            }
+        });
+    }
+
+
 });

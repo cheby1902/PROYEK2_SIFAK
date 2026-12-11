@@ -410,32 +410,152 @@ input {
     cursor: pointer;
 }
 
-/* =========================================
-   TOTAL PENGADUAN
-========================================= */
-.total-card {
-    width: 320px;
-    max-width: 100%;
-    min-height: 135px;
-    background-color: #ffffff;
-    border-left: 5px solid #172b4d;
-    border-radius: 12px;
-    padding: 28px 30px;
-    margin-bottom: 45px;
-    box-shadow: 0 4px 15px rgba(23, 43, 77, 0.06);
+
+
+/* =====================================
+   KARTU STATISTIK DASHBOARD MAHASISWA
+===================================== */
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
 }
 
-.card-label {
-    color: #7b828c;
+.stat-card {
+    min-width: 0;
+    min-height: 95px;
+    padding: 12px 16px;
+    background: #ffffff;
+    border-left: 4px solid #172b4d;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(23, 43, 77, 0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(23, 43, 77, 0.10);
+}
+
+.stat-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    color: #737d8b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.stat-card-top i {
     font-size: 17px;
-    margin-bottom: 18px;
-}
-
-.card-number {
-    font-size: 38px;
-    font-weight: bold;
     color: #172b4d;
 }
+
+.stat-number {
+    color: #172b4d;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.stat-description {
+    margin-top: 3px;
+    color: #9299a3;
+    font-size: 10px;
+}
+
+/* WARNA SETIAP STATUS */
+
+.stat-total {
+    border-left-color: #172b4d;
+}
+
+.stat-menunggu {
+    border-left-color: #e9a323;
+}
+
+.stat-menunggu .stat-card-top i {
+    color: #e9a323;
+}
+
+.stat-pengecekan {
+    border-left-color: #4386d8;
+}
+
+.stat-pengecekan .stat-card-top i {
+    color: #4386d8;
+}
+
+.stat-diproses {
+    border-left-color: #8b65c5;
+}
+
+.stat-diproses .stat-card-top i {
+    color: #8b65c5;
+}
+
+.stat-selesai {
+    border-left-color: #28a66a;
+}
+
+.stat-selesai .stat-card-top i {
+    color: #28a66a;
+}
+
+.stat-ditolak {
+    border-left-color: #df5555;
+}
+
+.stat-ditolak .stat-card-top i {
+    color: #df5555;
+}
+
+/* RESPONSIVE TABLET */
+@media (max-width: 1000px) {
+    .dashboard-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+}
+
+/* RESPONSIVE HP */
+@media (max-width: 480px) {
+    .dashboard-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 24px;
+    }
+
+    .stat-card {
+        min-height: 88px;
+        padding: 11px 12px;
+    }
+
+    .stat-label {
+        font-size: 11px;
+    }
+
+    .stat-card-top i {
+        font-size: 15px;
+    }
+
+    .stat-number {
+        font-size: 22px;
+    }
+
+    .stat-description {
+        font-size: 9px;
+    }
+}
+
+
 
 /* =========================================
    RIWAYAT PENGADUAN
