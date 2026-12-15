@@ -33,14 +33,30 @@ class AuthController extends Controller
 
         // Jika email tidak ditemukan
         if (!$user) {
+
+            // Mengecek apakah password cocok dengan akun lain
+            $passwordExists = User::get()->contains(function ($item) use ($request) {
+                return Hash::check($request->password, $item->password);
+            });
+
+            // Jika email salah tetapi password benar
+            if ($passwordExists) {
+                return back()
+                    ->withErrors([
+                        'email' => 'Email yang Anda masukkan salah.'
+                    ])
+                    ->onlyInput('email');
+            }
+
+            // Jika email dan password sama-sama salah
             return back()
                 ->withErrors([
-                    'email' => 'Email yang Anda masukkan salah.'
+                    'email' => 'Email dan password yang Anda masukkan salah.'
                 ])
                 ->onlyInput('email');
         }
 
-        // Jika password salah
+        // Jika email benar tetapi password salah
         if (!Hash::check($request->password, $user->password)) {
             return back()
                 ->withErrors([
@@ -68,6 +84,7 @@ class AuthController extends Controller
 
             default:
                 Auth::logout();
+
                 $request->session()->invalidate();
                 $request->session()->regenerateToken();
 
