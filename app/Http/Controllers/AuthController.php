@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
@@ -16,7 +18,8 @@ class AuthController extends Controller
     // Memproses login
     public function login(Request $request)
     {
-        $credentials = $request->validate([
+        // Validasi input
+        $request->validate([
             'email' => ['required', 'email'],
             'password' => ['required'],
         ], [
@@ -25,40 +28,54 @@ class AuthController extends Controller
             'password.required' => 'Password wajib diisi.',
         ]);
 
-        if (Auth::attempt($credentials)) {
+        // Mencari email di database
+        $user = User::where('email', $request->email)->first();
 
-            $request->session()->regenerate();
-
-            $user = Auth::user();
-
-            // Redirect berdasarkan role
-            switch ($user->role) {
-                case 'mahasiswa':
-                    return redirect('/mahasiswa/dashboard');
-
-                case 'sarpras':
-                    return redirect('/sarpras/dashboard');
-
-                case 'akademik':
-                    return redirect('/akademik/dashboard');
-
-                default:
-                    Auth::logout();
-                    $request->session()->invalidate();
-                    $request->session()->regenerateToken();
-
-                    return redirect('/login')
-                        ->withErrors([
-                            'email' => 'Role akun tidak dikenali.'
-                        ]);
-            }
+        // Jika email tidak ditemukan
+        if (!$user) {
+            return back()
+                ->withErrors([
+                    'email' => 'Email yang Anda masukkan salah.'
+                ])
+                ->onlyInput('email');
         }
 
-        return back()
-            ->withErrors([
-                'email' => 'Email atau password yang kamu masukkan salah.'
-            ])
-            ->onlyInput('email');
+        // Jika password salah
+        if (!Hash::check($request->password, $user->password)) {
+            return back()
+                ->withErrors([
+                    'password' => 'Password yang Anda masukkan salah.'
+                ])
+                ->onlyInput('email');
+        }
+
+        // Jika email dan password benar
+        Auth::login($user);
+
+        // Regenerasi session
+        $request->session()->regenerate();
+
+        // Redirect berdasarkan role
+        switch ($user->role) {
+            case 'mahasiswa':
+                return redirect('/mahasiswa/dashboard');
+
+            case 'sarpras':
+                return redirect('/sarpras/dashboard');
+
+            case 'akademik':
+                return redirect('/akademik/dashboard');
+
+            default:
+                Auth::logout();
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
+
+                return redirect('/login')
+                    ->withErrors([
+                        'email' => 'Role akun tidak dikenali.'
+                    ]);
+        }
     }
 
     // Proses logout
