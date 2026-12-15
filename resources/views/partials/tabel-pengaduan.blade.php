@@ -6,8 +6,8 @@
             <th>Nama</th>
             <th>NIM</th>
             <th>Email</th>
-            <th>Fasilitas</th>
-            <th class="col-lokasi">Lokasi</th>
+            <th>Fasilitas</th><th class="col-lokasi">Gedung</th>
+            <th>Ruangan</th>
             <th>Tanggal</th>
             <th class="col-deskripsi">Deskripsi</th>
             <th>Foto</th>
@@ -23,7 +23,14 @@
             <td>{{ $p->user?->mahasiswa?->npm ?? '-' }}</td>
             <td>{{ $p->user?->email ?? '-' }}</td>
             <td>{{ $p->fasilitas?->nama_fasilitas ?? '-' }}</td>
-            <td class="col-lokasi">{{ $p->lokasi }}</td>
+                        @php
+                // Pecah "Gedung - Ruangan" (sama dengan halaman mahasiswa)
+                $bagianLokasi = explode(' - ', $p->lokasi ?? '', 3);
+                $gedung = trim($bagianLokasi[0] ?? '');
+                $ruangan = trim($bagianLokasi[1] ?? '');
+            @endphp
+            <td class="col-lokasi">{{ $gedung !== '' ? $gedung : '-' }}</td>
+            <td>{{ $ruangan !== '' ? $ruangan : '-' }}</td>
             <td>{{ $p->tanggal_pengaduan->translatedFormat('d M Y') }}</td>
             <td class="col-deskripsi">
                 <div class="deskripsi-clamp" title="{{ $p->deskripsi }}">{{ $p->deskripsi }}</div>
@@ -50,7 +57,7 @@
         </tr>
     @empty
         <tr>
-            <td colspan="11" class="empty">
+            <td colspan="12" class="empty">
                 <div class="empty-icon">📋</div>
                 <p>{{ $emptyText ?? 'Belum ada pengaduan.' }}</p>
             </td>
@@ -59,7 +66,7 @@
 
         {{-- Muncul kalau filter tidak menemukan data --}}
         <tr id="filterEmptyRow" style="display: none;">
-            <td colspan="11" class="empty">
+            <td colspan="12" class="empty">
                 <div class="empty-icon">📋</div>
                 <p id="filterEmptyMessage">Belum ada pengaduan dengan status tersebut.</p>
             </td>

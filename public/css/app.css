@@ -474,41 +474,41 @@ td.col-deskripsi {
 
 
 /* =========================================
-   BADGE STATUS
+   BADGE STATUS (sama dengan mahasiswa)
 ========================================= */
 .badge {
     display: inline-block;
-    padding: 6px 11px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 700;
+    padding: 9px 14px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
     white-space: nowrap;
 }
 
 .badge-menunggu {
-    background-color: #e5e7eb;
-    color: #374151;
+    background-color: #fff0d8;
+    color: #a56600;
 }
 
 .badge-melakukan-pengecekan,
 .badge-melakukan_pengecekan {
-    background-color: #fef3c7;
-    color: #92400e;
+    background-color: #fff3cd;
+    color: #c5304d;
 }
 
 .badge-diproses {
-    background-color: #dbeafe;
-    color: #1d4ed8;
+    background-color: #e0edff;
+    color: #2563b9;
 }
 
 .badge-selesai {
-    background-color: #d1fae5;
-    color: #047857;
+    background-color: #e1f5e8;
+    color: #237541;
 }
 
 .badge-ditolak {
-    background-color: #fee2e2;
-    color: #b91c1c;
+    background-color: #fde5e7;
+    color: #b42332;
 }
 
 
@@ -911,4 +911,99 @@ tbody tr.filter-hidden { display: none; }
 
 .lihat-semua a:hover i {
     transform: translateX(3px);
+}
+
+/* =====================================
+   KARTU STATISTIK (sama dengan dashboard mahasiswa)
+===================================== */
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+}
+.stat-card {
+    min-width: 0;
+    min-height: 95px;
+    padding: 12px 16px;
+    background: #ffffff;
+    border-left: 4px solid #172b4d;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(23, 43, 77, 0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(23, 43, 77, 0.10);
+}
+.stat-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 5px;
+}
+.stat-label { color: #737d8b; font-size: 12px; font-weight: 600; }
+.stat-card-top i { font-size: 17px; color: #172b4d; }
+.stat-number { color: #172b4d; font-size: 24px; font-weight: 700; line-height: 1.2; }
+.stat-description { margin-top: 3px; color: #9299a3; font-size: 10px; }
+
+.stat-total { border-left-color: #172b4d; }
+.stat-menunggu { border-left-color: #e9a323; }
+.stat-menunggu .stat-card-top i { color: #e9a323; }
+.stat-pengecekan { border-left-color: #4386d8; }
+.stat-pengecekan .stat-card-top i { color: #4386d8; }
+.stat-diproses { border-left-color: #8b65c5; }
+.stat-diproses .stat-card-top i { color: #8b65c5; }
+.stat-selesai { border-left-color: #28a66a; }
+.stat-selesai .stat-card-top i { color: #28a66a; }
+.stat-ditolak { border-left-color: #df5555; }
+.stat-ditolak .stat-card-top i { color: #df5555; }
+
+@media (max-width: 1000px) {
+    .dashboard-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+}
+
+/* =====================================
+   RIWAYAT STATUS (sama dengan detail mahasiswa)
+===================================== */
+.riwayat-status {
+    max-width: 360px;
+    margin-top: 35px;
+    padding-top: 20px;
+    border-top: 1px solid #e3e7ee;
+}
+.riwayat-judul {
+    margin-bottom: 18px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #172b4d;
+}
+.riwayat-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+.riwayat-titik {
+    width: 13px;
+    height: 13px;
+    min-width: 13px;
+    margin-top: 10px;
+    border-radius: 50%;
+    background-color: #f97316;
+}
+.riwayat-tanggal {
+    margin-top: 8px;
+    font-size: 15px;
+    color: #5e6673;
+}
+.riwayat-keterangan {
+    margin-top: 5px;
+    font-size: 13px;
+    color: #7a828e;
+}
+.riwayat-kosong {
+    font-size: 14px;
+    color: #89919c;
 }
