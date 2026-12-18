@@ -43,7 +43,7 @@ class AuthController extends Controller
             if ($passwordExists) {
                 return back()
                     ->withErrors([
-                        'email' => 'Email yang Anda masukkan salah.'
+                        'email' => 'Email atau password yang Anda masukkan salah.'
                     ])
                     ->onlyInput('email');
             }
@@ -51,7 +51,7 @@ class AuthController extends Controller
             // Jika email dan password sama-sama salah
             return back()
                 ->withErrors([
-                    'email' => 'Email dan password yang Anda masukkan salah.'
+                    'email' => 'Akun tidak terdaftar.'
                 ])
                 ->onlyInput('email');
         }
@@ -60,7 +60,7 @@ class AuthController extends Controller
         if (!Hash::check($request->password, $user->password)) {
             return back()
                 ->withErrors([
-                    'password' => 'Password yang Anda masukkan salah.'
+                    'password' => 'Email atau password yang Anda masukkan salah.'
                 ])
                 ->onlyInput('email');
         }
