@@ -4,7 +4,10 @@
    File: arsip.css
 ========================================= */
 
-/* RESET */
+/* =========================
+   RESET
+========================= */
+
 * {
     margin: 0;
     padding: 0;
@@ -22,33 +25,40 @@ input {
     font-family: inherit;
 }
 
-/* =========================================
+/* =========================
    LAYOUT UTAMA
-========================================= */
+========================= */
 
 .sifak-layout {
-    display: flex;
-    min-height: 100vh;
+    position: relative;
     width: 100%;
+    min-height: 100vh;
+    overflow-x: clip;
 }
 
-/* =========================================
+/* =========================
    SIDEBAR
-========================================= */
+========================= */
 
 .sidebar {
     width: 238px;
     min-width: 230px;
     flex: 0 0 230px;
+
     background: #192f50;
     color: white;
+
     min-height: 100vh;
+
     position: fixed;
     top: 0;
     left: 0;
+
     z-index: 100;
+
     display: flex;
     flex-direction: column;
+
     overflow: hidden;
 
     transition:
@@ -62,6 +72,7 @@ input {
     display: flex;
     align-items: center;
     justify-content: center;
+
     margin-bottom: 10px;
     padding-left: 0;
 }
@@ -84,12 +95,17 @@ input {
     display: flex;
     align-items: center;
     gap: 13px;
+
     padding: 17px 15px;
     margin-bottom: 10px;
+
     border-radius: 12px;
+
     text-decoration: none;
     color: #ffffff;
+
     font-size: 15px;
+
     transition: all 0.25s ease;
 }
 
@@ -105,16 +121,18 @@ input {
 
 .menu-icon {
     font-size: 20px;
+    min-width: 20px;
 }
 
-/* Mengatur posisi logo SIFAK */
+/* POSISI LOGO */
+
 .sidebar .logo-image {
     transform: translateY(20px);
 }
 
-/* =========================================
+/* =========================
    MAIN AREA
-========================================= */
+========================= */
 
 .main-area {
     flex: 1;
@@ -123,18 +141,20 @@ input {
     transition: margin-left 0.3s ease;
 }
 
-/* =========================================
-   SIDEBAR COLLAPSE - DESKTOP
-   SIDEBAR HILANG SEPENUHNYA
-========================================= */
+/* =========================
+   SIDEBAR COLLAPSE DESKTOP
+========================= */
 
 @media (min-width: 769px) {
 
     .sifak-layout.sidebar-collapsed .sidebar {
         width: 0;
         min-width: 0;
+        flex: 0 0 0;
+
         padding: 0;
         border: none;
+
         transform: translateX(-100%);
     }
 
@@ -145,49 +165,64 @@ input {
 
 }
 
-/* =========================================
+/* =========================
    TOPBAR / NAVBAR
-========================================= */
+========================= */
 
 .topbar {
     height: 70px;
+    min-height: 70px;
+
     background: #ffffff;
+
     display: flex;
     align-items: center;
+
     padding: 0 30px;
     gap: 20px;
+
     box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+
     position: sticky;
     top: 0;
-    z-index: 50;
+
+    z-index: 101;
 }
 
-
-
-/* TOGGLE SIDEBAR */
+/* =========================
+   TOGGLE SIDEBAR
+========================= */
 
 .sidebar-toggle {
     width: 43px;
     height: 43px;
+    min-width: 43px;
+
     border: none;
     border-radius: 10px;
+
     background: #192f50;
     color: white;
+
     font-size: 22px;
     cursor: pointer;
+
     flex-shrink: 0;
 }
 
 .sidebar-toggle:hover {
-    background: #192f50;
+    background: #263e62;
 }
 
-/* PROFIL */
+/* =========================
+   PROFIL MAHASISWA
+========================= */
 
 .user-info {
     display: flex;
     align-items: center;
     gap: 12px;
+
     margin-right: auto;
     min-width: 0;
 }
@@ -196,11 +231,14 @@ input {
     width: 38px;
     height: 38px;
     min-width: 38px;
+
     border-radius: 50%;
     background: #f0f2f6;
+
     display: flex;
     justify-content: center;
     align-items: center;
+
     color: #192f50;
 }
 
@@ -215,16 +253,23 @@ input {
     color: #192f50;
 }
 
-/* LOGOUT */
+/* =========================
+   LOGOUT
+========================= */
 
 .logout-btn {
     border: none;
+
     background-color: #172b4d;
     color: white;
+
     padding: 9px 22px;
+
     border-radius: 8px;
+
     font-size: 14px;
     font-weight: bold;
+
     cursor: pointer;
     transition: 0.2s;
 }
@@ -244,17 +289,23 @@ input {
 
 .notification-btn {
     position: relative;
+
     width: 42px;
     height: 42px;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     border: 1px solid #e5e9ef;
     border-radius: 10px;
+
     background: #ffffff;
     color: #172b4d;
+
     font-size: 21px;
     cursor: pointer;
+
     transition: 0.2s ease;
 }
 
@@ -266,33 +317,48 @@ input {
 
 .notification-count {
     position: absolute;
+
     top: -6px;
     right: -6px;
+
     min-width: 19px;
     height: 19px;
+
     padding: 0 5px;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     border-radius: 20px;
+
     background: #e53935;
     color: white;
+
     font-size: 11px;
     font-weight: bold;
 }
 
 .notification-dropdown {
     display: none;
+
     position: absolute;
+
     top: calc(100% + 10px);
     right: 0;
+
     width: 330px;
     max-height: 380px;
+
     overflow-y: auto;
+
     background: #ffffff;
+
     border: 1px solid #e9edf2;
     border-radius: 12px;
+
     box-shadow: 0 8px 25px rgba(23, 43, 77, 0.15);
+
     z-index: 1100;
 }
 
@@ -303,10 +369,13 @@ input {
 
 .notification-heading {
     padding: 15px 17px;
+
     font-size: 15px;
     font-weight: bold;
+
     color: #172b4d;
     background: #f8f9fb;
+
     border-bottom: 1px solid #edf0f4;
 }
 
@@ -314,9 +383,12 @@ input {
     display: flex;
     flex-direction: column;
     gap: 6px;
+
     padding: 14px 17px;
+
     color: #424b57;
     text-decoration: none;
+
     border-bottom: 1px solid #edf0f4;
 }
 
@@ -346,12 +418,14 @@ input {
     font-size: 13px;
 }
 
-/* Sembunyikan notifikasi yang sudah diklik */
 .notification-item[hidden] {
     display: none !important;
 }
 
+/* NOTIFIKASI HP */
+
 @media (max-width: 480px) {
+
     .notification-btn {
         width: 37px;
         height: 37px;
@@ -362,11 +436,12 @@ input {
         width: min(320px, calc(100vw - 24px));
         right: -55px;
     }
+
 }
 
-/* =========================================
+/* =========================
    CONTENT
-========================================= */
+========================= */
 
 .dashboard-content {
     padding: 35px 40px;
@@ -384,14 +459,15 @@ input {
     margin-bottom: 30px;
 }
 
-/* =========================================
+/* =========================
    JUDUL ARSIP
-========================================= */
+========================= */
 
 .archive-heading {
     display: flex;
     justify-content: space-between;
     align-items: center;
+
     margin: 35px 0 22px;
     gap: 15px;
 }
@@ -402,9 +478,9 @@ input {
     font-weight: 700;
 }
 
-/* =========================================
+/* =========================
    FILTER STATUS
-========================================= */
+========================= */
 
 .filter-wrapper {
     position: relative;
@@ -416,13 +492,18 @@ input {
     display: flex;
     align-items: center;
     gap: 9px;
+
     padding: 13px 19px;
+
     background: #192f50;
     color: white;
+
     border: none;
     border-radius: 10px;
+
     font-size: 14px;
     font-weight: 600;
+
     cursor: pointer;
     transition: 0.25s;
 }
@@ -445,21 +526,28 @@ input {
     transform: rotate(180deg);
 }
 
-/* DROPDOWN */
+/* DROPDOWN FILTER */
 
 .filter-dropdown {
     position: absolute;
+
     top: calc(100% + 10px);
     right: 0;
+
     width: 220px;
+
     background: #ffffff;
+
     border: 1px solid #e8eaf0;
     border-radius: 10px;
+
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.13);
+
     overflow: hidden;
 
     opacity: 0;
     visibility: hidden;
+
     transform: translateY(-8px);
     transition: all 0.2s ease;
 }
@@ -472,9 +560,12 @@ input {
 
 .filter-header {
     padding: 14px 16px;
+
     color: #192f50;
     background: #f8f9fc;
+
     border-bottom: 1px solid #eeeeee;
+
     font-size: 13px;
     font-weight: 700;
 }
@@ -483,16 +574,22 @@ input {
 
 .filter-option {
     width: 100%;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
+
     padding: 14px 16px;
+
     background: white;
     color: #39465a;
+
     border: none;
     border-bottom: 1px solid #eeeeee;
+
     font-size: 14px;
     text-align: left;
+
     cursor: pointer;
     transition: 0.2s;
 }
@@ -521,16 +618,20 @@ input {
     opacity: 1;
 }
 
-/* =========================================
+/* =========================
    TABEL ARSIP
-========================================= */
+========================= */
 
 .table-container {
     width: 100%;
     overflow-x: auto;
+
     background: white;
     border-radius: 13px;
+
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+
+    -webkit-overflow-scrolling: touch;
 }
 
 .history-table {
@@ -546,17 +647,23 @@ input {
 
 .history-table th {
     padding: 20px 17px;
+
     text-align: left;
+
     font-size: 14px;
     font-weight: 700;
+
     white-space: nowrap;
 }
 
 .history-table td {
     padding: 22px 17px;
+
     border-bottom: 1px solid #eeeeee;
+
     color: #4b5563;
     font-size: 14px;
+
     vertical-align: middle;
 }
 
@@ -574,16 +681,20 @@ input {
     line-height: 1.6;
 }
 
-/* =========================================
+/* =========================
    STATUS BADGE
-========================================= */
+========================= */
 
 .status-badge {
     display: inline-block;
+
     padding: 8px 13px;
+
     border-radius: 20px;
+
     font-size: 12px;
     font-weight: 700;
+
     white-space: nowrap;
 }
 
@@ -597,17 +708,21 @@ input {
     color: #b52c37;
 }
 
-/* =========================================
+/* =========================
    TOMBOL FOTO
-========================================= */
+========================= */
 
 .foto-btn {
     padding: 9px 15px;
+
     background: #edf0f5;
+
     border: none;
     border-radius: 8px;
+
     color: #192f50;
     font-weight: 600;
+
     cursor: pointer;
 }
 
@@ -615,9 +730,9 @@ input {
     background: #dce3ee;
 }
 
-/* =========================================
+/* =========================
    TOMBOL AKSI
-========================================= */
+========================= */
 
 .aksi {
     display: flex;
@@ -628,11 +743,16 @@ input {
 
 .detail-btn {
     display: inline-block;
+
     padding: 11px 17px;
+
     background: #192f50;
     color: white;
+
     border-radius: 9px;
+
     text-decoration: none;
+
     font-size: 13px;
     font-weight: 600;
 }
@@ -647,12 +767,17 @@ input {
 
 .hapus-btn {
     padding: 10px 16px;
+
     border: 1px solid #d66b6b;
+
     background: white;
     color: #b52c37;
+
     border-radius: 9px;
+
     font-size: 13px;
     font-weight: 600;
+
     cursor: pointer;
 }
 
@@ -660,9 +785,9 @@ input {
     background: #ffe5e5;
 }
 
-/* =========================================
+/* =========================
    DATA KOSONG
-========================================= */
+========================= */
 
 .empty-data {
     text-align: center !important;
@@ -675,35 +800,41 @@ input {
     margin-bottom: 10px;
 }
 
-/* =========================================
+/* =========================
    FILTER HIDE ROW
-========================================= */
+========================= */
 
 .filter-hidden {
     display: none !important;
 }
 
-/* =========================================
+/* =========================
    ALERT SUKSES
-========================================= */
+========================= */
 
 .alert-success {
     display: flex;
     justify-content: space-between;
     align-items: center;
+
     padding: 15px 20px;
     margin-bottom: 20px;
+
     background: #e4f7eb;
     color: #207a42;
+
     border-radius: 9px;
+
     transition: opacity 0.5s ease;
 }
 
 .alert-close {
     border: none;
     background: transparent;
+
     font-size: 23px;
     cursor: pointer;
+
     color: #207a42;
 }
 
@@ -711,18 +842,23 @@ input {
     opacity: 0;
 }
 
-/* =========================================
+/* =========================
    MODAL FOTO
-========================================= */
+========================= */
 
 .foto-modal {
     display: none;
+
     position: fixed;
     inset: 0;
+
     background: rgba(0, 0, 0, 0.75);
-    z-index: 999;
+
+    z-index: 1200;
+
     justify-content: center;
     align-items: center;
+
     padding: 20px;
 }
 
@@ -732,31 +868,41 @@ input {
 
 .foto-modal-content {
     position: relative;
+
     max-width: 750px;
     max-height: 85vh;
+
     background: white;
+
     padding: 15px;
     border-radius: 12px;
 }
 
 .foto-modal-content img {
     display: block;
+
     max-width: 100%;
     max-height: 75vh;
+
     object-fit: contain;
     border-radius: 8px;
 }
 
 .foto-modal-close {
     position: absolute;
+
     top: -15px;
     right: -15px;
+
     width: 35px;
     height: 35px;
+
     border: none;
     border-radius: 50%;
+
     background: #f58216;
     color: white;
+
     font-size: 23px;
     cursor: pointer;
 }
@@ -783,88 +929,212 @@ input {
 
 @media screen and (max-width: 768px) {
 
-    .sidebar {
-        width: 238px;
-        min-width: 238px;
-        transform: translateX(-100%);
-    }
+    /* LAYOUT */
 
-    .sidebar.sidebar-open {
-        transform: translateX(0);
+    .sifak-layout {
+        position: relative;
+        width: 100%;
+        min-height: 100vh;
+        overflow-x: hidden;
     }
 
     .main-area {
         margin-left: 0;
         width: 100%;
+        min-width: 0;
     }
 
-    /* RESET COLLAPSE DESKTOP DI MOBILE */
-
-    .sifak-layout.sidebar-collapsed .sidebar {
-        width: 238px;
-        min-width: 238px;
-        padding: initial;
-        transform: translateX(-100%);
-    }
-
-    .sifak-layout.sidebar-collapsed .sidebar.sidebar-open {
-        transform: translateX(0);
-    }
-
-    .sifak-layout.sidebar-collapsed .main-area {
-        margin-left: 0;
-    }
-
-    .topbar {
-        padding: 0 15px;
-        gap: 12px;
-    }
-
-    .nama-user {
-        font-size: 13px;
-    }
-
-    .dashboard-content {
-        padding: 25px 17px;
-    }
-
-    .dashboard-content h1 {
-        font-size: 25px;
-    }
-
-    .archive-heading {
-        align-items: flex-start;
-        flex-direction: column;
-        margin-top: 25px;
-    }
-
-    .archive-heading h2 {
-        font-size: 22px;
-    }
-
-    .filter-wrapper {
-        align-self: flex-end;
-    }
-
-    .logout-btn {
-        padding: 9px 13px;
-        font-size: 12px;
-    }
-
-    /* OVERLAY MOBILE */
-
-    .sifak-layout.mobile-sidebar-open::after {
-        content: "";
-        position: fixed;
-        inset: 0;
-        z-index: 90;
-        background: rgba(0, 0, 0, 0.45);
-    }
+    /* HEADER TETAP DI ATAS */
 
     .topbar {
         position: sticky;
+        top: 0;
+
+        height: 70px;
+        min-height: 70px;
+
+        padding: 0 15px;
+        gap: 12px;
+
+        background: #ffffff;
+
         z-index: 101;
     }
+
+/* =====================================
+   SIDEBAR MOBILE
+===================================== */
+
+.sidebar {
+    position: absolute;
+
+    top: 70px;
+    left: 0;
+
+    width: 230px;
+    min-width: 230px;
+
+    height: calc(100% - 70px);
+    min-height: calc(100vh - 70px);
+
+    flex: none;
+
+    padding: 0;
+
+    background: #192f50;
+
+    z-index: 100;
+
+    transform: translateX(-100%);
+
+    opacity: 1;
+    pointer-events: auto;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    transition: transform 0.3s ease;
+}
+
+/* SIDEBAR DIBUKA */
+
+.sidebar.sidebar-open {
+    transform: translateX(0);
+}
+
+/* RESET CLASS COLLAPSED DESKTOP */
+
+.sifak-layout.sidebar-collapsed .sidebar {
+    width: 230px;
+    min-width: 230px;
+
+    flex: none;
+
+    padding: 0;
+
+    transform: translateX(-100%);
+}
+
+.sifak-layout.sidebar-collapsed .sidebar.sidebar-open {
+    transform: translateX(0);
+}
+
+.sifak-layout.sidebar-collapsed .main-area {
+    margin-left: 0;
+    width: 100%;
+}
+
+/* LOGO */
+
+.sidebar .logo {
+    justify-content: center;
+    padding-left: 0;
+}
+
+.sidebar .logo-image {
+    max-width: 200px;
+    height: 75px;
+    transform: translateY(20px);
+}
+
+/* MENU */
+
+.sidebar-menu {
+    padding: 10px 15px;
+}
+
+.menu-item {
+    padding: 14px 12px;
+    font-size: 14px;
+}
+
+/* =====================================
+   OVERLAY
+===================================== */
+
+.sifak-layout.mobile-sidebar-open::after {
+    content: "";
+
+    position: absolute;
+
+    top: 70px;
+    left: 0;
+    right: 0;
+
+    height: calc(100% - 70px);
+    min-height: calc(100vh - 70px);
+
+    background: rgba(0, 0, 0, 0.45);
+
+    z-index: 90;
+
+    pointer-events: none;
+}
+
+/* TOGGLE */
+
+.sidebar-toggle {
+    position: relative;
+    z-index: 102;
+
+    flex-shrink: 0;
+}
+
+/* PROFIL */
+
+.nama-user {
+    font-size: 13px;
+}
+
+/* LOGOUT */
+
+.logout-btn {
+    padding: 9px 13px;
+    font-size: 12px;
+}
+
+/* CONTENT */
+
+.dashboard-content {
+    padding: 25px 17px;
+    width: 100%;
+}
+
+/* JUDUL */
+
+.dashboard-content h1 {
+    font-size: 25px;
+}
+
+/* JUDUL ARSIP */
+
+.archive-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-top: 25px;
+}
+
+.archive-heading h2 {
+    font-size: 22px;
+}
+
+/* FILTER */
+
+.filter-wrapper {
+    align-self: flex-end;
+}
+
+/* TABEL */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.history-table {
+    min-width: 850px;
+}
 
 }
 
@@ -874,12 +1144,32 @@ input {
 
 @media screen and (max-width: 480px) {
 
+    .topbar {
+        padding: 0 10px;
+        gap: 8px;
+    }
+
+    .sidebar-toggle {
+        width: 37px;
+        height: 37px;
+        min-width: 37px;
+    }
+
     .user-icon {
         display: none;
     }
 
     .nama-user {
         font-size: 12px;
+    }
+
+    .logout-btn {
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+
+    .dashboard-content {
+        padding: 22px 14px;
     }
 
     .dashboard-content h1 {

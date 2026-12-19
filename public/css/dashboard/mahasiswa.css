@@ -44,6 +44,7 @@ input {
     flex-direction: column;
     overflow: hidden;
     white-space: nowrap;
+    
 
     transition:
         width 0.3s ease,
@@ -841,127 +842,157 @@ input {
     }
 }
 
+
+
 /* =========================================
-   MOBILE SIDEBAR
+   FIX TOPBAR DAN SIDEBAR MOBILE
 ========================================= */
-@media (max-width: 768px) {
+
+@media screen and (max-width: 768px) {
+
+    /* LAYOUT */
     .sifak-layout {
-        display: flex;
-        position: relative;
-        overflow-x: hidden;
+        overflow-x: clip;
     }
 
-    .sidebar {
+    /* AREA UTAMA */
+    .main-area {
+        position: relative;
+        width: 100%;
+        min-width: 0;
+        flex: 1;
+
+        /* Memberikan ruang untuk topbar fixed */
+        padding-top: 75px;
+
+        overflow: visible;
+    }
+
+    /* TOPBAR SELALU TERLIHAT */
+    .topbar {
         position: fixed;
+
         top: 0;
         left: 0;
-        bottom: 0;
-        z-index: 1000;
+        right: 0;
 
-        width: 230px;
-        min-width: 230px;
-        height: 100vh;
-        min-height: 100vh;
+        width: auto;
+        height: 75px;
+        min-height: 75px;
+
+        display: flex;
+        align-items: center;
+
+        padding: 0 15px;
+        gap: 12px;
+
+        background-color: #ffffff;
+
+        border-bottom: 2px solid #edf0f4;
+
+        z-index: 1003;
+    }
+
+    /* TOMBOL HAMBURGER */
+    .sidebar-toggle {
+        position: relative;
+        z-index: 1004;
+
+        flex-shrink: 0;
+    }
+
+    /* SIDEBAR MOBILE */
+    .sidebar {
+        position: fixed;
+
+        top: 75px;
+        left: 0;
+        bottom: 0;
+
+        width: 260px;
+        min-width: 260px;
+        height: calc(100vh - 75px);
+        height: calc(100dvh - 75px);
 
         padding: 20px 15px;
-        flex: none;
+
+        background-color: #172b4d;
+
+        z-index: 1002;
+
+        transform: translateX(-100%);
+
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
 
         overflow-y: auto;
         overflow-x: hidden;
 
-        transform: translateX(-100%);
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-
-        transition:
-            transform 0.3s ease,
-            opacity 0.3s ease,
-            visibility 0.3s ease;
+        transition: transform 0.3s ease;
     }
 
-    /* SIDEBAR SAAT DIBUKA */
+    /* SIDEBAR DIBUKA */
     .sidebar.sidebar-open {
         transform: translateX(0);
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
     }
 
-    /* RESET CLASS COLLAPSED DESKTOP */
+    /* RESET CLASS DESKTOP */
     .sifak-layout.sidebar-collapsed .sidebar {
-        width: 230px;
-        min-width: 230px;
+        width: 260px;
+        min-width: 260px;
         flex: none;
+
         padding: 20px 15px;
+
+        transform: translateX(-100%);
     }
 
-    .main-area {
+    .sifak-layout.sidebar-collapsed .sidebar.sidebar-open {
+        transform: translateX(0);
+    }
+
+    .sifak-layout.sidebar-collapsed .main-area {
         width: 100%;
-        min-width: 0;
-        flex: 1;
-    }
-
-    .topbar {
-        min-height: 75px;
-        padding: 14px 18px;
-        gap: 12px;
-        position: relative;
-        z-index: 1001;
-    }
-
-    .sidebar-toggle {
-        width: 40px;
-        min-width: 40px;
-        height: 40px;
-        position: relative;
-        z-index: 1002;
-    }
-
-    .user-info {
-        gap: 9px;
-    }
-
-    .user-icon {
-        width: 40px;
-        min-width: 40px;
-        height: 40px;
-    }
-
-    .nama-user {
-        font-size: 14px;
-    }
-
-    .logout-btn {
-        padding: 11px 15px;
-        font-size: 13px;
-    }
-
-    .dashboard-content {
-        padding: 25px 18px;
-    }
-
-    .dashboard-content h1 {
-        font-size: 27px;
-    }
-
-    .welcome-text {
-        font-size: 16px;
-    }
-
-    .history-section h2 {
-        font-size: 23px;
+        margin-left: 0;
     }
 
     /* OVERLAY */
     .sifak-layout.mobile-sidebar-open::after {
         content: "";
+
         position: fixed;
-        inset: 0;
-        z-index: 998;
+
+        top: 75px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+
         background-color: rgba(0, 0, 0, 0.45);
+
+        z-index: 1000;
     }
+
 }
+
+/* =========================================
+   HP KECIL
+========================================= */
+
+@media screen and (max-width: 480px) {
+
+    .sidebar {
+        width: 235px;
+        min-width: 235px;
+    }
+
+    .topbar {
+        padding: 0 12px;
+        gap: 9px;
+    }
+
+}
+
 
 /* =========================================
    MOBILE KECIL

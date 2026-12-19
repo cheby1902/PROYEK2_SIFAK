@@ -46,12 +46,6 @@
         {{-- NAVBAR --}}
         <header class="topbar">
 
-            {{-- LOGO --}}
-            <div class="topbar-logo">
-                <img src="{{ asset('images/logo2-sifak.png') }}"
-                     alt="Logo SIFAK">
-            </div>
-
             {{-- PROFIL --}}
             <div class="user-info">
 
