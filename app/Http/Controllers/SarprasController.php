@@ -279,7 +279,7 @@ public function lokasiShow(Lokasi $lokasi)
         return back()->with('success', 'Ruangan berhasil ditambahkan.');
     }
 
-    public function lokasiUpdate(Request $request, Lokasi $lokasi)
+        public function lokasiUpdate(Request $request, Lokasi $lokasi)
     {
         $label = $lokasi->tipe === 'induk' ? 'Gedung' : 'Ruangan';
 
@@ -293,6 +293,13 @@ public function lokasiShow(Lokasi $lokasi)
                     ->ignore($lokasi->id_lokasi, 'id_lokasi'),
             ],
         ], $this->pesanLokasi('Nama ' . strtolower($label)));
+
+        // Nama yang disimpan sama dengan nama sekarang -> tidak ada yang diubah
+        if ($data['nama_lokasi'] === $lokasi->nama_lokasi) {
+            return back()->withErrors([
+                'nama_lokasi' => 'Tidak ada perubahan pada nama ' . strtolower($label) . '.',
+            ]);
+        }
 
         $lokasi->update(['nama_lokasi' => $data['nama_lokasi']]);
 
