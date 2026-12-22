@@ -224,3 +224,46 @@ document.addEventListener('DOMContentLoaded', function () {
 
     applyFilter('semua');
 });
+
+// =====================================
+// FILTER AKADEMIK (buka-tutup dropdown)
+// =====================================
+document.addEventListener('DOMContentLoaded', function () {
+    const wrappers = document.querySelectorAll('[data-filter-akademik]');
+    if (!wrappers.length) return;
+
+    function tutupSemua(kecuali) {
+        wrappers.forEach(function (w) {
+            if (w === kecuali) return;
+            const btn = w.querySelector('.filter-btn');
+            w.querySelector('.filter-dropdown').classList.remove('show');
+            btn.classList.remove('active');
+            btn.setAttribute('aria-expanded', 'false');
+        });
+    }
+
+    wrappers.forEach(function (w) {
+        const btn = w.querySelector('.filter-btn');
+        const dropdown = w.querySelector('.filter-dropdown');
+
+        btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const buka = !dropdown.classList.contains('show');
+            tutupSemua(w);
+            dropdown.classList.toggle('show', buka);
+            btn.classList.toggle('active', buka);
+            btn.setAttribute('aria-expanded', buka ? 'true' : 'false');
+        });
+    });
+
+    document.addEventListener('click', function (e) {
+        const diDalam = Array.from(wrappers).some(function (w) {
+            return w.contains(e.target);
+        });
+        if (!diDalam) tutupSemua(null);
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') tutupSemua(null);
+    });
+});

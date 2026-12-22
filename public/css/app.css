@@ -535,7 +535,8 @@ td.col-deskripsi {
 
 .alert ul {
     margin: 0;
-    padding-left: 18px;
+    padding-left: 0;
+    list-style: none;
 }
 
 
@@ -1006,4 +1007,69 @@ tbody tr.filter-hidden { display: none; }
 .riwayat-kosong {
     font-size: 14px;
     color: #89919c;
+}
+
+/* =====================================
+   AKADEMIK: KARTU ROLE & JENJANG
+===================================== */
+.stat-role-mahasiswa { border-left-color: #4386d8; }
+.stat-role-mahasiswa .stat-card-top i { color: #4386d8; }
+.stat-role-sarpras { border-left-color: #e9a323; }
+.stat-role-sarpras .stat-card-top i { color: #e9a323; }
+.stat-role-akademik { border-left-color: #8b65c5; }
+.stat-role-akademik .stat-card-top i { color: #8b65c5; }
+
+a.stat-jenjang { display: block; color: inherit; text-decoration: none; }
+.stat-jenjang-d3 { border-left-color: #28a66a; }
+.stat-jenjang-d3 .stat-card-top i { color: #28a66a; }
+.stat-jenjang-d4 { border-left-color: #ff7a18; }
+.stat-jenjang-d4 .stat-card-top i { color: #ff7a18; }
+.stat-jenjang-s1 { border-left-color: #4386d8; }
+.stat-jenjang-s1 .stat-card-top i { color: #4386d8; }
+.stat-jenjang-s2 { border-left-color: #df5555; }
+.stat-jenjang-s2 .stat-card-top i { color: #df5555; }
+
+/* =====================================
+   AKADEMIK: FILTER (gaya sama dengan sarpras)
+===================================== */
+.filter-akademik {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Dropdown dibuka ke kanan karena tombolnya di sisi kiri */
+.filter-akademik .filter-dropdown {
+    left: 0;
+    right: auto;
+}
+
+.filter-akademik .filter-dropdown-lebar {
+    width: 280px;
+}
+
+.filter-akademik .filter-btn span {
+    max-width: 230px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+a.filter-option {
+    text-decoration: none;
+}
+
+.filter-info {
+    margin: -4px 0 12px;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+@media (max-width: 768px) {
+    .section-head:has(.filter-akademik) {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
 }

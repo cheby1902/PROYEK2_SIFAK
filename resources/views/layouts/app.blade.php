@@ -62,11 +62,23 @@
                     <span class="menu-text">Kelola Lokasi</span>
                 </a>
 
-            @elseif($role === 'akademik')
+                        @elseif($role === 'akademik')
                 <a href="{{ route('akademik.dashboard') }}"
                    class="menu-item {{ request()->routeIs('akademik.dashboard') ? 'active' : '' }}">
                     <i class="bi bi-grid-1x2-fill menu-icon"></i>
                     <span class="menu-text">Dashboard</span>
+                </a>
+
+                <a href="{{ route('akademik.mahasiswa.index') }}"
+                   class="menu-item {{ request()->routeIs('akademik.mahasiswa.*') ? 'active' : '' }}">
+                    <i class="bi bi-mortarboard-fill menu-icon"></i>
+                    <span class="menu-text">Data Mahasiswa</span>
+                </a>
+
+                <a href="{{ route('akademik.user.index') }}"
+                   class="menu-item {{ request()->routeIs('akademik.user.*') ? 'active' : '' }}">
+                    <i class="bi bi-people-fill menu-icon"></i>
+                    <span class="menu-text">Data User</span>
                 </a>
             @endif
         </nav>

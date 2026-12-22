@@ -128,6 +128,12 @@ Route::middleware(['auth', 'role:akademik'])
         Route::get('/dashboard', [AkademikController::class, 'dashboard'])
             ->name('dashboard');
 
+        Route::get('/mahasiswa', [AkademikController::class, 'mahasiswaIndex'])
+            ->name('mahasiswa.index');
+
+        Route::get('/user', [AkademikController::class, 'userIndex'])
+            ->name('user.index');
+
         Route::post('/mahasiswa', [AkademikController::class, 'mahasiswaStore'])
             ->name('mahasiswa.store');
 
