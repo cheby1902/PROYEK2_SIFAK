@@ -46,17 +46,42 @@
     <select name="status" id="status" required>
         <option value="">Pilih status</option>
         @foreach($daftarStatus as $s)
-           <option value="{{ $s }}" @selected($pengaduan->status === $s)>{{ \App\Models\Pengaduan::labelStatus($s) }}</option>
+            <option value="{{ $s }}" @selected(old('status', $pengaduan->status) === $s)>
+                {{ \App\Models\Pengaduan::labelStatus($s) }}
+            </option>
         @endforeach
     </select>
 
-    <label for="keterangan">Keterangan (wajib diisi jika status Ditolak)</label>
-    <textarea name="keterangan" id="keterangan" rows="3">{{ old('keterangan') }}</textarea>
+    <label for="keterangan">Alasan Penolakan (hanya untuk status Ditolak)</label>
+    <textarea name="keterangan" id="keterangan" rows="3"
+              placeholder="Pilih status Ditolak untuk mengisi alasan penolakan">{{ old('keterangan') }}</textarea>
 
     <div class="modal-actions">
         <button type="submit" class="btn btn-primary">Simpan</button>
     </div>
 </form>
+
+<script>
+    // Kolom alasan hanya aktif jika status Ditolak dipilih
+    (function () {
+        const status = document.getElementById('status');
+        const keterangan = document.getElementById('keterangan');
+
+        function aturKeterangan() {
+            const ditolak = status.value === 'Ditolak';
+
+            keterangan.disabled = !ditolak;
+            keterangan.placeholder = ditolak
+                ? 'Tuliskan alasan penolakan pengaduan...'
+                : 'Pilih status Ditolak untuk mengisi alasan penolakan';
+
+            if (!ditolak) keterangan.value = '';
+        }
+
+        status.addEventListener('change', aturKeterangan);
+        aturKeterangan();
+    })();
+</script>
 
 {{-- 3. Riwayat status --}}
 {{-- 3. Riwayat status --}}

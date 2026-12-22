@@ -92,7 +92,7 @@ class SarprasController extends Controller
         ]);
     }
 
-    public function updateStatus(Request $request, Pengaduan $pengaduan)
+        public function updateStatus(Request $request, Pengaduan $pengaduan)
     {
         $data = $request->validate([
             'status' => ['required', Rule::in(self::STATUS)],
@@ -109,7 +109,10 @@ class SarprasController extends Controller
                 ->withInput();
         }
 
-        DB::transaction(function () use ($pengaduan, $data, $request) {
+        // Keterangan hanya dipakai untuk status Ditolak, status lain diabaikan
+        $keterangan = $data['status'] === 'Ditolak' ? $data['keterangan'] : null;
+
+        DB::transaction(function () use ($pengaduan, $data, $request, $keterangan) {
             // Pengaduan lama yang belum punya riwayat awal: catat dulu status sebelumnya
             if (! $pengaduan->riwayatStatus()->exists()) {
                 RiwayatStatus::create([
@@ -125,14 +128,14 @@ class SarprasController extends Controller
 
             $pengaduan->update([
                 'status' => $data['status'],
-                'alasan_penolakan' => $data['status'] === 'Ditolak' ? $data['keterangan'] : null,
+                'alasan_penolakan' => $keterangan,
             ]);
 
             RiwayatStatus::create([
                 'id_pengaduan' => $pengaduan->id_pengaduan,
                 'id_user' => $request->user()->id_user,
                 'status' => $data['status'],
-                'keterangan' => $data['keterangan'] ?? null,
+                'keterangan' => $keterangan,
                 'tanggal_perubahan' => now(),
             ]);
         });
@@ -184,21 +187,28 @@ class SarprasController extends Controller
     }
 
     public function fasilitasUpdate(Request $request, Fasilitas $fasilitas)
-    {
-        $data = $request->validate([
-            'nama_fasilitas' => [
-                'required', 'string', 'max:100',
-                Rule::unique('fasilitas', 'nama_fasilitas')->ignore($fasilitas->id_fasilitas, 'id_fasilitas'),
-            ],
-        ], [
-            'nama_fasilitas.required' => 'Nama fasilitas wajib diisi.',
-            'nama_fasilitas.unique' => 'Nama fasilitas sudah ada.',
+{
+    $data = $request->validate([
+        'nama_fasilitas' => [
+            'required', 'string', 'max:100',
+            Rule::unique('fasilitas', 'nama_fasilitas')->ignore($fasilitas->id_fasilitas, 'id_fasilitas'),
+        ],
+    ], [
+        'nama_fasilitas.required' => 'Nama fasilitas wajib diisi.',
+        'nama_fasilitas.unique' => 'Nama fasilitas sudah ada.',
+    ]);
+
+    // Nama yang disimpan sama dengan nama sekarang -> tidak ada yang diubah
+    if ($data['nama_fasilitas'] === $fasilitas->nama_fasilitas) {
+        return back()->withErrors([
+            'nama_fasilitas' => 'Tidak ada perubahan pada nama fasilitas.',
         ]);
-
-        $fasilitas->update($data);
-
-        return back()->with('success', 'Fasilitas berhasil diperbarui.');
     }
+
+    $fasilitas->update($data);
+
+    return back()->with('success', 'Fasilitas berhasil diperbarui.');
+}
 
 
     // =========================================
