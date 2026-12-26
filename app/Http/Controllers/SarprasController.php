@@ -44,7 +44,7 @@ class SarprasController extends Controller
         ];
 
         // 5 pengaduan aktif terbaru (Selesai & Ditolak masuk Arsip)
-        $pengaduan = $this->queryPengaduan(self::STATUS_AKTIF, null)
+        $pengaduan = $this->queryPengaduan(self::STATUS_AKTIF)
             ->take(5)
             ->get();
 
@@ -57,7 +57,7 @@ class SarprasController extends Controller
     // =========================================
     public function pengaduanIndex()
     {
-        $pengaduan = $this->queryPengaduan(self::STATUS_AKTIF, null)->get();
+        $pengaduan = $this->queryPengaduan(self::STATUS_AKTIF)->get();
         $filterOptions = self::STATUS_AKTIF;
 
         return view('pengaduan.index', compact('pengaduan', 'filterOptions'));
@@ -66,7 +66,7 @@ class SarprasController extends Controller
     public function arsipIndex()
     {
         // Hanya pengaduan final: Selesai & Ditolak
-        $pengaduan = $this->queryPengaduan(self::STATUS_RIWAYAT, null)->get();
+        $pengaduan = $this->queryPengaduan(self::STATUS_RIWAYAT)->get();
 
         // Pilihan filter arsip: Selesai, Ditolak
         $filterOptions = self::STATUS_RIWAYAT;
@@ -92,7 +92,7 @@ class SarprasController extends Controller
         ]);
     }
 
-        public function updateStatus(Request $request, Pengaduan $pengaduan)
+    public function updateStatus(Request $request, Pengaduan $pengaduan)
     {
         $data = $request->validate([
             'status' => ['required', Rule::in(self::STATUS)],
@@ -187,58 +187,58 @@ class SarprasController extends Controller
     }
 
     public function fasilitasUpdate(Request $request, Fasilitas $fasilitas)
-{
-    $data = $request->validate([
-        'nama_fasilitas' => [
-            'required', 'string', 'max:100',
-            Rule::unique('fasilitas', 'nama_fasilitas')->ignore($fasilitas->id_fasilitas, 'id_fasilitas'),
-        ],
-    ], [
-        'nama_fasilitas.required' => 'Nama fasilitas wajib diisi.',
-        'nama_fasilitas.unique' => 'Nama fasilitas sudah ada.',
-    ]);
-
-    // Nama yang disimpan sama dengan nama sekarang -> tidak ada yang diubah
-    if ($data['nama_fasilitas'] === $fasilitas->nama_fasilitas) {
-        return back()->withErrors([
-            'nama_fasilitas' => 'Tidak ada perubahan pada nama fasilitas.',
+    {
+        $data = $request->validate([
+            'nama_fasilitas' => [
+                'required', 'string', 'max:100',
+                Rule::unique('fasilitas', 'nama_fasilitas')->ignore($fasilitas->id_fasilitas, 'id_fasilitas'),
+            ],
+        ], [
+            'nama_fasilitas.required' => 'Nama fasilitas wajib diisi.',
+            'nama_fasilitas.unique' => 'Nama fasilitas sudah ada.',
         ]);
+
+        // Nama yang disimpan sama dengan nama sekarang -> tidak ada yang diubah
+        if ($data['nama_fasilitas'] === $fasilitas->nama_fasilitas) {
+            return back()->withErrors([
+                'nama_fasilitas' => 'Tidak ada perubahan pada nama fasilitas.',
+            ]);
+        }
+
+        $fasilitas->update($data);
+
+        return back()->with('success', 'Fasilitas berhasil diperbarui.');
     }
-
-    $fasilitas->update($data);
-
-    return back()->with('success', 'Fasilitas berhasil diperbarui.');
-}
 
 
     // =========================================
     // LOKASI (GEDUNG & RUANGAN)
     // =========================================
-  public function lokasiIndex()
-{
-    $gedung = Lokasi::gedung()
-        ->withCount(['ruangan', 'pengaduan'])                        // pengaduan yang langsung memilih gedung
-        ->with(['ruangan' => fn ($q) => $q->withCount('pengaduan')]) // pengaduan per ruangan
-        ->get();
+    public function lokasiIndex()
+    {
+        $gedung = Lokasi::gedung()
+            ->withCount(['ruangan', 'pengaduan'])                        // pengaduan yang langsung memilih gedung
+            ->with(['ruangan' => fn ($q) => $q->withCount('pengaduan')]) // pengaduan per ruangan
+            ->get();
 
-    // Total pengaduan gedung = pengaduan di gedung itu + pengaduan di semua ruangannya
-    $gedung->each(function ($g) {
-        $g->total_pengaduan = $g->pengaduan_count + $g->ruangan->sum('pengaduan_count');
-    });
+        // Total pengaduan gedung = pengaduan di gedung itu + pengaduan di semua ruangannya
+        $gedung->each(function ($g) {
+            $g->total_pengaduan = $g->pengaduan_count + $g->ruangan->sum('pengaduan_count');
+        });
 
-    return view('lokasi.index', compact('gedung'));
-}
+        return view('lokasi.index', compact('gedung'));
+    }
 
-public function lokasiShow(Lokasi $lokasi)
-{
-    // Halaman ini hanya untuk gedung
-    abort_unless($lokasi->tipe === 'induk', 404);
+    public function lokasiShow(Lokasi $lokasi)
+    {
+        // Halaman ini hanya untuk gedung
+        abort_unless($lokasi->tipe === 'induk', 404);
 
-    return view('lokasi.show', [
-        'gedung'  => $lokasi,
-        'ruangan' => $lokasi->ruangan()->withCount('pengaduan')->get(),
-    ]);
-}
+        return view('lokasi.show', [
+            'gedung'  => $lokasi,
+            'ruangan' => $lokasi->ruangan()->withCount('pengaduan')->get(),
+        ]);
+    }
 
     public function gedungStore(Request $request)
     {
@@ -279,7 +279,7 @@ public function lokasiShow(Lokasi $lokasi)
         return back()->with('success', 'Ruangan berhasil ditambahkan.');
     }
 
-        public function lokasiUpdate(Request $request, Lokasi $lokasi)
+    public function lokasiUpdate(Request $request, Lokasi $lokasi)
     {
         $label = $lokasi->tipe === 'induk' ? 'Gedung' : 'Ruangan';
 
@@ -307,33 +307,33 @@ public function lokasiShow(Lokasi $lokasi)
     }
 
     public function lokasiDestroy(Lokasi $lokasi)
-{
-    if ($lokasi->tipe === 'induk' && $lokasi->ruangan()->exists()) {
-        return back()->withErrors([
-            'nama_lokasi' => "Gedung \"{$lokasi->nama_lokasi}\" masih memiliki ruangan. Hapus dulu semua ruangannya.",
-        ]);
+    {
+        if ($lokasi->tipe === 'induk' && $lokasi->ruangan()->exists()) {
+            return back()->withErrors([
+                'nama_lokasi' => "Gedung \"{$lokasi->nama_lokasi}\" masih memiliki ruangan. Hapus dulu semua ruangannya.",
+            ]);
+        }
+
+        // Masih ada pengaduan yang sedang berjalan (Menunggu, Melakukan Pengecekan, Diproses) -> tidak boleh dihapus
+        if ($lokasi->pengaduan()->whereIn('status', self::STATUS_AKTIF)->exists()) {
+            return back()->withErrors([
+                'nama_lokasi' => "\"{$lokasi->nama_lokasi}\" tidak dapat dihapus karena masih memiliki pengaduan yang belum selesai.",
+            ]);
+        }
+
+        $label = $lokasi->tipe === 'induk' ? 'Gedung' : 'Ruangan';
+
+        DB::transaction(function () use ($lokasi) {
+            // Sisa pengaduan di lokasi ini pasti sudah final (Selesai/Ditolak).
+            // Lepaskan hubungannya dulu agar tidak ditolak foreign key (ON DELETE RESTRICT).
+            // Nama lokasi tetap tersimpan di kolom `lokasi`, jadi arsip tetap terbaca.
+            $lokasi->pengaduan()->update(['id_lokasi' => null]);
+
+            $lokasi->delete();
+        });
+
+        return back()->with('success', "{$label} berhasil dihapus.");
     }
-
-    // Masih ada pengaduan yang sedang berjalan (Menunggu, Melakukan Pengecekan, Diproses) -> tidak boleh dihapus
-    if ($lokasi->pengaduan()->whereIn('status', self::STATUS_AKTIF)->exists()) {
-        return back()->withErrors([
-            'nama_lokasi' => "\"{$lokasi->nama_lokasi}\" tidak dapat dihapus karena masih memiliki pengaduan yang belum selesai.",
-        ]);
-    }
-
-    $label = $lokasi->tipe === 'induk' ? 'Gedung' : 'Ruangan';
-
-    DB::transaction(function () use ($lokasi) {
-        // Sisa pengaduan di lokasi ini pasti sudah final (Selesai/Ditolak).
-        // Lepaskan hubungannya dulu agar tidak ditolak foreign key (ON DELETE RESTRICT).
-        // Nama lokasi tetap tersimpan di kolom `lokasi`, jadi arsip tetap terbaca.
-        $lokasi->pengaduan()->update(['id_lokasi' => null]);
-
-        $lokasi->delete();
-    });
-
-    return back()->with('success', "{$label} berhasil dihapus.");
-}
 
 
     // =========================================
@@ -341,19 +341,14 @@ public function lokasiShow(Lokasi $lokasi)
     // =========================================
 
     /**
-     * Ambil pengaduan sesuai kelompok status. Jika ada filter yang valid,
-     * hanya status itu yang diambil.
+     * Ambil pengaduan sesuai kelompok status, terbaru di atas.
+     * (Filter per status dilakukan di halaman dengan JavaScript.)
      */
-    private function queryPengaduan(array $daftarStatus, ?string $filter)
+    private function queryPengaduan(array $daftarStatus)
     {
-        $query = Pengaduan::with(['user.mahasiswa', 'fasilitas'])
+        return Pengaduan::with(['user.mahasiswa', 'fasilitas'])
+            ->whereIn('status', $daftarStatus)
             ->orderByDesc('id_pengaduan');
-
-        if ($filter && in_array($filter, $daftarStatus, true)) {
-            return $query->where('status', $filter);
-        }
-
-        return $query->whereIn('status', $daftarStatus);
     }
 
     /**

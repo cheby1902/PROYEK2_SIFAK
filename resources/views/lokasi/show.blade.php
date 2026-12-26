@@ -12,7 +12,7 @@
 
 <div class="table-wrap">
 <table>
-    <<thead><tr><th>No</th><th>Nama Ruangan</th><th>Jumlah Pengaduan</th><th>Aksi</th></tr></thead>
+    <thead><tr><th>No</th><th>Nama Ruangan</th><th>Jumlah Pengaduan</th><th>Aksi</th></tr></thead>
     <tbody>
     @forelse($ruangan as $r)
         <tr>
