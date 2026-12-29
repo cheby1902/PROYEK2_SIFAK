@@ -159,22 +159,25 @@
 
                 <div class="detail-foto">
 
-                    @if($pengaduan->foto)
+    @if($pengaduan->foto)
 
-                        <a href="{{ Storage::url($pengaduan->foto) }}"
-                           target="_blank">
+        @php
+            $urlFoto = app()->environment('production')
+                ? \Illuminate\Support\Facades\Storage::disk('s3')->temporaryUrl($pengaduan->foto, now()->addMinutes(30))
+                : asset('storage/'.$pengaduan->foto);
+        @endphp
 
-                            <img src="{{ Storage::url($pengaduan->foto) }}"
-                                 alt="Foto pengaduan">
-                        </a>
+        <a href="{{ $urlFoto }}" target="_blank">
+            <img src="{{ $urlFoto }}" alt="Foto pengaduan">
+        </a>
 
-                    @else
+    @else
 
-                        <span>Foto tidak tersedia</span>
+        <span>Foto tidak tersedia</span>
 
-                    @endif
+    @endif
 
-                </div>
+</div>
 
 
                 <div class="detail-info">
