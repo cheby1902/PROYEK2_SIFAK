@@ -312,16 +312,44 @@ applyStatusFilter('semua');
 
 
     // =====================================
-    // PREVIEW FOTO
-    // =====================================
+// PREVIEW FOTO
+// =====================================
 
-    const fotoButtons = document.querySelectorAll('.foto-btn');
+const fotoModal = document.getElementById('fotoModal');
+const previewFoto = document.getElementById('previewFoto');
+const fotoModalClose = document.getElementById('fotoModalClose');
 
-    const fotoModal = document.getElementById('fotoModal');
+document.addEventListener('click', function (event) {
+    const button = event.target.closest('.foto-btn');
 
-    const previewFoto = document.getElementById('previewFoto');
+    if (!button) return;
 
-    const fotoModalClose = document.getElementById('fotoModalClose');
+    const foto = button.dataset.foto;
+
+    if (!foto || !fotoModal || !previewFoto) return;
+
+    previewFoto.src = foto;
+    fotoModal.classList.add('modal-active');
+});
+
+function closeFotoModal() {
+    if (fotoModal && previewFoto) {
+        fotoModal.classList.remove('modal-active');
+        previewFoto.src = '';
+    }
+}
+
+if (fotoModalClose) {
+    fotoModalClose.addEventListener('click', closeFotoModal);
+}
+
+if (fotoModal) {
+    fotoModal.addEventListener('click', function (event) {
+        if (event.target === fotoModal) {
+            closeFotoModal();
+        }
+    });
+}
 
 
     // BUKA PREVIEW FOTO
