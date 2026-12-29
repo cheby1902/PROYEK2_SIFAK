@@ -12,7 +12,7 @@
 <div class="detail">
     <div class="photo">
         @if($pengaduan->foto)
-            <img src="{{ asset('storage/'.$pengaduan->foto) }}" alt="Foto">
+            <img src="{{ \Illuminate\Support\Facades\Storage::disk('s3')->url($pengaduan->foto) }}" alt="Foto">
         @else
             Foto
         @endif

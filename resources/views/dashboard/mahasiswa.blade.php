@@ -501,7 +501,7 @@
 
                                             <button type="button"
                                                     class="foto-btn"
-                                                    data-foto="{{ asset('storage/' . $item->foto) }}"
+                                                    data-foto="{{ \Illuminate\Support\Facades\Storage::disk('s3')->url($item->foto) }}"
                                                     data-alt="Foto pengaduan fasilitas">
                                                 Foto
                                             </button>

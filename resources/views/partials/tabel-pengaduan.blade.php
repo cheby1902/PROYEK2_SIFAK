@@ -39,7 +39,7 @@
                 @if($p->foto)
                     <button type="button" class="btn-foto"
                         data-open-modal="modalFoto"
-                        data-foto="{{ asset('storage/'.$p->foto) }}">Foto</button>
+                        data-foto="{{ \Illuminate\Support\Facades\Storage::disk('s3')->url($p->foto) }}"
                 @else
                     <span class="btn-foto btn-foto-kosong">-</span>
                 @endif
