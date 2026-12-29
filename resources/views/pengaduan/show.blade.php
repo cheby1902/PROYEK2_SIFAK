@@ -12,7 +12,7 @@
 <div class="detail">
     <div class="photo">
         @if($pengaduan->foto)
-            <img src="{{ \Illuminate\Support\Facades\Storage::disk('s3')->temporaryUrl($pengaduan->foto, now()->addMinutes(30)) }}" alt="Foto">
+            <img src="{{ app()->environment('production') ? \Illuminate\Support\Facades\Storage::disk('s3')->temporaryUrl($pengaduan->foto, now()->addMinutes(30)) : asset('storage/'.$pengaduan->foto) }}" alt="Foto pengaduan">
         @else
             Foto
         @endif
