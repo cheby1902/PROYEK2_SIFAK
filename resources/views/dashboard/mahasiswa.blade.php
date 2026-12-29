@@ -500,11 +500,11 @@
                                         @if($item->foto)
 
                                             <button type="button"
-                                                    class="foto-btn"
-                                                    {{ \Illuminate\Support\Facades\Storage::disk('s3')->temporaryUrl($item->foto, now()->addMinutes(30)) }}
-                                                    data-alt="Foto pengaduan fasilitas">
-                                                Foto
-                                            </button>
+        class="foto-btn"
+        data-foto="{{ app()->environment('production') ? \Illuminate\Support\Facades\Storage::disk('s3')->temporaryUrl($item->foto, now()->addMinutes(30)) : asset('storage/'.$item->foto) }}"
+        data-alt="Foto pengaduan fasilitas">
+    Foto
+</button>
 
                                         @else
                                             <span>-</span>
@@ -574,6 +574,20 @@
 
 </div>
 
+{{-- MODAL PREVIEW FOTO PENGADUAN --}}
+<div class="foto-modal" id="fotoModal" aria-hidden="true">
+    <div class="foto-modal-content">
+        <button type="button"
+                id="fotoModalClose"
+                class="foto-modal-close">
+            &times;
+        </button>
+
+        <img src=""
+             alt="Foto pengaduan fasilitas"
+             id="previewFoto">
+    </div>
+</div>
 
 {{-- JAVASCRIPT TERPISAH --}}
 <script src="{{ asset('js/mahasiswa.js') }}" defer></script>

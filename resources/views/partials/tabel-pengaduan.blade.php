@@ -35,15 +35,17 @@
             <td class="col-deskripsi">
                 <div class="deskripsi-clamp" title="{{ $p->deskripsi }}">{{ $p->deskripsi }}</div>
             </td>
-            <td>
-                @if($p->foto)
-                    <button type="button" class="btn-foto"
-                        data-open-modal="modalFoto"
-                        data-foto="{{ \Illuminate\Support\Facades\Storage::disk('s3')->url($p->foto) }}"
-                @else
-                    <span class="btn-foto btn-foto-kosong">-</span>
-                @endif
-            </td>
+           <td>
+    @if($p->foto)
+        <button type="button" class="btn-foto"
+            data-open-modal="modalFoto"
+            data-foto="{{ app()->environment('production') ? \Illuminate\Support\Facades\Storage::disk('s3')->temporaryUrl($p->foto, now()->addMinutes(30)) : asset('storage/'.$p->foto) }}">
+            Foto
+        </button>
+    @else
+        <span class="btn-foto btn-foto-kosong">-</span>
+    @endif
+</td>
             <td>@include('partials.status-badge', ['status' => $p->status])</td>
             <td>
                 <div class="actions">

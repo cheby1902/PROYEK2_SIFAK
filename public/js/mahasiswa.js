@@ -251,17 +251,16 @@ document.addEventListener('DOMContentLoaded', function () {
     applyStatusFilter('semua');
 
 
-    // =====================================
+       // =====================================
     // PREVIEW FOTO PENGADUAN
     // =====================================
 
-    const fotoButtons = document.querySelectorAll('.foto-btn');
     const fotoModal = document.getElementById('fotoModal');
     const previewFoto = document.getElementById('previewFoto');
     const fotoModalClose = document.getElementById('fotoModalClose');
 
+    // Fungsi menutup popup foto
     function closeFotoModal() {
-
         if (!fotoModal || !previewFoto) return;
 
         fotoModal.classList.remove('modal-active');
@@ -269,35 +268,41 @@ document.addEventListener('DOMContentLoaded', function () {
         previewFoto.src = '';
     }
 
-    fotoButtons.forEach(function (button) {
+    // Event klik tombol Foto
+    document.addEventListener('click', function (event) {
+        const button = event.target.closest('.foto-btn');
 
-        button.addEventListener('click', function () {
+        if (!button) return;
 
-            const foto = button.dataset.foto;
+        const foto = button.dataset.foto;
 
-            if (foto && fotoModal && previewFoto) {
+        if (!foto || !fotoModal || !previewFoto) return;
 
-                previewFoto.src = foto;
-
-                fotoModal.classList.add('modal-active');
-                fotoModal.setAttribute('aria-hidden', 'false');
-            }
-        });
+        previewFoto.src = foto;
+        fotoModal.classList.add('modal-active');
+        fotoModal.setAttribute('aria-hidden', 'false');
     });
 
+    // Tombol tutup popup
     if (fotoModalClose) {
         fotoModalClose.addEventListener('click', closeFotoModal);
     }
 
+    // Tutup popup jika klik area luar gambar
     if (fotoModal) {
-
         fotoModal.addEventListener('click', function (event) {
-
             if (event.target === fotoModal) {
                 closeFotoModal();
             }
         });
     }
+
+    // Tutup popup dengan tombol Escape
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+            closeFotoModal();
+        }
+    });
 
 
     // =====================================
