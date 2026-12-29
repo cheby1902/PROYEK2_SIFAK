@@ -215,7 +215,7 @@ class MahasiswaController extends Controller
 
         // Simpan foto pengaduan
         $foto = $request->file('foto')
-            ->store('pengaduan', 'public');
+    ->store('pengaduan');
 
         DB::transaction(function () use ($data, $foto) {
             // Simpan pengaduan
